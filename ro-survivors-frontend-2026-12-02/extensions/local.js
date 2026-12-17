@@ -2,7 +2,6 @@
 import { p2p } from "./p2p/index.js";
 
 // ===== 童話大陸 MOD（Fairyland）=====
-// 以既有擴充介面註冊怪物/波次與 ready/town/battle 掛鉤，不改原遊戲核心。
 const FAIRY_KEY = "fairyland-mod-v1";
 const fairyPets = [
   { id: "habi", name: "哈比兔", emoji: "🐰" },
@@ -119,20 +118,22 @@ function fairyEnsureUI() {
   };
 }
 const fairyland = {
+  apiVersion: 1,
   id: "fairyland",
-  name: { "zh-TW": "童話大陸", en: "Fairyland" },
   monsters: [
-    { id: "fairy-habi-rabbit", name: "哈比兔", level: 3, hp: 55, speed: 95, damage: 6, exp: 10, radius: 18, sprite: "poring" },
-    { id: "fairy-bubble-slime", name: "泡泡史萊姆", level: 5, hp: 80, speed: 65, damage: 8, exp: 14, radius: 20, sprite: "poring" },
-    { id: "fairy-star-fox", name: "星塵狐", level: 9, hp: 150, speed: 110, damage: 13, exp: 26, radius: 19, sprite: "poring" },
-    { id: "fairy-guard-dog", name: "金銀城守衛犬", level: 13, hp: 260, speed: 90, damage: 18, exp: 42, radius: 22, sprite: "poring" },
+    { id: "fairy_habi_rabbit", name: "Habi Rabbit", level: 3, hp: 55, speed: 95, damage: 6, exp: 10, radius: 18, sprite: "poring" },
+    { id: "fairy_bubble_slime", name: "Bubble Slime", level: 5, hp: 80, speed: 65, damage: 8, exp: 14, radius: 20, sprite: "poring" },
+    { id: "fairy_star_fox", name: "Star Fox", level: 9, hp: 150, speed: 110, damage: 13, exp: 26, radius: 19, sprite: "poring" },
+    { id: "fairy_guard_dog", name: "Gold Silver Guard Dog", level: 13, hp: 260, speed: 90, damage: 18, exp: 42, radius: 22, sprite: "poring" },
   ],
   soloWaves: [
-    { stage: 1, wave: 2, monster: "fairy-habi-rabbit", count: 8, interval: 1.2 },
-    { stage: 1, wave: 3, monster: "fairy-bubble-slime", count: 6, interval: 1.4 },
-    { stage: 2, wave: 2, monster: "fairy-star-fox", count: 6, interval: 1.3 },
-    { stage: 3, wave: 2, monster: "fairy-guard-dog", count: 5, interval: 1.5 },
+    { stage: "prontera", wave: 0, monster: "fairy_habi_rabbit" },
+    { stage: "prontera", wave: 1, monster: "fairy_bubble_slime" },
+    { stage: "prontera", wave: 2, monster: "fairy_star_fox" },
+    { stage: "prontera", wave: 3, monster: "fairy_guard_dog" },
   ],
+  gearSources: { fairy_habi_rabbit: "poring", fairy_bubble_slime: "poring", fairy_star_fox: "poring", fairy_guard_dog: "poring" },
+  translations: { "zh-TW": { "Habi Rabbit": "哈比兔", "Bubble Slime": "泡泡史萊姆", "Star Fox": "星塵狐", "Gold Silver Guard Dog": "金銀城守衛犬" } },
   hooks: {
     ready() { return fairyEnsureUI(); },
     town() { fairyMessage = "吉恩村 / 金銀城入口已開啟，點「展開」進入童話大陸。"; return fairyEnsureUI(); },
