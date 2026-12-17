@@ -1,7 +1,9 @@
 // Register reviewed, same-site MODs here. See docs/extensions.md.
 import { p2p } from "./p2p/index.js";
 
-// ===== 童話大陸 MOD（Fairyland）=====
+// ===== 童話大陸：怪物與幻獸寵物（融入式新增，無外接面板）=====
+// 原遊戲流程不變：童話怪物出現在戰鬥波次；戰鬥中自動以封印石捕捉幻獸，
+// 捕捉後寵物跟隨玩家；魔幣/可因/封印石顯示在遊戲 HUD 裡。
 const FAIRY_KEY = "fairyland-mod-v1";
 const fairyPets = [
   { id: "habi", name: "哈比兔", emoji: "🐰" },
@@ -10,113 +12,96 @@ const fairyPets = [
   { id: "guarddog", name: "金銀城守衛犬", emoji: "🐶" },
 ];
 function fairyLoad() {
-  const base = { magicCoins: 0, kain: 100, seals: 10, pet: null, petLevel: 1, captures: 0 };
+  const base = { magicCoins: 0, kain: 100, seals: 10, pet: null, petLevel: 1, captures: 0, battleKills: 0 };
   try { return { ...base, ...JSON.parse(globalThis.localStorage?.getItem(FAIRY_KEY) || "{}") }; }
   catch { return base; }
 }
 let fairyState = fairyLoad();
-let fairyRoot = null, fairyPetEl = null, fairyExpanded = false;
-let fairySelected = "habi", fairyLocation = "吉恩村";
-let fairyMessage = "歡迎來到童話大陸！從吉恩村出發，或前往金銀城逛攤位。";
-let fairyPointer = { x: 120, y: 220 }, fairyPetPos = { x: 80, y: 260 };
-let fairyFollowTimer = null, fairyListening = false;
 function fairySave() { try { globalThis.localStorage?.setItem(FAIRY_KEY, JSON.stringify(fairyState)); } catch {} }
 function fairyPet() { return fairyPets.find((p) => p.id === fairyState.pet) || null; }
-function fairyRender() {
-  if (!fairyRoot) return;
+
+// 小提示（原生風格 toast，自動消失，不是面板）
+let fairyToastEl = null, fairyToastTimer = null;
+function fairyToast(text) {
+  if (typeof document === "undefined") return;
+  if (!fairyToastEl) {
+    fairyToastEl = document.createElement("div");
+    fairyToastEl.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483000;background:rgba(20,16,40,.88);color:#ffe082;border:1px solid rgba(255,213,77,.7);border-radius:999px;padding:6px 14px;font:13px/1.3 system-ui,sans-serif;pointer-events:none;white-space:nowrap";
+    document.body.appendChild(fairyToastEl);
+  }
+  fairyToastEl.textContent = text;
+  fairyToastEl.style.display = "block";
+  clearTimeout(fairyToastTimer);
+  fairyToastTimer = setTimeout(() => { if (fairyToastEl) fairyToastEl.style.display = "none"; }, 3200);
+}
+
+// 貨幣顯示進遊戲 HUD（#hud / #timer-box 裡的小 chip）
+function fairyHud() {
+  if (typeof document === "undefined") return;
+  const host = document.getElementById("timer-box") || document.getElementById("hud");
+  if (!host) return;
+  let chip = document.getElementById("fairyland-hud");
+  if (!chip) {
+    chip = document.createElement("span");
+    chip.id = "fairyland-hud";
+    chip.style.cssText = "margin-left:6px;font-size:12px;color:#ffe082;white-space:nowrap";
+    host.appendChild(chip);
+  }
   const pet = fairyPet();
-  const petText = pet ? pet.emoji + pet.name + " Lv." + fairyState.petLevel : "尚無幻獸";
-  const detail = fairyExpanded ? `
-    <div style="margin-top:8px;line-height:1.5">
-      <div>📍場景入口：<b>${fairyLocation}</b></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">
-        <button data-act="loc" data-v="吉恩村">🏡 吉恩村</button>
-        <button data-act="loc" data-v="金銀城">🏰 金銀城</button>
-      </div>
-      <div>幻獸（點選後用封印石捕捉，成功率 75%）：</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">
-        ${fairyPets.map((p) => `<button data-act="select" data-v="${p.id}" style="${fairySelected === p.id ? "outline:2px solid #ffd54d;" : ""}">${p.emoji} ${p.name}</button>`).join("")}
-      </div>
-      <button data-act="capture">🔮 用封印石捕捉（剩 ${fairyState.seals}）</button>
-      <div style="margin-top:10px">🏪 <b>攤位商店</b>（金銀城攤位）</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">
-        <button data-act="buy-seal">封印石 50魔幣</button>
-        <button data-act="buy-seal-kain">封印石 5可因</button>
-        <button data-act="feed">幻獸飼料 20魔幣</button>
-        <button data-act="exchange">100魔幣兌10可因</button>
-      </div>
-      <div style="opacity:.9">戰鬥擊敗怪物時，2% 機率掉落 1–100 魔幣。</div>
-      <div style="margin-top:6px;color:#ffe082">${fairyMessage}</div>
-    </div>` : "";
-  fairyRoot.innerHTML = `
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <b>🏰 童話大陸</b><span>🪙魔幣 ${fairyState.magicCoins}</span>
-      <span>💠可因 ${fairyState.kain}</span><span>🔮封印石 ${fairyState.seals}</span>
-      <span>${petText}</span>
-      <button data-act="toggle">${fairyExpanded ? "收起" : "展開"}</button>
-    </div>${detail}`;
-  fairyRoot.querySelectorAll("button").forEach((b) => {
-    b.style.cssText = "background:#4a3577;color:#fff;border:1px solid #ffd54d;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:13px";
-  });
-  if (fairyPetEl) fairyPetEl.textContent = pet ? pet.emoji : "";
+  chip.textContent = "🪙" + fairyState.magicCoins + " 💠" + fairyState.kain + " 🔮" + fairyState.seals + (pet ? " " + pet.emoji + "Lv." + fairyState.petLevel : "");
 }
-function fairyOnClick(event) {
-  const btn = event.target.closest("button[data-act]"); if (!btn) return;
-  const act = btn.dataset.act, v = btn.dataset.v;
-  if (act === "toggle") fairyExpanded = !fairyExpanded;
-  else if (act === "loc") { fairyLocation = v; fairyMessage = v === "吉恩村" ? "已抵達吉恩村：哈比兔在村外草原出沒，準備封印石吧！" : "已抵達金銀城：攤位商店與幻獸市集開張中！"; }
-  else if (act === "select") fairySelected = v;
-  else if (act === "capture") {
-    if (fairyState.seals <= 0) fairyMessage = "封印石不足，請到攤位商店購買。";
-    else {
-      fairyState.seals -= 1;
-      const target = fairyPets.find((p) => p.id === fairySelected);
-      if (Math.random() < 0.75) {
-        if (fairyState.pet === target.id) fairyState.petLevel += 1; else { fairyState.pet = target.id; fairyState.petLevel = 1; }
-        fairyState.captures += 1;
-        fairyMessage = "封印成功！" + target.emoji + target.name + " 成為你的幻獸，會跟隨你移動。";
-      } else fairyMessage = target.name + " 掙脫了封印，再試一次！";
-    }
-  }
-  else if (act === "buy-seal") { if (fairyState.magicCoins >= 50) { fairyState.magicCoins -= 50; fairyState.seals += 1; fairyMessage = "攤位購入封印石 x1。"; } else fairyMessage = "魔幣不足（需 50）。"; }
-  else if (act === "buy-seal-kain") { if (fairyState.kain >= 5) { fairyState.kain -= 5; fairyState.seals += 1; fairyMessage = "以可因購入封印石 x1。"; } else fairyMessage = "可因不足（需 5）。"; }
-  else if (act === "feed") {
-    if (!fairyState.pet) fairyMessage = "先捕捉一隻幻獸再餵飼料。";
-    else if (fairyState.magicCoins >= 20) { fairyState.magicCoins -= 20; fairyState.petLevel += 1; fairyMessage = fairyPet().name + " 吃了飼料，升到 Lv." + fairyState.petLevel + "！"; }
-    else fairyMessage = "魔幣不足（需 20）。";
-  }
-  else if (act === "exchange") { if (fairyState.magicCoins >= 100) { fairyState.magicCoins -= 100; fairyState.kain += 10; fairyMessage = "兌換成功：+10 可因。"; } else fairyMessage = "魔幣不足（需 100）。"; }
-  fairySave(); fairyRender();
-}
+
+// 寵物跟隨（只有寵物本身，沒有面板）
+let fairyPetEl = null, fairyPointer = { x: 160, y: 300 }, fairyPetPos = { x: 120, y: 340 };
+let fairyFollowTimer = null, fairyListening = false;
 function fairyOnPointer(event) { fairyPointer = { x: event.clientX, y: event.clientY }; }
-function fairyEnsureUI() {
+function fairyEnsurePet() {
   if (typeof document === "undefined") return () => {};
-  if (!document.getElementById("fairyland-mod")) {
-    fairyRoot = document.createElement("div");
-    fairyRoot.id = "fairyland-mod";
-    fairyRoot.style.cssText = "position:fixed;left:10px;top:64px;z-index:2147483000;max-width:min(92vw,380px);background:rgba(35,22,68,.94);color:#fff;border:2px solid #ffd54d;border-radius:14px;padding:10px 12px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.45)";
-    fairyRoot.addEventListener("click", fairyOnClick);
-    document.body.appendChild(fairyRoot);
+  if (!document.getElementById("fairyland-pet")) {
     fairyPetEl = document.createElement("div");
     fairyPetEl.id = "fairyland-pet";
-    fairyPetEl.style.cssText = "position:fixed;left:0;top:0;z-index:2147482999;font-size:36px;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.6)";
+    fairyPetEl.style.cssText = "position:fixed;left:0;top:0;z-index:60;font-size:30px;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.55);text-align:center;line-height:1";
     document.body.appendChild(fairyPetEl);
-  } else { fairyRoot = document.getElementById("fairyland-mod"); fairyPetEl = document.getElementById("fairyland-pet"); }
+  } else fairyPetEl = document.getElementById("fairyland-pet");
+  const pet = fairyPet();
+  fairyPetEl.innerHTML = pet ? pet.emoji + `<div style="font-size:10px;color:#fff">${pet.name} Lv.${fairyState.petLevel}</div>` : "";
   if (!fairyListening) { globalThis.addEventListener("pointermove", fairyOnPointer); fairyListening = true; }
   if (!fairyFollowTimer) {
     fairyFollowTimer = setInterval(() => {
-      fairyPetPos.x += (fairyPointer.x + 28 - fairyPetPos.x) * 0.08;
-      fairyPetPos.y += (fairyPointer.y + 28 - fairyPetPos.y) * 0.08;
+      fairyPetPos.x += (fairyPointer.x + 26 - fairyPetPos.x) * 0.07;
+      fairyPetPos.y += (fairyPointer.y + 26 - fairyPetPos.y) * 0.07;
       if (fairyPetEl) fairyPetEl.style.transform = `translate(${fairyPetPos.x}px,${fairyPetPos.y}px)`;
-    }, 50);
+      fairyHud();
+    }, 60);
   }
-  fairyRender();
+  fairyHud();
   return () => {
     if (fairyFollowTimer) { clearInterval(fairyFollowTimer); fairyFollowTimer = null; }
     if (fairyListening) { globalThis.removeEventListener("pointermove", fairyOnPointer); fairyListening = false; }
-    fairyRoot?.remove(); fairyPetEl?.remove(); fairyRoot = null; fairyPetEl = null;
+    fairyPetEl?.remove(); fairyPetEl = null;
+    document.getElementById("fairyland-hud")?.remove();
   };
 }
+
+// 封印石捕捉：戰鬥累計擊殺達門檻時自動擲封印石（75% 成功）
+const FAIRY_CAPTURE_AT = [10, 60, 140, 260];
+function fairyTryCapture() {
+  const idx = Math.min(fairyState.captures, fairyPets.length - 1);
+  const target = fairyPets[idx];
+  if (fairyState.seals <= 0) { fairyToast("🔮 封印石不足，無法捕捉 " + target.name); return; }
+  fairyState.seals -= 1;
+  if (Math.random() < 0.75) {
+    if (fairyState.pet === target.id) fairyState.petLevel += 1;
+    else { fairyState.pet = target.id; fairyState.petLevel = 1; }
+    fairyState.captures += 1;
+    fairyToast("🔮 封印成功！" + target.emoji + target.name + " 成為你的寵物，跟隨參戰！");
+  } else {
+    fairyToast("🔮 " + target.name + " 掙脫了封印…繼續戰鬥再試！");
+    fairyState.battleKills = Math.max(0, fairyState.battleKills - 5);
+  }
+  fairySave(); fairyEnsurePet(); fairyHud();
+}
+
 const fairyland = {
   apiVersion: 1,
   id: "fairyland",
@@ -135,10 +120,9 @@ const fairyland = {
   gearSources: { fairy_habi_rabbit: "poring", fairy_bubble_slime: "poring", fairy_star_fox: "poring", fairy_guard_dog: "poring" },
   translations: { "zh-TW": { "Habi Rabbit": "哈比兔", "Bubble Slime": "泡泡史萊姆", "Star Fox": "星塵狐", "Gold Silver Guard Dog": "金銀城守衛犬" } },
   hooks: {
-    ready() { return fairyEnsureUI(); },
-    town() { fairyMessage = "吉恩村 / 金銀城入口已開啟，點「展開」進入童話大陸。"; return fairyEnsureUI(); },
+    town() { return fairyEnsurePet(); },
     battle(context) {
-      const cleanup = fairyEnsureUI();
+      const cleanup = fairyEnsurePet();
       let lastKills = null;
       const timer = setInterval(() => {
         let s = null; try { s = context?.stats?.(); } catch {}
@@ -147,14 +131,21 @@ const fairyland = {
         if (typeof kills !== "number") return;
         if (lastKills === null) { lastKills = kills; return; }
         const delta = Math.max(0, kills - lastKills); lastKills = kills;
+        if (!delta) return;
+        fairyState.battleKills += delta;
         for (let i = 0; i < delta; i++) {
           if (Math.random() < 0.02) {
             const amount = 1 + Math.floor(Math.random() * 100);
             fairyState.magicCoins += amount;
-            fairyMessage = "🪙 魔幣掉落！獲得 " + amount + " 魔幣。";
-            fairySave(); fairyRender();
+            fairyToast("🪙 魔幣掉落！+" + amount + " 魔幣");
           }
         }
+        const need = FAIRY_CAPTURE_AT[Math.min(fairyState.captures, FAIRY_CAPTURE_AT.length - 1)];
+        if (fairyState.battleKills >= need && fairyState.captures < 99) {
+          fairyState.battleKills = 0;
+          fairyTryCapture();
+        }
+        fairySave(); fairyHud();
       }, 500);
       return () => { clearInterval(timer); cleanup(); };
     },
