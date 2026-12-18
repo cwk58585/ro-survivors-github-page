@@ -599,20 +599,35 @@ html.phone-ui #charselect .brand {
   grid-template-columns:repeat(5,1fr);
   gap:0;
   align-items:center;
-  background:var(--ph-panel);
-  box-shadow:var(--hud-shadow);
-  border:1px solid #667ba4;
-  border-radius:14px;
+  /* Town dock （聊天／好友／南門組隊聊天／角色／換角）: pearl panel with a
+     gold hairline and cell dividers. The bottom offset stays --ph-bottom;
+     the Muse wrapper calibrates its iframe height so this bar sits flush
+     above the Muse tab bar instead of floating a safe-area above it. */
+  background:
+    linear-gradient(90deg,
+      transparent calc(20% - .5px), rgba(120,144,190,.4) calc(20% - .5px), rgba(120,144,190,.4) calc(20% + .5px), transparent calc(20% + .5px),
+      transparent calc(40% - .5px), rgba(120,144,190,.4) calc(40% - .5px), rgba(120,144,190,.4) calc(40% + .5px), transparent calc(40% + .5px),
+      transparent calc(60% - .5px), rgba(120,144,190,.4) calc(60% - .5px), rgba(120,144,190,.4) calc(60% + .5px), transparent calc(60% + .5px),
+      transparent calc(80% - .5px), rgba(120,144,190,.4) calc(80% - .5px), rgba(120,144,190,.4) calc(80% + .5px), transparent calc(80% + .5px)),
+    linear-gradient(180deg,#ffffff 0%,#f2f7ff 42%,#e2edfd 58%,#cfdff8 100%);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -2px 0 rgba(185,138,46,.4), inset 0 0 0 1px rgba(255,255,255,.65), 0 8px 22px rgba(10,32,74,.38);
+  border:1px solid #b98a2e;
+  border-radius:18px;
 }
 .phone-ui #lobby-actions .ro-btn,
 .phone-ui body:not(.in-south-gate-town) #lobby-ui #chat-toggle {
   display:flex; flex-direction:column; justify-content:center; align-items:center;
-  color:var(--ph-ink); font-weight:800; line-height:1.1; font-size:13px; white-space:normal;
+  color:#22365e; font-weight:800; line-height:1.1; font-size:13px; white-space:normal;
   height:100%; padding:2px; gap:4px; text-align:center;
-  border:0; border-radius:9px; background:none; box-shadow:none;
+  border:0; border-radius:14px; background:none; box-shadow:none;
+  text-shadow:0 1px 0 rgba(255,255,255,.9);
 }
-.phone-ui #lobby-actions .ro-btn:active { background:#d8e9ff; }
-.phone-ui #lobby-actions .phone-icon { width:24px; height:24px; color:#315995; }
+.phone-ui #lobby-actions .ro-btn:active {
+  background:radial-gradient(130% 150% at 50% 0%,#fff6d8,#ffe08a 58%,#f7c948);
+  color:#5c3d00;
+}
+.phone-ui #lobby-actions #lobby-switch:active { border-radius:14px 18px 18px 14px; }
+.phone-ui #lobby-actions .phone-icon { width:24px; height:24px; color:#2c4f8f; filter:drop-shadow(0 1px 1px rgba(255,255,255,.9)); }
 .phone-ui #lobby-actions #lobby-options {
   position:fixed; top:var(--ph-top); right:var(--ph-right); height:44px; width:44px;
   font-size:0; gap:0; border:1px solid #647da8; border-radius:50%; background:var(--ph-chrome); box-shadow:var(--ph-shadow);
@@ -629,7 +644,12 @@ html.phone-ui #charselect .brand {
   position:absolute; top:auto; bottom:var(--ph-bottom); left:calc(50% - var(--dock) / 2);
   height:var(--dock-height); width:calc(var(--dock) / 5); font-size:0;
 }
-.phone-ui #lobby-ui #chat-toggle.on .phone-icon { color:#315995; }
+.phone-ui #lobby-ui #chat-toggle.on .phone-icon { color:#5c3d00; }
+.phone-ui body:not(.in-south-gate-town) #lobby-ui #chat-toggle.on {
+  background:radial-gradient(130% 150% at 50% 0%,#fff6d8,#ffe08a 58%,#f7c948);
+  border-radius:18px 14px 14px 18px;
+  color:#5c3d00;
+}
 .phone-ui body:not(.in-south-gate-town) #lobby-ui .phone-chat-label { display:block; font-size:13px; }
 .phone-ui body:not(.in-south-gate-town) #lobby-ui #lobby-prompt {
   bottom:calc(var(--ph-bottom) + var(--dock-height) + 14px);
