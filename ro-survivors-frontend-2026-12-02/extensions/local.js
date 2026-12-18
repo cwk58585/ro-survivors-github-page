@@ -442,6 +442,8 @@ if (g.gr === 3 || g.rare) return "史詩";
 if (g.gr === 2 || (g.cardSlots || 0) >= 2) return "稀有";
 return "普通";
 }
+const ABIL_NAMES=["攻擊兩次", "連擊之心", "麻痺毒牙", "石化凝視", "自動職業技能", "職業共鳴", "隕石召喚", "暴擊濺射", "冰爆", "熔岩地獄", "祝福暴擊", "閃避反擊", "穿透之心", "疾風步", "時光魔力", "守護鐘", "沉默抵抗", "夢魘詛咒", "擊殺經驗", "近戰反射", "吸血蒼蠅", "流血反擊", "瑪雅反擊", "獸人寶石", "範圍精通", "普攻加速", "狂暴之力", "疾風冷卻", "疾跑", "鷹眼暴擊", "穿心箭", "致命一擊", "幻影閃避", "擴散領域", "長臂猿", "疾風彈道", "學者之心", "屠龍者", "精英獵手", "金幣運", "尋寶者", "殘血流血", "血之渴望", "巨人體魄", "背水一戰", "劇毒精通", "藥劑大師", "詠唱加速", "鋼鐵皮膚", "吸血鬼", "毒霧", "暴擊暈眩", "寶石運", "寶箱折扣", "生命泉源", "鐵壁", "再生", "靜坐回復", "移動回復", "力量祝福", "敏捷祝福", "體質祝福", "智慧祝福", "靈巧祝福", "幸運祝福", "多重投射", "不死鳥", "拾取磁石", "近戰精通", "遠程精通", "魔法精通", "混合精通", "攻擊力", "魔法攻擊", "遠程攻擊", "防禦力", "忍耐減傷", "忍耐反射", "毒素疊加", "毒素延長", "毒素緩速", "毒素易傷", "毒素擴散", "毒素加速", "音速投擲", "步法傷害", "步法連鎖", "步法拾取", "燃燒暴擊", "暴擊掃射", "火焰鏡像", "風暴漩渦", "瞬發詠唱", "石化易傷", "金幣自給", "免費寶箱", "回復強化", "藥水掉落", "五秒回復", "百分比回復", "最大HP倍率", "範圍基礎", "距離基礎", "移速基礎", "範圍奔跑", "灌注元素", "雷電導管", "全冷箭", "手推車獨行", "火焰風暴", "隱身扇擊", "跳躍近戰", "跳躍遠程", "跳躍魔法", "技能近戰", "技能遠程", "雙倍麻痺", "三連擊", "職業覺醒", "隕石雨", "吸血盛宴", "不滅之軀", "狂戰士", "神速", "致命毒牙", "影分身步", "寶藏獵人", "經驗洪流", "金山", "巨龍之心", "鳳凰羽", "多重箭雨"];
+function gearSlotsOf(g) { return g.og ? Math.max(g.cardSlots || 0, (g.slot === "weapon" ? 2 : 1) + ((g.gr || 0) >= 4 ? 1 : 0)) : (g.cardSlots || 0); }
 function gearSetPool(list) {
 if (!Array.isArray(list) || list.length < 30) return;
 const seen = new Set();
@@ -465,10 +467,17 @@ results.push(tiers[rarity][Math.floor(Math.random() * tiers[rarity].length)]);
 a.kafra -= cost;
 a.inventory = Array.isArray(a.inventory)? a.inventory: [];
 for (const g of results) {
+const abN = g.rarity === "MVP" || g.rarity === "傳說" ? 3 : g.rarity === "史詩" ? 2 : 1;
+const abScale = g.rarity === "MVP" ? 2.2 : g.rarity === "傳說" ? 1.8 : g.rarity === "史詩" ? 1.4 : g.rarity === "稀有" ? 1.1 : 0.8;
+const affixes = [];
+const usedAb = new Set();
+while (affixes.length < abN) { const ai = Math.floor(Math.random() * ABIL_NAMES.length); if (usedAb.has(ai)) continue; usedAb.add(ai); affixes.push({ stat: "ab" + ai, value: abScale }); }
+g._ab = [...usedAb].map(ai => ABIL_NAMES[ai]);
 a.inventory.push({
 uid: Math.random().toString(36).slice(2, 10) + Date.now().toString(36) + a.inventory.length,
 itemId: g.id,
-cards: Array.from({ length: g.cardSlots || 0}, () => null),
+cards: Array.from({ length: gearSlotsOf(g)}, () => null),
+affixes,
 isNew: true,
 });
 }
@@ -489,7 +498,7 @@ const order = { "MVP": 0, "傳說": 1, "史詩": 2, "稀有": 3, "普通": 4};
 const rows = [...results].sort((x, y) => order[x.rarity] - order[y.rarity]).slice(0, 100).map(g =>
 `<div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:3px 8px;margin:3px 0">
 <img src="${esc(g.icon || "")}" alt="" style="width:28px;height:28px;object-fit:contain;flex:none" onerror="this.style.display='none'">
-<span style="text-align:left;flex:1"><b>${g.rarity === "MVP"? "👑": ""}${esc(g.name)}</b> <small>${slotName[g.slot] || g.slot}${g.og? "・原創": ""}${g.effect? "・" + esc(g.effect): ""}</small></span></div>`).join("");
+<span style="text-align:left;flex:1"><b>${g.rarity === "MVP"? "👑": ""}${esc(g.name)}</b> <small>${slotName[g.slot] || g.slot}・🃏卡槽×${gearSlotsOf(g)}${g.og? "・原創": ""}${g._ab? "・✨" + esc(g._ab.join("、")): ""}${g.effect? "・" + esc(g.effect): ""}</small></span></div>`).join("");
 box.innerHTML = `<div style="font-weight:800;font-size:16px">🎰 扭蛋商人</div>
 <div>🎫卡普拉點數 ${kafraBalance()}</div>
 <div style="font-size:11px">全部 ${gearPoolAll.length || "…"} 件武器裝備都抽得到（含原創400件）：普通50% 稀有30% 史詩14% 傳說5% 👑MVP 1%<br>沒保底，純機率。抽到直接進背包，全職業可用原創裝備。</div>
@@ -585,7 +594,7 @@ rows = filtered.slice(0, shown).map(g => {
 const n = owned[g.id] || 0;
 return `<div style="display:flex;align-items:center;gap:6px;background:${n? "#fff": "#eceff1"};border:1px solid #bbdefb;border-radius:10px;padding:3px 8px;margin:3px 0;${n? "": "opacity:.75"}">
 <img src="${esc(g.icon || "")}" alt="" loading="lazy" style="width:28px;height:28px;object-fit:contain;flex:none" onerror="this.style.display='none'">
-<span style="text-align:left;flex:1"><b>${g.rarity === "MVP"? "👑": ""}${esc(g.name)}</b> <small>${slotName2[g.slot] || g.slot}${g.og? "・原創通用": ""}${g.effect? "・" + esc(g.effect): ""}</small></span>
+<span style="text-align:left;flex:1"><b>${g.rarity === "MVP"? "👑": ""}${esc(g.name)}</b> <small>${slotName2[g.slot] || g.slot}・🃏卡槽×${gearSlotsOf(g)}${g.og? "・原創通用": ""}${g.effect? "・" + esc(g.effect): ""}</small></span>
 <span style="flex:none;font-size:11px;font-weight:800;color:${n? "#2e7d32": "#78909c"}">${n? `✅×${n}`: "未收集"}</span></div>`;
 });
 }
