@@ -346,3 +346,10 @@ body.in-lobby::after{
 }
 .in-lobby .chat-bubble::after{ background:#fdf6ea; border-right-color:rgba(217,169,74,.8); border-bottom-color:rgba(217,169,74,.8); }
 @media (prefers-reduced-motion:reduce){ body.in-lobby::after{ animation:none } }
+
+/* ===== 2026-12-18 實體感層（主城：名牌/地點牌/提示） ===== */
+#lobby-place{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.35),0 5px 0 rgba(10,40,30,.6),0 16px 32px rgba(8,28,68,.5) !important}
+#lobby-prompt{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(90,8,24,.5),0 5px 0 rgba(110,15,35,.75),0 14px 28px rgba(120,10,30,.5) !important}
+#lobby-prompt:active{transform:translateY(3px)}
+.chat-bubble{box-shadow:0 3px 0 rgba(150,115,55,.45),0 10px 20px rgba(8,28,68,.35) !important}
+#lobby-labels>*{filter:drop-shadow(0 3px 4px rgba(5,15,40,.55))}
