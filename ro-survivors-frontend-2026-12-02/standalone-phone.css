@@ -1080,3 +1080,12 @@ html.phone-ui{
 /* HUD 血條聖誕紅光澤、經驗條金 */
 .phone-ui #basic-info .bar.hp>i,.phone-ui #basic-info .bar.hp>span{ background:linear-gradient(180deg,#ff7a8a,#d93a52 55%,#a51f38); }
 .phone-ui #basic-info .bar.exp>i,.phone-ui #basic-info .bar.exp>span{ background:linear-gradient(180deg,#ffe9a8,#f3c94f 60%,#d9a94a); }
+
+/* ===== 2026-12-18 實體感層（手機：底欄/名牌/聊天） ===== */
+.phone-ui #lobby-actions{box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -4px 0 rgba(150,105,40,.4),0 5px 0 rgba(110,78,28,.55),0 16px 32px rgba(10,25,60,.5) !important}
+.phone-ui #lobby-actions .ro-btn:active{transform:translateY(3px) !important;box-shadow:inset 0 3px 7px rgba(90,65,25,.45) !important}
+.phone-ui #lobby-place{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.35),0 5px 0 rgba(10,40,30,.6),0 16px 32px rgba(8,28,68,.5) !important}
+.phone-ui #lobby-chat{box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(150,105,40,.35),0 5px 0 rgba(110,78,28,.5),0 18px 36px rgba(8,28,68,.5) !important}
+.phone-ui #chat-log{box-shadow:inset 0 4px 10px rgba(90,70,35,.28)}
+.phone-ui .chat-bubble{box-shadow:0 3px 0 rgba(150,115,55,.45),0 10px 20px rgba(8,28,68,.35) !important}
+.phone-ui #basic-info{filter:drop-shadow(0 6px 12px rgba(5,15,40,.5))}
