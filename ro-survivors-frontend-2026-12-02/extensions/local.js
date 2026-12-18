@@ -209,10 +209,11 @@ function paintMercIcons(root) {
     } catch { el.textContent = "👾"; }
   });
 }
-let mercFollowEl = null, mercUnits = [], mercRaf = null, mercTargetFn = null, mercLootFn = null, mercCollectFn = null;
+let mercFollowEl = null, mercUnits = [], mercRaf = null, mercTargetFn = null, mercLootFn = null, mercCollectFn = null, mercFollowToken = 0;
 let mercPos = { x: 160, y: 340 };
 function mercEnsureFollow() {
   if (typeof document === "undefined") return () => {};
+  const token = ++mercFollowToken;
   document.getElementById("ro-merc-follow")?.remove();
   mercFollowEl = document.createElement("div");
   mercFollowEl.id = "ro-merc-follow";
@@ -250,7 +251,7 @@ function mercEnsureFollow() {
       if (u.fetchCd <= 0) {
         const loot = loots.find(l => !taken.has(l.tag) || l.tag === u.fetch?.tag);
         if (loot && (!u.fetch || loot.d < (u.fetch.d || 9999) * 0.6)) {
-          if (u.fetch && loot.tag !== u.fetch.tag) taken.delete(u.fetch.tag);
+          if (u.fetch && loot.tag !== u.fetch.tag) { taken.delete(u.fetch.tag); u.fetchT = 0; }
           u.fetch = loot; taken.add(loot.tag);
         }
       }
@@ -267,15 +268,16 @@ function mercEnsureFollow() {
         // 等角投影（遊戲地圖是等角視角），並夾在畫面內
         gx = Math.max(36, Math.min(innerWidth - 36, px + (u.fetch.dx - u.fetch.dy) * 0.42));
         gy = Math.max(90, Math.min(innerHeight - 120, py + (u.fetch.dx + u.fetch.dy) * 0.21 + 24));
-        speed = 9.5 * (1 + (u.m.alloc?.haste || 0) * 0.12);
-        const near = Math.hypot(gx - u.x, gy - u.y) < 44;
-        const timedOut = u.fetchT > 50 && (u.fetch.d || 9999) < 760;
+        speed = 13 * (1 + (u.m.alloc?.haste || 0) * 0.12);
+        const near = Math.hypot(gx - u.x, gy - u.y) < 52;
+        // 追一小段就撿：掉落再遠/玩家跑再快也不會卡住不撿
+        const timedOut = u.fetchT > 42;
         if (near || timedOut) {
           let got = null;
           try { got = mercCollectFn?.(u.fetch.tag); } catch {}
           const kind = typeof got === "string" ? got : got?.kind;
           if (kind) mercGainExp(u.m, kind.startsWith("gem") ? Math.min(20, 3 + (got?.value || 1)) : 6, i);
-          u.fetch = null; u.fetchT = 0; u.fetchCd = 6;
+          u.fetch = null; u.fetchT = 0; u.fetchCd = 2;
           const fx = document.createElement("div");
           fx.textContent = kind === "zeny" ? "🪙" : kind === "meat" ? "🍖" : kind === "magnet" ? "🧲" : "💎";
           fx.style.cssText = `position:fixed;left:${u.x}px;top:${u.y - 56}px;z-index:8;pointer-events:none;font-size:26px;filter:drop-shadow(0 0 8px gold);transition:transform .7s ease-out,opacity .7s`;
@@ -311,7 +313,7 @@ function mercEnsureFollow() {
   };
   if (mercRaf) cancelAnimationFrame(mercRaf);
   mercRaf = requestAnimationFrame(tick);
-  return () => { if (mercRaf) cancelAnimationFrame(mercRaf); mercRaf = null; mercFollowEl?.remove(); mercFollowEl = null; mercUnits = []; };
+  return () => { if (token !== mercFollowToken) return; if (mercRaf) cancelAnimationFrame(mercRaf); mercRaf = null; mercFollowEl?.remove(); mercFollowEl = null; mercUnits = []; };
 }
 function drawMerc() {
   const roll = Math.random();
