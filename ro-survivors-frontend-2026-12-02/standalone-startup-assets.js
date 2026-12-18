@@ -50,7 +50,7 @@ async function unpack(pack, assets, get, compressed) {
 // Both generations of the index are supported during a rolling deployment.
 // A bad pack is discarded as a unit. The original files remain authoritative.
 export async function loadStartupAssets(manifest, {
-  base = document.baseURI, fetcher = fetch, maxConcurrent = 4, timeout = 90000,
+  base = document.baseURI, fetcher = fetch, maxConcurrent = 8, timeout = 90000,
   phase = "startup", index, verified,
 } = {}) {
   const assets = new URL("assets/", base);
@@ -109,10 +109,16 @@ export async function loadStartupAssets(manifest, {
 export async function prepareAssets(scene, { manifestUrl, loadTexture, createSheet, progress,
   base = document.baseURI, fetcher = fetch }) {
   const get = reader(fetcher, 30000);
-  const [manifest, index] = await Promise.all([
-    get(new URL(manifestUrl, base), "no-cache").then(response => response.json()),
+  let [manifest, index] = await Promise.all([
+    get(new URL(manifestUrl, base)).then(response => response.json()),
     get(new URL("assets/startup-packs.json", base), "no-cache").then(response => response.json()).catch(() => ({})),
   ]);
+  // The 1.8 MB manifest is HTTP-cached; only revalidate it when the fresh
+  // pack index proves the cached copy belongs to an older deployment.
+  if (index?.manifestHash &&
+      index.manifestHash !== await hash(new TextEncoder().encode(JSON.stringify(manifest)))) {
+    manifest = await get(new URL(manifestUrl, base), "no-cache").then(response => response.json());
+  }
   scene.manifest = manifest;
   for (const name of ["icons", "sounds", "bgm"]) {
     for (const [id, file] of Object.entries(manifest[name])) scene[name].set(id, "assets/" + file);
@@ -124,7 +130,7 @@ export async function prepareAssets(scene, { manifestUrl, loadTexture, createShe
     ? index.silentMaps : []);
   const sprites = Object.entries(manifest.sprites);
   let completed = 0;
-  await forEachLimited(sprites, 8, async ([id, file]) => {
+  await forEachLimited(sprites, 16, async ([id, file]) => {
     const path = "assets/" + file;
     const data = await catalog.json(path);
     const url = path.slice(0, path.lastIndexOf("/") + 1) + data.image;
@@ -158,12 +164,7 @@ export async function prepareAssets(scene, { manifestUrl, loadTexture, createShe
 async function prepareBattle(scene, loadTexture, assets) {
   const manifest = scene.manifest;
   const [catalog] = await Promise.all([assets, scene.entryMedia?.loadItems()]);
-  const textures = [
-    ...battleIcons.map(id => [scene.iconTextures, id, manifest.icons[id]]),
-    ...Object.entries(manifest.items ?? {}).map(([id, item]) => [scene.itemTextures, Number(id), item.icon]),
-    ...Object.entries(manifest.fxTextures ?? {}).map(([id, file]) => [scene.fxTextures, id, file]),
-  ];
-  await forEachLimited(textures, 8, async ([target, id, file]) => {
+  const loadTextures = (textures, limit) => forEachLimited(textures, limit, async ([target, id, file]) => {
     if (target.has(id)) return;
     const url = "assets/" + file;
     const source = scene.entryMedia?.thumbnail(url) ?? url;
@@ -171,7 +172,17 @@ async function prepareBattle(scene, loadTexture, assets) {
     if (target !== scene.fxTextures) texture.source.scaleMode = "nearest";
     target.set(id, texture);
   });
-  await forEachLimited(Object.entries(manifest.str ?? {}), 8, async ([id, file]) => {
+  const itemTextures = Object.entries(manifest.items ?? {})
+    .map(([id, item]) => [scene.itemTextures, Number(id), item.icon]);
+  // ~900 item icons only decorate drops/skills (with fallbacks); never hold
+  // battle entry for them. They keep loading in the background.
+  scene.itemTexturesTask ??= loadTextures(itemTextures, 16)
+    .catch(error => { scene.itemTexturesTask = null; console.warn("[item textures]", error); });
+  await loadTextures([
+    ...battleIcons.map(id => [scene.iconTextures, id, manifest.icons[id]]),
+    ...Object.entries(manifest.fxTextures ?? {}).map(([id, file]) => [scene.fxTextures, id, file]),
+  ], 16);
+  await forEachLimited(Object.entries(manifest.str ?? {}), 16, async ([id, file]) => {
     const url = "assets/" + file;
     const folder = url.slice(0, url.lastIndexOf("/") + 1);
     const { fps, layers } = await catalog.json(url);
