@@ -664,7 +664,8 @@ let mercDpsCollapsed = false;
 try { mercDpsCollapsed = localStorage.getItem("ro-merc-dps-collapsed") === "1"; } catch {}
 function mercFmt(n) {
   n = Math.round(n || 0);
-  if (n >= 1e8) return (n / 1e8).toFixed(2) + "億";
+  if (n >= 1e8) return (n / 1e8).toFixed(1) + "億";
+  if (n >= 1e7) return Math.round(n / 1e4) + "萬";
   if (n >= 1e4) return (n / 1e4).toFixed(1) + "萬";
   return n.toLocaleString("zh-TW");
 }
@@ -699,28 +700,28 @@ function mercDpsRender() {
   const medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"];
   const body = mercDpsEl.querySelector("[data-dps-body]");
   const head = mercDpsEl.querySelector("[data-dps-head]");
-  if (head) head.innerHTML = `<span>📊 傭兵傷害 ${mercDpsCollapsed ? "▶" : "▼"}</span><span style="color:#ffd54f">DPS ${mercFmt(teamDps)}</span><span data-dps-reset title="重置" style="padding:0 4px">↺</span>`;
+  if (head) head.innerHTML = `<span style="white-space:nowrap">📊傷害${mercDpsCollapsed ? "▶" : "▼"}</span><span style="color:#ffd54f;white-space:nowrap">${mercFmt(teamDps)}/s</span><span data-dps-reset title="重置">↺</span>`;
   if (!body) return;
   body.style.display = mercDpsCollapsed ? "none" : "block";
   if (mercDpsCollapsed) return;
   body.innerHTML = (rows.length ? rows.map((r, idx) => `
-    <div style="margin:4px 0">
-      <div style="display:flex;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden">
-        <span style="overflow:hidden;text-overflow:ellipsis">${medals[idx] || ""}${r.rarity === "MVP" ? "👑" : ""}<b>${r.name}</b> <small>Lv.${r.level}</small></span>
-        <span><b style="color:#ffe082">${mercFmt(r.total)}</b> <small>${teamTotal ? Math.round(r.total / teamTotal * 100) : 0}%</small></span>
+    <div style="margin:2px 0">
+      <div style="display:flex;justify-content:space-between;gap:2px;white-space:nowrap;overflow:hidden">
+        <span style="overflow:hidden;text-overflow:ellipsis;min-width:0">${medals[idx] || ""}${r.rarity === "MVP" ? "👑" : ""}<b>${r.name}</b></span>
+        <span style="flex:none"><b style="color:#ffe082">${mercFmt(r.total)}</b> ${teamTotal ? Math.round(r.total / teamTotal * 100) : 0}%</span>
       </div>
-      <div style="height:6px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden"><div style="height:100%;width:${Math.round(r.total / max * 100)}%;background:linear-gradient(90deg,#ff7043,#ffd54f);border-radius:99px;transition:width .3s"></div></div>
-      <div style="display:flex;justify-content:space-between;color:#cfd8dc"><span>DPS ${mercFmt(r.dps)}</span><span>💀${r.kills} 💥${r.crits}${r.skill ? ` ⚡${mercFmt(r.skill)}` : ""}</span></div>
-    </div>`).join("") : `<div style="color:#cfd8dc;padding:2px 0">尚無傷害</div>`)
-    + `<div style="border-top:1px solid rgba(255,213,79,.4);margin-top:4px;padding-top:3px;display:flex;justify-content:space-between"><span>全隊 ${mercFmt(teamTotal)}</span><span>均DPS ${mercFmt(teamTotal / elapsed)}</span></div>`;
+      <div style="height:3px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden"><div style="height:100%;width:${Math.round(r.total / max * 100)}%;background:linear-gradient(90deg,#ff7043,#ffd54f);border-radius:99px;transition:width .3s"></div></div>
+      <div style="display:flex;justify-content:space-between;gap:2px;color:#cfd8dc;font-size:8px;white-space:nowrap;overflow:hidden"><span>${mercFmt(r.dps)}/s</span><span style="flex:none">💀${r.kills} 💥${r.crits}${r.skill ? ` ⚡${mercFmt(r.skill)}` : ""}</span></div>
+    </div>`).join("") : `<div style="color:#cfd8dc;padding:1px 0">尚無傷害</div>`)
+    + `<div style="border-top:1px solid rgba(255,213,79,.4);margin-top:2px;padding-top:2px;display:flex;justify-content:space-between;gap:2px;white-space:nowrap"><span>全隊${mercFmt(teamTotal)}</span><span>均${mercFmt(teamTotal / elapsed)}/s</span></div>`;
 }
 function mercDpsStartPanel() {
   if (typeof document === "undefined" || !mercState.mercs.length) return () => {};
   mercDpsRows = new Map(); mercDpsStart = performance.now();
   mercDpsEl?.remove();
   mercDpsEl = document.createElement("div");
-  mercDpsEl.style.cssText = "position:fixed;left:8px;top:148px;width:176px;z-index:9;background:rgba(24,20,48,.78);backdrop-filter:blur(4px);border:1.5px solid rgba(255,213,79,.85);border-radius:12px;color:#fff;font:700 11px/1.45 system-ui,sans-serif;padding:6px 8px;box-shadow:0 4px 16px rgba(0,0,0,.45);pointer-events:auto";
-  mercDpsEl.innerHTML = `<div data-dps-head style="display:flex;justify-content:space-between;gap:4px;cursor:pointer;font-size:12px"></div><div data-dps-body></div>`;
+  mercDpsEl.style.cssText = "position:fixed;left:6px;top:148px;width:118px;max-width:32vw;z-index:9;background:rgba(24,20,48,.72);backdrop-filter:blur(4px);border:1px solid rgba(255,213,79,.8);border-radius:8px;color:#fff;font:700 9px/1.3 system-ui,sans-serif;padding:4px 6px;box-shadow:0 3px 10px rgba(0,0,0,.4);pointer-events:auto";
+  mercDpsEl.innerHTML = `<div data-dps-head style="display:flex;justify-content:space-between;gap:2px;cursor:pointer;font-size:9px;white-space:nowrap"></div><div data-dps-body></div>`;
   mercDpsEl.querySelector("[data-dps-head]").addEventListener("click", e => {
     if (e.target.closest("[data-dps-reset]")) { mercDpsRows = new Map(); mercDpsStart = performance.now(); }
     else { mercDpsCollapsed = !mercDpsCollapsed; try { localStorage.setItem("ro-merc-dps-collapsed", mercDpsCollapsed ? "1" : "0"); } catch {} }
@@ -1302,7 +1303,7 @@ const mercenary = {
   id: "mercenary",
   hooks: {
     town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} try { gearSetPool(ctx?.mercGear?.()); } catch {} const b = mercEnsureNpc(ctx); let a = () => {}; try { a = mercEnsureFollow(); } catch {} return () => { a(); b(); }; },
-    battle(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
+    battle(ctx) { try { ctx?.mercZoomOut?.(); } catch {} try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
 const mods = [p2p, fairyVariants, mercenary];
