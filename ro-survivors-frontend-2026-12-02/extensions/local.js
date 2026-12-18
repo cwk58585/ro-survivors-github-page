@@ -52,7 +52,7 @@ function mercSetPool(list) {
 }
 function mercFind(id) { return mercPoolAll.find(x => x.id === id) || MERC_POOL.find(x => x.id === id) || { id, name: id, rarity: "普通" }; }
 function mercNorm(m) {
-  m.level = Math.max(1, m.level || 1); m.exp = Math.max(0, m.exp || 0);
+  m.level = Math.min(99, Math.max(1, m.level || 1)); m.exp = Math.min(Math.max(0, m.exp || 0), 120 * Math.pow(m.level, 1.65));
   m.alloc = { skill: m.alloc?.skill || 0, atk: m.alloc?.atk || 0, haste: m.alloc?.haste || 0 };
   return m;
 }
@@ -61,12 +61,13 @@ function mercLoad() {
   catch { return { mercs: [] }; }
 }
 const MERC_MAX_CARRY = 6, MERC_MAX_BATTLE = 5;
-function mercExpNeed(level) { return 40 + level * 30; }
+const MERC_LEVEL_CAP = 99;
+function mercExpNeed(level) { return Math.round(120 * Math.pow(level, 1.65)); }
 function mercGainExp(m, amount, i) {
   if (!m || !(amount > 0)) return;
   mercNorm(m); m.exp += amount;
   let ups = [];
-  while (m.exp >= mercExpNeed(m.level)) {
+  while (m.level < MERC_LEVEL_CAP && m.exp >= mercExpNeed(m.level)) {
     m.exp -= mercExpNeed(m.level); m.level += 1;
     const order = ["skill", "atk", "skill", "haste"];
     const key = order[(m.level - 2) % 4] || "skill";
@@ -79,7 +80,7 @@ function mercGainExp(m, amount, i) {
     const names = { skill: "技能強化", atk: "攻擊強化", haste: "疾風（撿取加速）" };
     const fx = document.createElement("div");
     fx.textContent = `⬆️ ${mp.name} Lv.${m.level} 自動分配：${ups.map(k => names[k]).join("、")}`;
-    fx.style.cssText = `position:fixed;left:${(u?.x ?? innerWidth/2) - 70}px;top:${(u?.y ?? innerHeight/2) - 90}px;z-index:65;pointer-events:none;font:900 15px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#f9a825,#e65100);border:2px solid #fff59d;border-radius:999px;padding:4px 14px;box-shadow:0 4px 16px rgba(0,0,0,.5);transition:transform 1.4s ease-out,opacity 1.4s;white-space:nowrap`;
+    fx.style.cssText = `position:fixed;left:${(u?.x ?? innerWidth/2) - 70}px;top:${(u?.y ?? innerHeight/2) - 90}px;z-index:9;pointer-events:none;font:900 15px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#f9a825,#e65100);border:2px solid #fff59d;border-radius:999px;padding:4px 14px;box-shadow:0 4px 16px rgba(0,0,0,.5);transition:transform 1.4s ease-out,opacity 1.4s;white-space:nowrap`;
     document.body.appendChild(fx);
     requestAnimationFrame(() => { fx.style.transform = "translateY(-44px)"; fx.style.opacity = "0"; });
     setTimeout(() => fx.remove(), 1500);
@@ -147,7 +148,7 @@ function mercEnsureFollow() {
   document.getElementById("ro-merc-follow")?.remove();
   mercFollowEl = document.createElement("div");
   mercFollowEl.id = "ro-merc-follow";
-  mercFollowEl.style.cssText = "position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden";
+  mercFollowEl.style.cssText = "position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden";
   document.body.appendChild(mercFollowEl);
   const cx = innerWidth / 2, cy = innerHeight * 0.52;
   mercUnits = mercState.mercs.slice(0, MERC_MAX_BATTLE).map((m, i) => {
@@ -205,11 +206,11 @@ function mercEnsureFollow() {
           let got = null;
           try { got = mercCollectFn?.(u.fetch.tag); } catch {}
           const kind = typeof got === "string" ? got : got?.kind;
-          if (kind) mercGainExp(u.m, kind.startsWith("gem") ? 5 + (got?.value || 1) * 4 : 10, i);
+          if (kind) mercGainExp(u.m, kind.startsWith("gem") ? Math.min(20, 3 + (got?.value || 1)) : 6, i);
           u.fetch = null; u.fetchT = 0; u.fetchCd = 6;
           const fx = document.createElement("div");
           fx.textContent = kind === "zeny" ? "🪙" : kind === "meat" ? "🍖" : kind === "magnet" ? "🧲" : "💎";
-          fx.style.cssText = `position:fixed;left:${u.x}px;top:${u.y - 56}px;z-index:64;pointer-events:none;font-size:26px;filter:drop-shadow(0 0 8px gold);transition:transform .7s ease-out,opacity .7s`;
+          fx.style.cssText = `position:fixed;left:${u.x}px;top:${u.y - 56}px;z-index:8;pointer-events:none;font-size:26px;filter:drop-shadow(0 0 8px gold);transition:transform .7s ease-out,opacity .7s`;
           document.body.appendChild(fx);
           requestAnimationFrame(() => { fx.style.transform = "translateY(-34px) scale(1.3)"; fx.style.opacity = "0"; });
           setTimeout(() => fx.remove(), 800);
@@ -334,16 +335,16 @@ function mercCastSkill(mp, m, i) {
   const [skill, icon, mult] = MERC_SKILLS[mp.id] || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
   const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * mult * (1 + m.alloc.skill * 0.25) * (0.9 + Math.random() * 0.2));
   let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`); } catch {}
-  mercGainExp(m, (typeof res === "number" ? res : res?.dealt || dmg) / 4 + (res?.killed ? 25 : 0), i);
+  mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.killed ? 12 : 0), i);
   const u = mercUnits[i]; if (u) u.cast = 30; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 40;
   const fx = document.createElement("div");
   fx.textContent = icon;
-  fx.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:63;pointer-events:none;font-size:44px;filter:drop-shadow(0 0 12px gold);transition:transform .55s ease-out,opacity .55s`;
+  fx.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:7;pointer-events:none;font-size:44px;filter:drop-shadow(0 0 12px gold);transition:transform .55s ease-out,opacity .55s`;
   document.body.appendChild(fx);
   requestAnimationFrame(() => { fx.style.transform = "translate(70px,-56px) scale(1.7) rotate(18deg)"; fx.style.opacity = "0.1"; });
   const tag = document.createElement("div");
   tag.textContent = `${mp.name}「${skill}」 ${dmg}`;
-  tag.style.cssText = `position:fixed;left:${x}px;top:${y - 44}px;z-index:64;pointer-events:none;font:900 16px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#7b1fa2,#4a148c);border:2px solid #ffd54f;border-radius:999px;padding:3px 12px;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:transform 1.1s ease-out,opacity 1.1s;white-space:nowrap`;
+  tag.style.cssText = `position:fixed;left:${x}px;top:${y - 44}px;z-index:8;pointer-events:none;font:900 16px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#7b1fa2,#4a148c);border:2px solid #ffd54f;border-radius:999px;padding:3px 12px;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:transform 1.1s ease-out,opacity 1.1s;white-space:nowrap`;
   document.body.appendChild(tag);
   requestAnimationFrame(() => { tag.style.transform = "translateY(-38px)"; tag.style.opacity = "0"; });
   setTimeout(() => { fx.remove(); tag.remove(); }, 1200);
@@ -365,16 +366,16 @@ function mercAttackLoop() {
         const crit = Math.random() < 0.15;
         const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * (1 + m.alloc.atk * 0.15) * (0.85 + Math.random() * 0.3) * (crit ? 2 : 1));
         let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}傭兵`); } catch {}
-        mercGainExp(m, (typeof res === "number" ? res : res?.dealt || dmg) / 4 + (res?.killed ? 25 : 0), i);
+        mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.killed ? 12 : 0), i);
         const u = mercUnits[i]; if (u && u.lunge <= 0) u.lunge = 14; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 30;
         const fx = document.createElement("div");
         fx.textContent = crit ? "💥" : "⚔️";
-        fx.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:61;pointer-events:none;font-size:26px;transition:transform .28s ease-out,opacity .28s;transform:translate(0,0) rotate(-20deg)`;
+        fx.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:5;pointer-events:none;font-size:26px;transition:transform .28s ease-out,opacity .28s;transform:translate(0,0) rotate(-20deg)`;
         document.body.appendChild(fx);
         requestAnimationFrame(() => { fx.style.transform = "translate(46px,-34px) rotate(35deg) scale(1.25)"; fx.style.opacity = "0.15"; });
         const num = document.createElement("div");
         num.textContent = (crit ? "暴擊 " : "") + dmg;
-        num.style.cssText = `position:fixed;left:${x + 34}px;top:${y - 30}px;z-index:62;pointer-events:none;font:900 ${crit ? 22 : 17}px system-ui,sans-serif;color:${crit ? "#ff5252" : "#ffe082"};text-shadow:0 2px 4px #000;transition:transform .8s ease-out,opacity .8s`;
+        num.style.cssText = `position:fixed;left:${x + 34}px;top:${y - 30}px;z-index:6;pointer-events:none;font:900 ${crit ? 22 : 17}px system-ui,sans-serif;color:${crit ? "#ff5252" : "#ffe082"};text-shadow:0 2px 4px #000;transition:transform .8s ease-out,opacity .8s`;
         document.body.appendChild(num);
         requestAnimationFrame(() => { num.style.transform = "translateY(-42px)"; num.style.opacity = "0"; });
         setTimeout(() => { fx.remove(); num.remove(); }, 900);
