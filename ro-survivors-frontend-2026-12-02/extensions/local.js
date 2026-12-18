@@ -657,6 +657,80 @@ const MERC_SKILLS = {
   ghostring: ["幽靈波利虛空", "👻", 7], eclipse: ["日蝕衝鋒", "🌑", 7], eddga: ["虎王咆哮", "🐯", 8],
   drake: ["海盜王炮擊", "🏴‍☠️", 8], baphomet: ["巴風特暗黑波動", "🔮", 10],
 };
+
+// ===== 傭兵即時傷害表：每隻總傷/近10秒DPS/占比/擊殺/暴擊/技能傷，戰鬥中左側小面板，可收合 =====
+let mercDpsEl = null, mercDpsTimer = null, mercDpsStart = 0, mercDpsRows = new Map();
+let mercDpsCollapsed = false;
+try { mercDpsCollapsed = localStorage.getItem("ro-merc-dps-collapsed") === "1"; } catch {}
+function mercFmt(n) {
+  n = Math.round(n || 0);
+  if (n >= 1e8) return (n / 1e8).toFixed(2) + "億";
+  if (n >= 1e4) return (n / 1e4).toFixed(1) + "萬";
+  return n.toLocaleString("zh-TW");
+}
+function mercDpsRecord(i, mp, m, res, opts = {}) {
+  const dealt = Math.max(0, typeof res === "number" ? res : res?.dealt || 0);
+  const key = `${i}:${mp.id}`;
+  let r = mercDpsRows.get(key);
+  if (!r) { r = { name: mp.name, rarity: mp.rarity, level: m.level, total: 0, skill: 0, hits: 0, kills: 0, crits: 0, events: [] }; mercDpsRows.set(key, r); }
+  r.level = m.level;
+  if (dealt > 0) {
+    r.total += dealt;
+    if (opts.skill) r.skill += dealt;
+    r.hits += Math.max(1, res?.hits || 1);
+    r.events.push({ t: performance.now(), amt: dealt });
+  }
+  r.kills += res?.kills || (res?.killed ? 1 : 0);
+  if (opts.crit && dealt > 0) r.crits += 1;
+  mercDpsRender();
+}
+function mercDpsRender() {
+  if (!mercDpsEl) return;
+  const now = performance.now();
+  const elapsed = Math.max(1, (now - mercDpsStart) / 1000);
+  const win = Math.min(10, elapsed);
+  const rows = [...mercDpsRows.values()].map(r => {
+    r.events = r.events.filter(e => now - e.t <= 10000);
+    return { ...r, dps: r.events.reduce((a, e) => a + e.amt, 0) / win };
+  }).sort((a, b) => b.total - a.total);
+  const teamTotal = rows.reduce((a, r) => a + r.total, 0);
+  const teamDps = rows.reduce((a, r) => a + r.dps, 0);
+  const max = Math.max(1, rows[0]?.total || 0);
+  const medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"];
+  const body = mercDpsEl.querySelector("[data-dps-body]");
+  const head = mercDpsEl.querySelector("[data-dps-head]");
+  if (head) head.innerHTML = `<span>📊 傭兵傷害 ${mercDpsCollapsed ? "▶" : "▼"}</span><span style="color:#ffd54f">DPS ${mercFmt(teamDps)}</span><span data-dps-reset title="重置" style="padding:0 4px">↺</span>`;
+  if (!body) return;
+  body.style.display = mercDpsCollapsed ? "none" : "block";
+  if (mercDpsCollapsed) return;
+  body.innerHTML = (rows.length ? rows.map((r, idx) => `
+    <div style="margin:4px 0">
+      <div style="display:flex;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden">
+        <span style="overflow:hidden;text-overflow:ellipsis">${medals[idx] || ""}${r.rarity === "MVP" ? "👑" : ""}<b>${r.name}</b> <small>Lv.${r.level}</small></span>
+        <span><b style="color:#ffe082">${mercFmt(r.total)}</b> <small>${teamTotal ? Math.round(r.total / teamTotal * 100) : 0}%</small></span>
+      </div>
+      <div style="height:6px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden"><div style="height:100%;width:${Math.round(r.total / max * 100)}%;background:linear-gradient(90deg,#ff7043,#ffd54f);border-radius:99px;transition:width .3s"></div></div>
+      <div style="display:flex;justify-content:space-between;color:#cfd8dc"><span>DPS ${mercFmt(r.dps)}</span><span>💀${r.kills} 💥${r.crits}${r.skill ? ` ⚡${mercFmt(r.skill)}` : ""}</span></div>
+    </div>`).join("") : `<div style="color:#cfd8dc;padding:2px 0">尚無傷害</div>`)
+    + `<div style="border-top:1px solid rgba(255,213,79,.4);margin-top:4px;padding-top:3px;display:flex;justify-content:space-between"><span>全隊 ${mercFmt(teamTotal)}</span><span>均DPS ${mercFmt(teamTotal / elapsed)}</span></div>`;
+}
+function mercDpsStartPanel() {
+  if (typeof document === "undefined" || !mercState.mercs.length) return () => {};
+  mercDpsRows = new Map(); mercDpsStart = performance.now();
+  mercDpsEl?.remove();
+  mercDpsEl = document.createElement("div");
+  mercDpsEl.style.cssText = "position:fixed;left:8px;top:148px;width:176px;z-index:9;background:rgba(24,20,48,.78);backdrop-filter:blur(4px);border:1.5px solid rgba(255,213,79,.85);border-radius:12px;color:#fff;font:700 11px/1.45 system-ui,sans-serif;padding:6px 8px;box-shadow:0 4px 16px rgba(0,0,0,.45);pointer-events:auto";
+  mercDpsEl.innerHTML = `<div data-dps-head style="display:flex;justify-content:space-between;gap:4px;cursor:pointer;font-size:12px"></div><div data-dps-body></div>`;
+  mercDpsEl.querySelector("[data-dps-head]").addEventListener("click", e => {
+    if (e.target.closest("[data-dps-reset]")) { mercDpsRows = new Map(); mercDpsStart = performance.now(); }
+    else { mercDpsCollapsed = !mercDpsCollapsed; try { localStorage.setItem("ro-merc-dps-collapsed", mercDpsCollapsed ? "1" : "0"); } catch {} }
+    mercDpsRender();
+  });
+  document.body.appendChild(mercDpsEl);
+  mercDpsRender();
+  mercDpsTimer = setInterval(mercDpsRender, 1000);
+  return () => { if (mercDpsTimer) { clearInterval(mercDpsTimer); mercDpsTimer = null; } mercDpsEl?.remove(); mercDpsEl = null; };
+}
 function mercCastSkill(mp, m, i) {
   mercNorm(m);
   const fvSkill = ORIG_SKILL[mp.sprite || mp.id] ? [mercSkillName(mp), "✨", mp.id.endsWith("_d") ? 5 : mp.id.endsWith("_i") ? 4 : 3] : null;
@@ -665,6 +739,7 @@ function mercCastSkill(mp, m, i) {
   // 範圍技能：技能點/等級越高範圍越大，打一群怪真扣血
   const radius = Math.min(460, 110 + m.alloc.skill * 28 + m.level * 2);
   let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`, radius); } catch {}
+  mercDpsRecord(i, mp, m, res, { skill: true });
   mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.kills ? Math.min(36, res.kills * 12) : res?.killed ? 12 : 0), i);
   const u = mercUnits[i]; if (u) u.cast = 30; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 40;
   // 範圍圈特效（大小隨技能範圍）
@@ -703,6 +778,7 @@ function mercAttackLoop() {
         const crit = Math.random() < 0.15;
         const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * (1 + m.alloc.atk * 0.15) * (0.85 + Math.random() * 0.3) * (crit ? 2 : 1));
         let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}傭兵`); } catch {}
+        mercDpsRecord(i, mp, m, res, { crit });
         mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.killed ? 12 : 0), i);
         const u = mercUnits[i]; if (u && u.lunge <= 0) u.lunge = 14; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 30;
         const fx = document.createElement("div");
@@ -719,9 +795,10 @@ function mercAttackLoop() {
       }, i * 260);
     });
   };
+  const stopDps = mercDpsStartPanel();
   strike();
   mercAtkTimer = setInterval(strike, 1400);
-  return () => { if (mercAtkTimer) { clearInterval(mercAtkTimer); mercAtkTimer = null; } };
+  return () => { if (mercAtkTimer) { clearInterval(mercAtkTimer); mercAtkTimer = null; } stopDps(); };
 }
 
 // ===== 原創怪物包：423 隻仙境傳說風原創怪物（原創名字/配色/大小/光環），進關卡波次與傭兵池 =====
