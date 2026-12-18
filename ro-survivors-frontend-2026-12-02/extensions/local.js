@@ -588,10 +588,11 @@ return `<div style="display:flex;align-items:center;gap:6px;background:${n? "#ff
 });
 }
     box.innerHTML = `<div style="font-weight:800;font-size:16px">📖 圖鑑管理員</div>
-    <div style="font-size:12px">${tab === "monster" ? "怪物" : "卡片"}收集 ${collected}/${all}</div>
+    <div style="font-size:12px">${tab === "monster" ? "怪物" : tab === "card" ? "卡片" : "裝備"}收集 ${collected}/${all}</div>
     <div style="margin:6px 0">
       <button data-dex-tab="monster" style="padding:7px 16px;border:0;border-radius:999px;font-weight:800;background:${tab === "monster" ? "#1565c0" : "#bbdefb"};color:${tab === "monster" ? "#fff" : "#1565c0"}">👾 怪物圖鑑</button>
       <button data-dex-tab="card" style="padding:7px 16px;border:0;border-radius:999px;font-weight:800;background:${tab === "card" ? "#1565c0" : "#bbdefb"};color:${tab === "card" ? "#fff" : "#1565c0"}">🃏 卡片圖鑑</button>
+      <button data-dex-tab="gear" style="padding:7px 16px;border:0;border-radius:999px;font-weight:800;background:${tab === "gear" ? "#1565c0" : "#bbdefb"};color:${tab === "gear" ? "#fff" : "#1565c0"}">⚔️ 裝備圖鑑</button>
     </div>
     <div style="display:flex;gap:6px;justify-content:center;align-items:center">
       <input id="dex-q" placeholder="搜尋名字" value="${esc(query)}" style="flex:1;padding:7px 10px;border:1px solid #90caf9;border-radius:999px;font-size:13px">
@@ -1211,7 +1212,7 @@ const mercenary = {
   apiVersion: 1,
   id: "mercenary",
   hooks: {
-    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} const b = mercEnsureNpc(ctx); let a = () => {}; try { a = mercEnsureFollow(); } catch {} return () => { a(); b(); }; },
+    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} try { gearSetPool(ctx?.mercGear?.()); } catch {} const b = mercEnsureNpc(ctx); let a = () => {}; try { a = mercEnsureFollow(); } catch {} return () => { a(); b(); }; },
     battle(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
