@@ -424,11 +424,102 @@ function cardDialog() {
   document.body.appendChild(box);
   cardBoxEl = box;
 }
+
+// ===== 圖鑑管理員：全部怪物圖鑑 + 卡片圖鑑（圖/名字/等級/效果/收集狀態）=====
+let dexBoxEl = null;
+function mercSkillName(mp) {
+  if (MERC_SKILLS[mp.id]) return MERC_SKILLS[mp.id][0];
+  if (mp.id.startsWith("fv_")) return mp.id.endsWith("_s") ? "櫻花亂舞" : mp.id.endsWith("_i") ? "冰晶爆裂" : "暗影突襲";
+  return `${mp.name}重擊`;
+}
+function dexDialog() {
+  if (dexBoxEl) { dexBoxEl.remove(); dexBoxEl = null; return; }
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:2147483001;width:min(94vw,380px);max-height:84vh;overflow-y:auto;background:linear-gradient(180deg,#fffdf5,#e3f2fd);border:2px solid #1565c0;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);font:14px/1.5 system-ui,sans-serif;color:#263238;text-align:center";
+  let tab = "monster", query = "", onlyOwned = false, shown = 60;
+  const ownedCardCounts = () => {
+    const cards = accountLoad().cards || {}, out = {};
+    for (const [id, n] of Object.entries(cards)) out[Number(id)] = Math.max(0, Math.floor(n) || 0);
+    return out;
+  };
+  const render = () => {
+    const counts = ownedCardCounts();
+    const cardByMonster = {};
+    for (const c of cardPoolAll) if (counts[c.id] > 0) cardByMonster[c.monster] = (cardByMonster[c.monster] || 0) + counts[c.id];
+    const mercIds = new Set(mercState.mercs.map(m => m.id));
+    const q = query.trim();
+    let rows = [], total = 0, collected = 0, all = 0;
+    if (tab === "monster") {
+      const list = [...mercPoolAll].sort((a, b) => (a.level || 1) - (b.level || 1) || String(a.name).localeCompare(String(b.name)));
+      all = list.length;
+      const isGot = m => mercIds.has(m.id) || cardByMonster[m.id] > 0;
+      collected = list.filter(isGot).length;
+      const filtered = list.filter(m => (!q || m.name.includes(q)) && (!onlyOwned || isGot(m)));
+      total = filtered.length;
+      rows = filtered.slice(0, shown).map(m => {
+        const got = isGot(m);
+        return `<div style="display:flex;align-items:center;gap:6px;background:${got ? "#fff" : "#eceff1"};border:1px solid #bbdefb;border-radius:10px;padding:3px 8px;margin:3px 0;${got ? "" : "opacity:.75"}">
+          <span data-merc-sprite="${esc(m.sprite || m.id)}" style="min-width:40px;text-align:center"></span>
+          <span style="text-align:left;flex:1"><b>${m.rarity === "MVP" ? "👑" : ""}${esc(m.name)}</b> Lv.${m.level || 1} <small>【${m.rarity}】${m.hp ? `HP ${m.hp}・` : ""}技能：${esc(mercSkillName(m))}</small></span>
+          <span style="flex:none;font-size:11px;font-weight:800;color:${got ? "#2e7d32" : "#78909c"}">${got ? "✅已收集" : "未收集"}</span></div>`;
+      });
+    } else {
+      const list = [...cardPoolAll].sort((a, b) => (a.level || 1) - (b.level || 1) || a.id - b.id);
+      all = list.length;
+      collected = list.filter(c => counts[c.id] > 0).length;
+      const filtered = list.filter(c => (!q || c.name.includes(q)) && (!onlyOwned || counts[c.id] > 0));
+      total = filtered.length;
+      const slotName = { weapon: "武器", armor: "鎧甲", shield: "盾牌", garment: "披肩", shoes: "鞋子", headgear: "頭飾", accessory: "飾品" };
+      rows = filtered.slice(0, shown).map(c => {
+        const n = counts[c.id] || 0;
+        return `<div style="display:flex;align-items:center;gap:6px;background:${n ? "#fff" : "#eceff1"};border:1px solid #bbdefb;border-radius:10px;padding:3px 8px;margin:3px 0;${n ? "" : "opacity:.75"}">
+          <img src="assets/cards/${cardImgId(c.id)}.png" alt="" loading="lazy" style="width:26px;height:36px;object-fit:cover;border-radius:4px;flex:none" onerror="this.style.display='none'">
+          <span style="text-align:left;flex:1"><b>${c.rarity === "MVP" ? "👑" : ""}${esc(c.name)}</b> Lv.${c.level || 1} <small>【${c.rarity}】${slotName[c.compound] ? slotName[c.compound] + "・" : ""}<span data-card-effect="${c.id}">${esc(c.effect || "")}</span></small></span>
+          <span style="flex:none;font-size:11px;font-weight:800;color:${n ? "#2e7d32" : "#78909c"}">${n ? `✅×${n}` : "未收集"}</span></div>`;
+      });
+    }
+    box.innerHTML = `<div style="font-weight:800;font-size:16px">📖 圖鑑管理員</div>
+    <div style="font-size:12px">${tab === "monster" ? "怪物" : "卡片"}收集 ${collected}/${all}</div>
+    <div style="margin:6px 0">
+      <button data-dex-tab="monster" style="padding:7px 16px;border:0;border-radius:999px;font-weight:800;background:${tab === "monster" ? "#1565c0" : "#bbdefb"};color:${tab === "monster" ? "#fff" : "#1565c0"}">👾 怪物圖鑑</button>
+      <button data-dex-tab="card" style="padding:7px 16px;border:0;border-radius:999px;font-weight:800;background:${tab === "card" ? "#1565c0" : "#bbdefb"};color:${tab === "card" ? "#fff" : "#1565c0"}">🃏 卡片圖鑑</button>
+    </div>
+    <div style="display:flex;gap:6px;justify-content:center;align-items:center">
+      <input id="dex-q" placeholder="搜尋名字" value="${esc(query)}" style="flex:1;padding:7px 10px;border:1px solid #90caf9;border-radius:999px;font-size:13px">
+      <button id="dex-owned" style="flex:none;padding:7px 12px;border:1px solid #1565c0;border-radius:999px;background:${onlyOwned ? "#1565c0" : "#fff"};color:${onlyOwned ? "#fff" : "#1565c0"};font-weight:800">只看已收集</button>
+    </div>
+    <div style="font-size:12px;margin-top:6px;text-align:left;max-height:46vh;overflow-y:auto">${rows.join("") || "<div style='text-align:center'>沒有符合的項目</div>"}</div>
+    ${total > shown ? `<button id="dex-more" style="margin-top:6px;padding:7px 16px;border:0;border-radius:999px;background:#1565c0;color:#fff;font-weight:800">顯示更多（${shown}/${total}）</button>` : ""}
+    <div style="font-size:11px;margin-top:4px">怪物收集＝擁有該傭兵或其卡片</div>
+    <button id="dex-close" style="margin-top:6px;padding:6px 18px;border:1px solid #1565c0;border-radius:999px;background:#fff">關閉</button>`;
+    paintMercIcons(box);
+    // 卡片效果若主程式沒給，補 manifest 說明
+    const missing = [...box.querySelectorAll("[data-card-effect]")].filter(el => !el.textContent);
+    if (missing.length) fetch("assets/manifest.json").then(r => r.ok ? r.json() : null).then(m => {
+      for (const el of missing) {
+        const desc = m?.cards?.[el.dataset.cardEffect]?.description || [];
+        el.textContent = desc.filter(line => !line.startsWith("___") && !/^(Type|Compound|Weight):/.test(line)).join("、");
+      }
+    }).catch(() => {});
+    box.querySelectorAll("[data-dex-tab]").forEach(btn => btn.onclick = () => { tab = btn.dataset.dexTab; shown = 60; render(); });
+    const input = box.querySelector("#dex-q");
+    input.oninput = () => { query = input.value; shown = 60; const pos = input.selectionStart; render(); const again = box.querySelector("#dex-q"); again.focus(); again.setSelectionRange(pos, pos); };
+    box.querySelector("#dex-owned").onclick = () => { onlyOwned = !onlyOwned; shown = 60; render(); };
+    const more = box.querySelector("#dex-more");
+    if (more) more.onclick = () => { shown += 60; render(); };
+    box.querySelector("#dex-close").onclick = () => { box.remove(); dexBoxEl = null; };
+  };
+  render();
+  document.body.appendChild(box);
+  dexBoxEl = box;
+}
 function mercEnsureNpc(ctx) {
   // Native plaza NPC (npc_royalguard sprite + white/blue nameplate like other NPCs), standing on the plaza.
   try { ctx?.mercNpc?.(mercDialog); } catch {}
   try { ctx?.cardNpc?.(cardDialog); } catch {}
-  return () => { mercBoxEl?.remove(); mercBoxEl = null; cardBoxEl?.remove(); cardBoxEl = null; };
+  try { ctx?.dexNpc?.(dexDialog); } catch {}
+  return () => { mercBoxEl?.remove(); mercBoxEl = null; cardBoxEl?.remove(); cardBoxEl = null; dexBoxEl?.remove(); dexBoxEl = null; };
 }
 // 傭兵自動攻擊：戰鬥中每隻傭兵定時衝刺揮擊，傷害依稀有度與 Lv. 計算並跳傷害數字
 const MERC_ATK = { "普通": 30, "稀有": 80, "史詩": 200, "傳說": 600, "MVP": 1200 };
@@ -449,16 +540,25 @@ function mercCastSkill(mp, m, i) {
   const fvSkill = mp.id.startsWith("fv_") ? (mp.id.endsWith("_s") ? ["櫻花亂舞", "🌸", 3] : mp.id.endsWith("_i") ? ["冰晶爆裂", "❄️", 4] : ["暗影突襲", "🌑", 5]) : null;
   const [skill, icon, mult] = MERC_SKILLS[mp.id] || fvSkill || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
   const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * mult * (1 + m.alloc.skill * 0.25) * (0.9 + Math.random() * 0.2));
-  let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`); } catch {}
-  mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.killed ? 12 : 0), i);
+  // 範圍技能：技能點/等級越高範圍越大，打一群怪真扣血
+  const radius = Math.min(460, 110 + m.alloc.skill * 28 + m.level * 2);
+  let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`, radius); } catch {}
+  mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.kills ? Math.min(36, res.kills * 12) : res?.killed ? 12 : 0), i);
   const u = mercUnits[i]; if (u) u.cast = 30; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 40;
+  // 範圍圈特效（大小隨技能範圍）
+  const ringD = Math.round(Math.min(400, Math.max(130, radius * 0.85)));
+  const ring = document.createElement("div");
+  ring.style.cssText = `position:fixed;left:${x + 60 - ringD / 2}px;top:${y + 30 - ringD / 4}px;width:${ringD}px;height:${Math.round(ringD / 2)}px;border:4px solid rgba(255,213,79,.95);border-radius:50%;background:radial-gradient(ellipse,rgba(255,213,79,.28),rgba(123,31,162,.12) 60%,transparent 72%);box-shadow:0 0 24px rgba(255,213,79,.8),inset 0 0 24px rgba(255,213,79,.5);z-index:6;pointer-events:none;transform:scale(.35);opacity:1;transition:transform .5s ease-out,opacity .5s`;
+  document.body.appendChild(ring);
+  requestAnimationFrame(() => { ring.style.transform = "scale(1)"; ring.style.opacity = "0"; });
+  setTimeout(() => ring.remove(), 650);
   const fx = document.createElement("div");
   fx.textContent = icon;
   fx.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:7;pointer-events:none;font-size:44px;filter:drop-shadow(0 0 12px gold);transition:transform .55s ease-out,opacity .55s`;
   document.body.appendChild(fx);
   requestAnimationFrame(() => { fx.style.transform = "translate(70px,-56px) scale(1.7) rotate(18deg)"; fx.style.opacity = "0.1"; });
   const tag = document.createElement("div");
-  tag.textContent = `${mp.name}「${skill}」 ${dmg}`;
+  tag.textContent = `${mp.name}「${skill}」 ${dmg}${res?.hits > 1 ? ` ×${res.hits}隻` : ""}`;
   tag.style.cssText = `position:fixed;left:${x}px;top:${y - 44}px;z-index:8;pointer-events:none;font:900 16px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#7b1fa2,#4a148c);border:2px solid #ffd54f;border-radius:999px;padding:3px 12px;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:transform 1.1s ease-out,opacity 1.1s;white-space:nowrap`;
   document.body.appendChild(tag);
   requestAnimationFrame(() => { tag.style.transform = "translateY(-38px)"; tag.style.opacity = "0"; });
