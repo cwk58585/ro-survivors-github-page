@@ -134,17 +134,24 @@ function mercDialog() {
   document.body.appendChild(box);
   mercBoxEl = box;
 }
+let mercNpcTimer = null;
 function mercEnsureNpc() {
   if (typeof document === "undefined") return () => {};
-  if (!mercNpcEl) {
-    mercNpcEl = document.createElement("button");
-    mercNpcEl.type = "button";
-    mercNpcEl.innerHTML = `🧙‍♂️<span style="display:block;font-size:10px;font-weight:800;color:#fff;background:rgba(27,94,32,.85);border:1px solid #ffd54f;border-radius:999px;padding:1px 7px">傭兵招募官</span>`;
-    mercNpcEl.style.cssText = "position:fixed;left:10px;bottom:104px;z-index:70;font-size:34px;background:none;border:0;cursor:pointer;text-shadow:0 2px 6px rgba(0,0,0,.55);line-height:1.1;padding:0";
-    mercNpcEl.onclick = mercDialog;
-    document.body.appendChild(mercNpcEl);
-  }
-  return () => { mercNpcEl?.remove(); mercNpcEl = null; mercBoxEl?.remove(); mercBoxEl = null; };
+  const place = () => {
+    if (!mercNpcEl || !mercNpcEl.isConnected) {
+      mercNpcEl = document.createElement("button");
+      mercNpcEl.type = "button";
+      mercNpcEl.id = "ro-merc-npc";
+      mercNpcEl.setAttribute("aria-label", "傭兵招募官，點我抽怪物傭兵");
+      mercNpcEl.innerHTML = `<span style="display:block;font-size:52px;line-height:1">🧙‍♂️</span><span style="display:block;margin-top:2px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(180deg,#2e7d32,#1b5e20);border:2px solid #ffd54f;border-radius:999px;padding:3px 12px;box-shadow:0 2px 8px rgba(0,0,0,.45)">傭兵招募官</span><span style="display:block;margin-top:2px;font-size:11px;font-weight:800;color:#4a3200;background:#ffe082;border-radius:999px;padding:1px 8px">點我抽傭兵</span>`;
+      mercNpcEl.style.cssText = "position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);z-index:2147483000;font-size:52px;background:rgba(255,253,245,.92);border:2px solid #d4a017;border-radius:18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 0 4px rgba(255,213,79,.35);line-height:1.15;padding:8px 10px;text-align:center";
+      mercNpcEl.onclick = mercDialog;
+      document.body.appendChild(mercNpcEl);
+    }
+  };
+  place();
+  if (!mercNpcTimer) mercNpcTimer = setInterval(place, 1000);
+  return () => { if (mercNpcTimer) { clearInterval(mercNpcTimer); mercNpcTimer = null; } mercNpcEl?.remove(); mercNpcEl = null; mercBoxEl?.remove(); mercBoxEl = null; };
 }
 const mercenary = {
   apiVersion: 1,
