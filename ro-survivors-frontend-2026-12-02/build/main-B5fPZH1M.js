@@ -8629,7 +8629,7 @@ function mountTownExtensions(map, characterId) {
     plaza.partyHooks = { ...plaza.partyHooks, blocked, view: undefined, start: undefined };
     return Object.freeze({ blocked, start });
   } : undefined;
-  leaveTownExtensions = extensions.mount("town", { map, language: Be.lang, usePlaza, mercMonsters: () => { const mvps = new Set(We.flatMap(s => s.mvp ? [s.mvp.id] : [])); const minis = new Set(We.flatMap(s => (s.minis || []).map(m => m.id))); return Object.entries(Xe).filter(([id, m]) => m && m.name).map(([id, m]) => ({ id, name: d(m.name), level: m.level || 1, hp: m.hp || 0, boss: !!m.boss, mvp: mvps.has(id), mini: minis.has(id) })); } });
+  leaveTownExtensions = extensions.mount("town", { map, language: Be.lang, usePlaza, mercNpc: open => { if (map === Hf && plaza === ce && !plaza.npcs?.some(n => n.id === "mercenary")) plaza.addNpc("mercenary", "npc_royalguard", "傭兵招募官", "與傭兵招募官交談", 0, 910, 0, open); }, mercMonsters: () => { const mvps = new Set(We.flatMap(s => s.mvp ? [s.mvp.id] : [])); const minis = new Set(We.flatMap(s => (s.minis || []).map(m => m.id))); return Object.entries(Xe).filter(([id, m]) => m && m.name).map(([id, m]) => ({ id, name: d(m.name), level: m.level || 1, hp: m.hp || 0, boss: !!m.boss, mvp: mvps.has(id), mini: minis.has(id) })); } });
 }
 
 function isStandaloneGame() {

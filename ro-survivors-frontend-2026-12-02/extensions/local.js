@@ -252,7 +252,7 @@ function mercDialog() {
         <span style="text-align:left">${idx < MERC_MAX_BATTLE ? "⚔️" : "💤"} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
         <button data-release="${idx}" style="flex:none;padding:4px 10px;border:1px solid #c62828;border-radius:999px;background:#fff;color:#c62828;font-weight:800">放生</button></div>`;
     }).join("") || "<div>尚無傭兵</div>";
-    box.innerHTML = `<div style="font-weight:800;font-size:16px">🧙‍♂️ 怪物傭兵招募官</div>
+    box.innerHTML = `<div style="font-weight:800;font-size:16px">怪物傭兵招募官</div>
     <div>🎫卡普拉點數 ${kafraBalance()}　身上 ${mercState.mercs.length}/${MERC_MAX_CARRY}　出戰最多 ${MERC_MAX_BATTLE} 隻</div>
     <div style="font-size:11px">全部怪物都抽得到：普通50% 稀有30% 史詩14% 傳說5% 👑MVP 1%</div>
     <div style="min-height:22px;color:#b71c1c;font-weight:700">${msg}</div>
@@ -291,24 +291,10 @@ function mercDialog() {
   document.body.appendChild(box);
   mercBoxEl = box;
 }
-let mercNpcTimer = null;
-function mercEnsureNpc() {
-  if (typeof document === "undefined") return () => {};
-  const place = () => {
-    if (!mercNpcEl || !mercNpcEl.isConnected) {
-      mercNpcEl = document.createElement("button");
-      mercNpcEl.type = "button";
-      mercNpcEl.id = "ro-merc-npc";
-      mercNpcEl.setAttribute("aria-label", "傭兵招募官，點我抽怪物傭兵");
-      mercNpcEl.innerHTML = `<span style="display:block;font-size:52px;line-height:1">🧙‍♂️</span><span style="display:block;margin-top:2px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(180deg,#2e7d32,#1b5e20);border:2px solid #ffd54f;border-radius:999px;padding:3px 12px;box-shadow:0 2px 8px rgba(0,0,0,.45)">傭兵招募官</span><span style="display:block;margin-top:2px;font-size:11px;font-weight:800;color:#4a3200;background:#ffe082;border-radius:999px;padding:1px 8px">點我抽傭兵</span>`;
-      mercNpcEl.style.cssText = "position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);z-index:2147483000;font-size:52px;background:rgba(255,253,245,.92);border:2px solid #d4a017;border-radius:18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 0 4px rgba(255,213,79,.35);line-height:1.15;padding:8px 10px;text-align:center";
-      mercNpcEl.onclick = mercDialog;
-      document.body.appendChild(mercNpcEl);
-    }
-  };
-  place();
-  if (!mercNpcTimer) mercNpcTimer = setInterval(place, 1000);
-  return () => { if (mercNpcTimer) { clearInterval(mercNpcTimer); mercNpcTimer = null; } mercNpcEl?.remove(); mercNpcEl = null; mercBoxEl?.remove(); mercBoxEl = null; };
+function mercEnsureNpc(ctx) {
+  // Native plaza NPC (npc_royalguard sprite + white/blue nameplate like other NPCs), standing on the plaza.
+  try { ctx?.mercNpc?.(mercDialog); } catch {}
+  return () => { mercBoxEl?.remove(); mercBoxEl = null; };
 }
 // 傭兵自動攻擊：戰鬥中每隻傭兵定時衝刺揮擊，傷害依稀有度與 Lv. 計算並跳傷害數字
 const MERC_ATK = { "普通": 30, "稀有": 80, "史詩": 200, "傳說": 600, "MVP": 1200 };
@@ -384,7 +370,7 @@ const mercenary = {
   apiVersion: 1,
   id: "mercenary",
   hooks: {
-    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} const a = mercEnsureFollow(); const b = mercEnsureNpc(); return () => { a(); b(); }; },
+    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} const a = mercEnsureFollow(); const b = mercEnsureNpc(ctx); return () => { a(); b(); }; },
     battle(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
