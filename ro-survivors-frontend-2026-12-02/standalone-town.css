@@ -279,3 +279,6 @@
 #south-gate-town .town-heading{ text-shadow:0 2px 8px rgba(8,28,68,.45); letter-spacing:.05em; }
 .in-south-gate-town #lobby-chat{ outline:1px solid rgba(255,255,255,.45); outline-offset:-4px; }
 #south-gate-town .town-war-news{ outline:1px solid rgba(255,255,255,.35); outline-offset:-4px; }
+
+/* ===== 2026-12-18 聖誕精細層 2（城鎮） ===== */
+.in-south-gate-town .chat-bubble{ border:1px solid rgba(243,212,136,.8); border-radius:14px; box-shadow:0 8px 20px rgba(8,28,68,.28); }
