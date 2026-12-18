@@ -35,9 +35,55 @@ const MERC_POOL = [
   { id: "drake", name: "海盜王", rarity: "傳說" },
   { id: "baphomet", name: "巴風特", rarity: "傳說" },
 ];
+let mercPoolAll = MERC_POOL;
+function mercRarityOf(m) {
+  if (m.rarity) return m.rarity;
+  if (m.mvp) return "MVP";
+  if (m.mini || m.boss) return "傳說";
+  if ((m.level || 1) >= 60) return "史詩";
+  if ((m.level || 1) >= 30) return "稀有";
+  return "普通";
+}
+function mercSetPool(list) {
+  if (!Array.isArray(list) || list.length < 30) return;
+  const seen = new Set();
+  mercPoolAll = list.filter(m => m && m.id && m.name && !seen.has(m.id) && seen.add(m.id))
+    .map(m => ({ ...m, rarity: mercRarityOf(m) }));
+}
+function mercFind(id) { return mercPoolAll.find(x => x.id === id) || MERC_POOL.find(x => x.id === id) || { id, name: id, rarity: "普通" }; }
+function mercNorm(m) {
+  m.level = Math.max(1, m.level || 1); m.exp = Math.max(0, m.exp || 0);
+  m.alloc = { skill: m.alloc?.skill || 0, atk: m.alloc?.atk || 0, haste: m.alloc?.haste || 0 };
+  return m;
+}
 function mercLoad() {
-  try { const s = JSON.parse(globalThis.localStorage?.getItem(MERC_KEY) || "{}"); return { mercs: Array.isArray(s.mercs) ? s.mercs.filter(m => MERC_POOL.some(x => x.id === m.id)) : [] }; }
+  try { const s = JSON.parse(globalThis.localStorage?.getItem(MERC_KEY) || "{}"); return { mercs: Array.isArray(s.mercs) ? s.mercs.slice(0, 6).map(mercNorm) : [] }; }
   catch { return { mercs: [] }; }
+}
+const MERC_MAX_CARRY = 6, MERC_MAX_BATTLE = 5;
+function mercExpNeed(level) { return 40 + level * 30; }
+function mercGainExp(m, amount, i) {
+  if (!m || !(amount > 0)) return;
+  mercNorm(m); m.exp += amount;
+  let ups = [];
+  while (m.exp >= mercExpNeed(m.level)) {
+    m.exp -= mercExpNeed(m.level); m.level += 1;
+    const order = ["skill", "atk", "skill", "haste"];
+    const key = order[(m.level - 2) % 4] || "skill";
+    m.alloc[key] += 1; ups.push(key);
+  }
+  if (ups.length) {
+    mercSave();
+    const mp = mercFind(m.id), u = mercUnits[i];
+    if (u?.label) u.label.textContent = `${mp.name}傭兵 Lv.${m.level}`;
+    const names = { skill: "技能強化", atk: "攻擊強化", haste: "疾風（撿取加速）" };
+    const fx = document.createElement("div");
+    fx.textContent = `⬆️ ${mp.name} Lv.${m.level} 自動分配：${ups.map(k => names[k]).join("、")}`;
+    fx.style.cssText = `position:fixed;left:${(u?.x ?? innerWidth/2) - 70}px;top:${(u?.y ?? innerHeight/2) - 90}px;z-index:65;pointer-events:none;font:900 15px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#f9a825,#e65100);border:2px solid #fff59d;border-radius:999px;padding:4px 14px;box-shadow:0 4px 16px rgba(0,0,0,.5);transition:transform 1.4s ease-out,opacity 1.4s;white-space:nowrap`;
+    document.body.appendChild(fx);
+    requestAnimationFrame(() => { fx.style.transform = "translateY(-44px)"; fx.style.opacity = "0"; });
+    setTimeout(() => fx.remove(), 1500);
+  }
 }
 let mercState = mercLoad();
 function mercSave() { try { globalThis.localStorage?.setItem(MERC_KEY, JSON.stringify(mercState)); } catch {} }
@@ -60,15 +106,19 @@ function paintMercIcons(root) {
     const id = el.dataset.mercSprite;
     try {
       if (!spriteFrameCache[id]) {
-        const meta = await (await fetch(`assets/sprites/${id}.json`)).json();
+        let file = id, meta = null;
+        for (const cand of [id, `${id}_pet`]) {
+          try { const r = await fetch(`assets/sprites/${cand}.json`); if (r.ok) { meta = await r.json(); file = cand; break; } } catch {}
+        }
+        if (!meta) throw 0;
         const img = new Image();
-        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = `assets/sprites/${id}.png`; });
-        spriteFrameCache[id] = { frame: meta.frames[0], sheetW: img.naturalWidth };
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = `assets/sprites/${file}.png`; });
+        spriteFrameCache[id] = { frame: meta.frames[0], sheetW: img.naturalWidth, file };
       }
-      const { frame, sheetW } = spriteFrameCache[id];
+      const { frame, sheetW, file } = spriteFrameCache[id];
       const [x, y, w, h] = frame;
       const scale = 44 / Math.max(w, h);
-      el.style.cssText = `display:inline-block;width:${w*scale}px;height:${h*scale}px;background:url(assets/sprites/${id}.png) -${x*scale}px -${y*scale}px/${sheetW*scale}px auto no-repeat;image-rendering:pixelated;vertical-align:middle`;
+      el.style.cssText = `display:inline-block;width:${w*scale}px;height:${h*scale}px;background:url(assets/sprites/${file}.png) -${x*scale}px -${y*scale}px/${sheetW*scale}px auto no-repeat;image-rendering:pixelated;vertical-align:middle`;
     } catch { el.textContent = "👾"; }
   });
 }
@@ -82,15 +132,15 @@ function mercEnsureFollow() {
   mercFollowEl.style.cssText = "position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden";
   document.body.appendChild(mercFollowEl);
   const cx = innerWidth / 2, cy = innerHeight * 0.52;
-  mercUnits = mercState.mercs.slice(0, 3).map((m, i) => {
-    const mp = MERC_POOL.find(x => x.id === m.id);
+  mercUnits = mercState.mercs.slice(0, MERC_MAX_BATTLE).map((m, i) => {
+    const mp = mercFind(m.id);
     const el = document.createElement("div");
     el.style.cssText = "position:absolute;left:0;top:0;text-align:center;line-height:1.1;will-change:transform";
     el.innerHTML = `<span data-merc-body style="display:inline-block"><span data-merc-sprite="${mp.id}"></span></span><span style="display:block;font-size:10px;font-weight:800;color:#ffe082;text-shadow:0 1px 3px #000">${mp.name}傭兵 Lv.${m.level}</span>`;
     mercFollowEl.appendChild(el);
-    return { m, mp, el, body: el.querySelector("[data-merc-body]"),
+    return { m, mp, el, body: el.querySelector("[data-merc-body]"), label: el.querySelector("span:last-child"),
       x: cx + (i - 1) * 70, y: cy + 60 + i * 18, vx: 0, vy: 0, face: 1,
-      phase: Math.random() * 6.28, wander: Math.random() * 6.28, lunge: 0, cast: 0, fetch: null, fetchCd: 0 };
+      phase: Math.random() * 6.28, wander: Math.random() * 6.28, lunge: 0, cast: 0, fetch: null, fetchCd: 0, fetchT: 0 };
   });
   paintMercIcons(mercFollowEl);
   let last = performance.now();
@@ -105,27 +155,40 @@ function mercEnsureFollow() {
     const taken = new Set(mercUnits.map(u => u.fetch?.tag).filter(Boolean));
     mercUnits.forEach((u) => {
       if (u.fetchCd > 0) u.fetchCd -= dt;
-      if (!u.fetch && u.fetchCd <= 0) {
-        const loot = loots.find(l => !taken.has(l.tag));
-        if (loot) { u.fetch = loot; taken.add(loot.tag); }
-      } else if (u.fetch) {
+      if (u.fetch) {
         const cur = loots.find(l => l.tag === u.fetch.tag);
         u.fetch = cur || null;
+        if (!u.fetch) u.fetchT = 0;
+      }
+      if (u.fetchCd <= 0) {
+        const loot = loots.find(l => !taken.has(l.tag) || l.tag === u.fetch?.tag);
+        if (loot && (!u.fetch || loot.d < (u.fetch.d || 9999) * 0.6)) {
+          if (u.fetch && loot.tag !== u.fetch.tag) taken.delete(u.fetch.tag);
+          u.fetch = loot; taken.add(loot.tag);
+        }
       }
     });
     mercUnits.forEach((u, i) => {
       u.phase += 0.22 * dt; u.wander += 0.008 * dt;
       // 平時貼在人物旁邊跟隨（左右/後方小範圍），不跑遠
-      const home = [[-62, 34], [62, 34], [0, 78]][i] || [0, 60];
+      const home = [[-62, 34], [62, 34], [0, 78], [-104, 64], [104, 64]][i] || [0, 60];
       let gx = px + home[0] + Math.cos(u.wander + i * 2.1) * 10;
       let gy = py + home[1] + Math.sin(u.wander * 1.3 + i * 2.1) * 8;
       let speed = 3.4;
       if (u.fetch) {
-        gx = px + u.fetch.dx * 0.55; gy = py + u.fetch.dy * 0.38 + 24; speed = 6.2;
-        if (Math.hypot(gx - u.x, gy - u.y) < 30) {
-          let kind = null;
-          try { kind = mercCollectFn?.(u.fetch.tag); } catch {}
-          u.fetch = null; u.fetchCd = 45;
+        u.fetchT += dt;
+        // 等角投影（遊戲地圖是等角視角），並夾在畫面內
+        gx = Math.max(36, Math.min(innerWidth - 36, px + (u.fetch.dx - u.fetch.dy) * 0.42));
+        gy = Math.max(90, Math.min(innerHeight - 120, py + (u.fetch.dx + u.fetch.dy) * 0.21 + 24));
+        speed = 9.5 * (1 + (u.m.alloc?.haste || 0) * 0.12);
+        const near = Math.hypot(gx - u.x, gy - u.y) < 44;
+        const timedOut = u.fetchT > 50 && (u.fetch.d || 9999) < 760;
+        if (near || timedOut) {
+          let got = null;
+          try { got = mercCollectFn?.(u.fetch.tag); } catch {}
+          const kind = typeof got === "string" ? got : got?.kind;
+          if (kind) mercGainExp(u.m, kind.startsWith("gem") ? 5 + (got?.value || 1) * 4 : 10, i);
+          u.fetch = null; u.fetchT = 0; u.fetchCd = 6;
           const fx = document.createElement("div");
           fx.textContent = kind === "zeny" ? "🪙" : kind === "meat" ? "🍖" : kind === "magnet" ? "🧲" : "💎";
           fx.style.cssText = `position:fixed;left:${u.x}px;top:${u.y - 56}px;z-index:64;pointer-events:none;font-size:26px;filter:drop-shadow(0 0 8px gold);transition:transform .7s ease-out,opacity .7s`;
@@ -136,7 +199,7 @@ function mercEnsureFollow() {
       }
       // 攻擊/技能時短暫撲向怪（最多離人物約110px），結束自動回旁邊
       let ox = 0, oy = 0;
-      if ((u.lunge > 0 || u.cast > 0) && tgt) {
+      if (!u.fetch && (u.lunge > 0 || u.cast > 0) && tgt) {
         const tx = tgt.dx * 0.55, ty = tgt.dy * 0.38 + 20;
         const td = Math.hypot(tx, ty) || 1, reach = Math.min(110, td);
         const k = Math.sin(Math.min(1, (u.lunge > 0 ? (14 - u.lunge) / 14 : (30 - u.cast) / 30)) * Math.PI);
@@ -165,14 +228,16 @@ function mercEnsureFollow() {
 }
 function drawMerc() {
   const roll = Math.random();
-  const rarity = roll < 0.55 ? "普通" : roll < 0.85 ? "稀有" : roll < 0.97 ? "史詩" : "傳說";
-  const tier = MERC_POOL.filter(m => m.rarity === rarity);
+  let rarity = roll < 0.50 ? "普通" : roll < 0.80 ? "稀有" : roll < 0.94 ? "史詩" : roll < 0.99 ? "傳說" : "MVP";
+  let tier = mercPoolAll.filter(m => m.rarity === rarity);
+  if (!tier.length) { rarity = "普通"; tier = mercPoolAll; }
   const target = tier[Math.floor(Math.random() * tier.length)];
   const exist = mercState.mercs.find(m => m.id === target.id);
-  if (exist) exist.level += 1; else mercState.mercs.push({ id: target.id, level: 1 });
-  mercState.mercs.sort((a, b) => b.level - a.level);
+  if (exist) { mercNorm(exist); exist.exp += mercExpNeed(exist.level); mercGainExp(exist, 0.01, mercState.mercs.indexOf(exist)); }
+  else mercState.mercs.push(mercNorm({ id: target.id, level: 1, exp: 0 }));
   mercSave(); mercEnsureFollow();
-  return { target, rarity, level: exist ? exist.level : 1 };
+  const got = mercState.mercs.find(m => m.id === target.id);
+  return { target, rarity, level: got?.level || 1, isMvp: rarity === "MVP" };
 }
 let mercNpcEl = null, mercBoxEl = null;
 function mercDialog() {
@@ -180,18 +245,46 @@ function mercDialog() {
   const box = document.createElement("div");
   box.style.cssText = "position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:2147483001;width:min(92vw,340px);background:linear-gradient(180deg,#fffdf5,#fff3d6);border:2px solid #d4a017;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);font:14px/1.5 system-ui,sans-serif;color:#4a3200;text-align:center";
   const render = (msg = "") => {
-    const owned = mercState.mercs.map(m => { const mp = MERC_POOL.find(x => x.id === m.id); return mp ? `${mp.name} Lv.${m.level}「${(MERC_SKILLS[mp.id] || ["傭兵重擊"])[0]}」` : ""; }).join("　") || "尚無傭兵";
+    const rows = mercState.mercs.map((m, idx) => {
+      const mp = mercFind(m.id); mercNorm(m);
+      const skill = (MERC_SKILLS[mp.id] || [`${mp.name}重擊`])[0];
+      return `<div style="display:flex;align-items:center;gap:6px;justify-content:space-between;background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:4px 8px;margin:4px 0">
+        <span style="text-align:left">${idx < MERC_MAX_BATTLE ? "⚔️" : "💤"} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
+        <button data-release="${idx}" style="flex:none;padding:4px 10px;border:1px solid #c62828;border-radius:999px;background:#fff;color:#c62828;font-weight:800">放生</button></div>`;
+    }).join("") || "<div>尚無傭兵</div>";
     box.innerHTML = `<div style="font-weight:800;font-size:16px">🧙‍♂️ 怪物傭兵招募官</div>
-    <div>🎫卡普拉點數 ${kafraBalance()}</div>
+    <div>🎫卡普拉點數 ${kafraBalance()}　身上 ${mercState.mercs.length}/${MERC_MAX_CARRY}　出戰最多 ${MERC_MAX_BATTLE} 隻</div>
+    <div style="font-size:11px">全部怪物都抽得到：普通50% 稀有30% 史詩14% 傳說5% 👑MVP 1%</div>
     <div style="min-height:22px;color:#b71c1c;font-weight:700">${msg}</div>
     <button id="merc-draw" style="margin:4px;padding:9px 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#e53935,#b71c1c);color:#fff;font-weight:800">抽一次 ${MERC_COST_KAFRA}卡普拉點數</button>
-    <div style="font-size:12px;margin-top:6px">跟隨參戰（前3隻）：${owned}</div>
+    <div style="font-size:12px;margin-top:6px;text-align:left">${rows}</div>
+    <div style="font-size:11px">傭兵打怪/撿經驗自動升級、自動分配技能點</div>
     <button id="merc-close" style="margin-top:8px;padding:6px 18px;border:1px solid #d4a017;border-radius:999px;background:#fff">關閉</button>`;
     box.querySelector("#merc-close").onclick = () => { box.remove(); mercBoxEl = null; };
+    box.querySelectorAll("[data-release]").forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.release), m = mercState.mercs[idx];
+        if (!m) return;
+        if (btn.dataset.armed !== "1") { btn.dataset.armed = "1"; btn.textContent = "確定放生？"; return; }
+        const name = mercFind(m.id).name;
+        mercState.mercs.splice(idx, 1); mercSave(); mercEnsureFollow();
+        render(`已放生 ${name}，現在 ${mercState.mercs.length}/${MERC_MAX_CARRY}`);
+      };
+    });
     box.querySelector("#merc-draw").onclick = () => {
+      if (mercState.mercs.length >= MERC_MAX_CARRY) { render(`身上已滿 ${MERC_MAX_CARRY} 隻，先放生一隻才能再抽`); return; }
       if (!spendKafra(MERC_COST_KAFRA)) { render("卡普拉點數不足"); return; }
       const r = drawMerc();
-      render(`🎉【${r.rarity}】${r.target.name}傭兵 Lv.${r.level} 加入跟隨！`);
+      if (r.isMvp) {
+        render(`👑✨ MVP 降臨！！【MVP】${r.target.name}傭兵 Lv.${r.level} 加入跟隨！✨👑`);
+        const fx = document.createElement("div");
+        fx.textContent = `👑 MVP 降臨！${r.target.name} 👑`;
+        fx.style.cssText = "position:fixed;left:50%;top:32%;transform:translate(-50%,-50%) scale(.6);z-index:2147483002;pointer-events:none;font:900 34px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#f9a825,#c62828);border:3px solid #fff59d;border-radius:20px;padding:16px 28px;box-shadow:0 0 60px gold;transition:transform .5s,opacity .8s;white-space:nowrap";
+        document.body.appendChild(fx);
+        requestAnimationFrame(() => { fx.style.transform = "translate(-50%,-50%) scale(1.1)"; });
+        setTimeout(() => { fx.style.opacity = "0"; }, 2200);
+        setTimeout(() => fx.remove(), 3100);
+      } else render(`🎉【${r.rarity}】${r.target.name}傭兵 Lv.${r.level} 加入跟隨！`);
     };
   };
   render();
@@ -218,7 +311,7 @@ function mercEnsureNpc() {
   return () => { if (mercNpcTimer) { clearInterval(mercNpcTimer); mercNpcTimer = null; } mercNpcEl?.remove(); mercNpcEl = null; mercBoxEl?.remove(); mercBoxEl = null; };
 }
 // 傭兵自動攻擊：戰鬥中每隻傭兵定時衝刺揮擊，傷害依稀有度與 Lv. 計算並跳傷害數字
-const MERC_ATK = { "普通": 30, "稀有": 80, "史詩": 200, "傳說": 600 };
+const MERC_ATK = { "普通": 30, "稀有": 80, "史詩": 200, "傳說": 600, "MVP": 1200 };
 // 每隻傭兵專屬技能（自動施放，倍率依稀有度放大）
 const MERC_SKILLS = {
   poring: ["波利衝撞", "🫧", 2], lunatic: ["瘋兔連踢", "🐰", 2], fabre: ["綠棉纏繞", "🌿", 2],
@@ -232,9 +325,11 @@ const MERC_SKILLS = {
   drake: ["海盜王炮擊", "🏴‍☠️", 8], baphomet: ["巴風特暗黑波動", "🔮", 10],
 };
 function mercCastSkill(mp, m, i) {
-  const [skill, icon, mult] = MERC_SKILLS[mp.id] || ["傭兵重擊", "⚔️", 2];
-  const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * mult * (0.9 + Math.random() * 0.2));
-  try { mercDamageFn?.(dmg, `${mp.name}「${skill}」`); } catch {}
+  mercNorm(m);
+  const [skill, icon, mult] = MERC_SKILLS[mp.id] || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
+  const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * mult * (1 + m.alloc.skill * 0.25) * (0.9 + Math.random() * 0.2));
+  let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`); } catch {}
+  mercGainExp(m, (typeof res === "number" ? res : res?.dealt || dmg) / 4 + (res?.killed ? 25 : 0), i);
   const u = mercUnits[i]; if (u) u.cast = 30; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 40;
   const fx = document.createElement("div");
   fx.textContent = icon;
@@ -254,15 +349,18 @@ function mercAttackLoop() {
   let rounds = 0;
   const strike = () => {
     rounds += 1;
-    mercState.mercs.slice(0, 3).forEach((m, i) => {
-      const mp0 = MERC_POOL.find(x => x.id === m.id);
-      if (mp0 && rounds % 5 === (i % 5) + 1) setTimeout(() => mercCastSkill(mp0, m, i), i * 350);
-      const mp = MERC_POOL.find(x => x.id === m.id);
+    mercState.mercs.slice(0, MERC_MAX_BATTLE).forEach((m, i) => {
+      const mp0 = mercFind(m.id);
+      const skillEvery = Math.max(3, 5 - Math.floor((m.alloc?.skill || 0) / 3));
+      if (mp0 && rounds % skillEvery === (i % skillEvery) + 1) setTimeout(() => mercCastSkill(mp0, m, i), i * 350);
+      const mp = mercFind(m.id);
       if (!mp) return;
       setTimeout(() => {
+        mercNorm(m);
         const crit = Math.random() < 0.15;
-        const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * (0.85 + Math.random() * 0.3) * (crit ? 2 : 1));
-        try { mercDamageFn?.(dmg, `${mp.name}傭兵`); } catch {}
+        const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * (1 + m.alloc.atk * 0.15) * (0.85 + Math.random() * 0.3) * (crit ? 2 : 1));
+        let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}傭兵`); } catch {}
+        mercGainExp(m, (typeof res === "number" ? res : res?.dealt || dmg) / 4 + (res?.killed ? 25 : 0), i);
         const u = mercUnits[i]; if (u && u.lunge <= 0) u.lunge = 14; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 30;
         const fx = document.createElement("div");
         fx.textContent = crit ? "💥" : "⚔️";
@@ -286,8 +384,8 @@ const mercenary = {
   apiVersion: 1,
   id: "mercenary",
   hooks: {
-    town() { const a = mercEnsureFollow(); const b = mercEnsureNpc(); return () => { a(); b(); }; },
-    battle(ctx) { mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
+    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} const a = mercEnsureFollow(); const b = mercEnsureNpc(); return () => { a(); b(); }; },
+    battle(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
 const mods = [p2p, mercenary];
