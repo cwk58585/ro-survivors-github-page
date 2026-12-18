@@ -627,7 +627,8 @@ function mercEnsureNpc(ctx) {
   try { ctx?.mercNpc?.(mercDialog); } catch {}
   try { ctx?.cardNpc?.(cardDialog); } catch {}
   try { ctx?.dexNpc?.(dexDialog); } catch {}
-  return () => { mercBoxEl?.remove(); mercBoxEl = null; cardBoxEl?.remove(); cardBoxEl = null; dexBoxEl?.remove(); dexBoxEl = null; };
+  try { ctx?.gearNpc?.(gearDialog); } catch {}
+  return () => { mercBoxEl?.remove(); mercBoxEl = null; cardBoxEl?.remove(); cardBoxEl = null; dexBoxEl?.remove(); dexBoxEl = null; gearBoxEl?.remove(); gearBoxEl = null; };
 }
 // 傭兵自動攻擊：戰鬥中每隻傭兵定時衝刺揮擊，傷害依稀有度與 Lv. 計算並跳傷害數字
 const MERC_ATK = { "普通": 30, "稀有": 80, "史詩": 200, "傳說": 600, "MVP": 1200 };
@@ -1210,7 +1211,7 @@ const mercenary = {
   apiVersion: 1,
   id: "mercenary",
   hooks: {
-    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} const a = mercEnsureFollow(); const b = mercEnsureNpc(ctx); return () => { a(); b(); }; },
+    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} const b = mercEnsureNpc(ctx); let a = () => {}; try { a = mercEnsureFollow(); } catch {} return () => { a(); b(); }; },
     battle(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
