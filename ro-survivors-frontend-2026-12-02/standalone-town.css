@@ -273,3 +273,9 @@
   box-shadow:0 12px 28px rgba(8,28,68,.3);
   backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
 }
+
+/* ===== 2026-12-18 精緻美化第二層（城鎮） ===== */
+#south-gate-town .town-minimap{ border:1px solid rgba(217,169,74,.65); border-radius:16px; box-shadow:0 10px 24px rgba(8,28,68,.32); overflow:hidden; }
+#south-gate-town .town-heading{ text-shadow:0 2px 8px rgba(8,28,68,.45); letter-spacing:.05em; }
+.in-south-gate-town #lobby-chat{ outline:1px solid rgba(255,255,255,.45); outline-offset:-4px; }
+#south-gate-town .town-war-news{ outline:1px solid rgba(255,255,255,.35); outline-offset:-4px; }

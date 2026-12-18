@@ -78,3 +78,8 @@
 }
 /* In the compact plaza dock the guild shortcut lives in Friends. */
 .phone-ui body #lobby-actions #lobby-guild { display:none; }
+
+/* ===== 2026-12-18 精緻美化（公會） ===== */
+#guild-tabs button{ border-radius:99px; }
+.guild-crest{ filter:drop-shadow(0 3px 6px rgba(8,28,68,.3)); }
+.guild-tag{ letter-spacing:.04em; }

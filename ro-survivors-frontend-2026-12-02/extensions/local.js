@@ -217,3 +217,36 @@ const query = new URLSearchParams(globalThis.location?.search || "");
 const disabled = new Set(query.getAll("nomod"));
 if (query.has("nop2p")) disabled.add("p2p");
 export const localExtensions = mods.filter((mod) => !disabled.has(mod.id));
+
+// ===== 聖誕飄雪 overlay（純裝飾，不擋觸控）=====
+try {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cv = document.createElement("canvas");
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998";
+    document.body.appendChild(cv);
+    const ctx = cv.getContext("2d");
+    let W, H;
+    const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+    resize(); addEventListener("resize", resize);
+    const flakes = Array.from({ length: 90 }, () => ({
+      x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6,
+      s: .25 + Math.random() * .7, ph: Math.random() * 6.28, gold: Math.random() < .12
+    }));
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(50, now - last); last = now;
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.s * dt / 9000; f.ph += dt / 900;
+        if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+        const x = (f.x + Math.sin(f.ph) * .012) * W, y = f.y * H;
+        ctx.beginPath(); ctx.arc(x, y, f.r, 0, 6.29);
+        ctx.fillStyle = f.gold ? "rgba(243,201,79,.85)" : "rgba(255,255,255,.88)";
+        ctx.shadowColor = f.gold ? "rgba(243,201,79,.9)" : "rgba(255,255,255,.7)";
+        ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+} catch (e) { /* snow is decorative only */ }

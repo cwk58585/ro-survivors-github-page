@@ -666,3 +666,23 @@ body:has(#wb-hud) #announce { top: auto; bottom: 24%; font-size: var(--fs-xl); }
 .standalone-collection{ scrollbar-width:thin; scrollbar-color:#b7c9e8 transparent; }
 .standalone-collection::-webkit-scrollbar{ width:8px; }
 .standalone-collection::-webkit-scrollbar-thumb{ background:linear-gradient(#c9d9f4,#9db8e2); border-radius:99px; }
+
+/* ===== 2026-12-18 精緻美化第二層（全域） ===== */
+:root{ --ro-gold:#d9a94a; --ro-gold-2:#f3d488; }
+.ro-window{ border-radius:18px; box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(217,169,74,.35),0 18px 44px rgba(8,28,68,.32); }
+.ro-btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{ outline:2px solid var(--ro-gold-2); outline-offset:2px; }
+input,select,textarea{ border-radius:10px; box-shadow:inset 0 1px 3px rgba(8,28,68,.12); }
+input:focus,select:focus,textarea:focus{ box-shadow:inset 0 1px 3px rgba(8,28,68,.1),0 0 0 3px rgba(243,212,136,.45); }
+.chip,.ins-tab,.cp-tabrow button{ border-radius:99px; }
+.item-grid>*{ border-radius:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 10px rgba(8,28,68,.12); }
+#minimap{ border:1px solid rgba(217,169,74,.6); border-radius:16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(8,28,68,.3); overflow:hidden; }
+.bar{ border-radius:99px; box-shadow:inset 0 1px 3px rgba(8,28,68,.45),inset 0 -1px 0 rgba(255,255,255,.35); overflow:hidden; }
+.bar>i,.bar>span{ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -3px 5px rgba(8,28,68,.25); }
+.loading-ring{ filter:drop-shadow(0 0 10px rgba(243,212,136,.8)); }
+.loading-text{ letter-spacing:.14em; text-shadow:0 2px 8px rgba(8,28,68,.5); }
+@media (prefers-reduced-motion:reduce){ .ro-btn{transition:none} }
+
+/* ===== 2026-12-18 聖誕精緻層（全域） ===== */
+.ro-window{ border:1px solid rgba(243,212,136,.7); box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(46,158,91,.18), 0 16px 40px rgba(8,28,68,.35); }
+.ro-btn.primary,#btn-play{ background:linear-gradient(180deg,#d93a52,#a51f38); color:#fff8e6; border:1px solid rgba(243,212,136,.9); }
+::-webkit-scrollbar-thumb{ background:linear-gradient(180deg,#c93a52,#2e7d4f); border-radius:99px; }
