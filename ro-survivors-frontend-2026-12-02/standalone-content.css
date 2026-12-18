@@ -699,3 +699,14 @@ input:focus,select:focus,textarea:focus{ box-shadow:inset 0 1px 3px rgba(8,28,68
 .ro-window,.ro-card,.phone-sheet .ro-window{ background-color:#fffdf6 !important; background-image:linear-gradient(180deg,#ffffff,#fff6e0) !important; color:#20304d; }
 .ro-window :is(p,span,div,label,small,b){ color:#20304d; }
 .ro-window .ro-btn.primary,#btn-play{ color:#fff8e6; }
+
+/* ===== 2026-12-18 全面美化：珍珠金邊、寶石光澤 ===== */
+.ro-window,.ro-card{border:2px solid #d9a441 !important;border-radius:18px !important;box-shadow:0 14px 36px rgba(60,35,0,.35),inset 0 0 0 2px #fff8e6,inset 0 1px 0 #fff !important}
+.ro-btn,button{border-radius:999px !important;transition:transform .12s,filter .12s}
+.ro-btn:active,button:active{transform:scale(.96)}
+.ro-btn.primary,#btn-play{background:linear-gradient(180deg,#ffca28,#ef6c00) !important;border:2px solid #ffe082 !important;box-shadow:0 6px 16px rgba(239,108,0,.45),inset 0 1px 0 #fffde7 !important;font-weight:900 !important}
+input,select,textarea{border:2px solid #f2c14e !important;border-radius:999px !important;background:#fffef9 !important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,202,40,.5) !important}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ef5350,#43a047);border-radius:99px}::-webkit-scrollbar-track{background:#fff3e0}
+::selection{background:#ffe082}
+img{image-rendering:auto}
