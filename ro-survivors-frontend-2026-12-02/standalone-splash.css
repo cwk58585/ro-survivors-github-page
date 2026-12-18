@@ -278,3 +278,11 @@ body{ background:radial-gradient(120% 90% at 50% 0%, #17456e 0%, #0b2547 55%, #0
 .ro-title::after{ content:" 🎁"; }
 .ro-btn{ border-radius:12px; }
 #btn-play,.ro-btn.primary{ background:linear-gradient(180deg,#d93a52,#a51f38); border:1px solid rgba(243,212,136,.9); color:#fff8e6; box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(120,10,30,.4); }
+
+/* ===== 2026-12-18 實體感層（開場/選角） ===== */
+body{background:radial-gradient(120% 90% at 50% 0%,#1d5285 0%,#0e2c52 55%,#050f22 100%) !important}
+#splash .sp-logo{filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(243,212,136,.4))}
+#slots .slot{box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(150,105,40,.35),0 5px 0 rgba(110,78,28,.55),0 18px 36px rgba(4,18,44,.55) !important}
+#slots .slot:active{transform:translateY(3px)}
+#btn-play{box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -4px 0 rgba(90,8,24,.55),0 6px 0 #7c1226,0 16px 32px rgba(120,10,30,.55) !important}
+#btn-play:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 2px 0 #7c1226,0 6px 14px rgba(120,10,30,.5) !important}
