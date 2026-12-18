@@ -1276,10 +1276,43 @@ const SX_WAVES = (() => {
   return out;
 })();
 
+// ===== 原創MVP 30隻：隨機出現在關卡/塔內，特殊副本30隻全出（血傷加強）=====
+const OG_MVP_ROWS = [
+  ["og_mvp_01", "mastering", "Crown Mochiking", "皇冠糰糰王", 25, 900000, 92, 85, 1800, 40, 16766720, 1.65, 16722474],
+  ["og_mvp_02", "golden_thief_bug", "Aurum Lootbeetle", "黃金竊寶甲蟲王", 27, 990000, 98, 89, 1920, 42, 16740039, 1.75, 16766720],
+  ["og_mvp_03", "drake", "Abyss Bladefin Lord", "深淵刃鰭領主", 29, 1080000, 104, 93, 2040, 44, 8317178, 1.85, 58879],
+  ["og_mvp_04", "eddga", "Ember Stripeking", "餘燼虎紋王", 31, 1170000, 110, 97, 2160, 40, 11561983, 1.95, 11561983],
+  ["og_mvp_05", "moonlight", "Lunar Bellfox Queen", "月鈴九尾女王", 33, 1260000, 116, 101, 2280, 42, 16747586, 1.65, 16740039],
+  ["og_mvp_06", "bacsojin", "Pearl Serpent Matron", "珍珠蛇髮主母", 35, 1350000, 92, 105, 2400, 44, 8257434, 1.75, 16722474],
+  ["og_mvp_07", "dark_snake_lord", "Umbra Serpent Emperor", "暗影蛇皇", 37, 1440000, 98, 109, 2520, 40, 16766720, 1.85, 16766720],
+  ["og_mvp_08", "kobold_leader", "Ironhowl Packlord", "鐵嘯狼群領主", 39, 1530000, 104, 113, 2640, 42, 16740039, 1.95, 58879],
+  ["og_mvp_09", "goblin_king", "Gilded Goblin Monarch", "鍍金哥布靈君王", 41, 1620000, 110, 117, 2760, 44, 8317178, 1.65, 11561983],
+  ["og_mvp_10", "orc_hero", "Verdant Brutewarlord", "翠綠蠻族戰王", 43, 1710000, 116, 121, 2880, 40, 11561983, 1.75, 16740039],
+  ["og_mvp_11", "osiris", "Sandglass Tombking", "沙漏陵墓王", 45, 1800000, 92, 125, 3000, 42, 16747586, 1.85, 16722474],
+  ["og_mvp_12", "baphomet", "Voidhorn Demonking", "虛空角魔王", 47, 1890000, 98, 129, 3120, 44, 8257434, 1.95, 16766720],
+  ["og_mvp_13", "dark_lord", "Nightmantle Overlord", "夜幕大領主", 49, 1980000, 104, 133, 3240, 40, 16766720, 1.65, 58879],
+  ["og_mvp_14", "ghostring", "Pale Halo Wraithking", "蒼白光環靈王", 51, 2070000, 110, 137, 3360, 42, 16740039, 1.75, 11561983],
+  ["og_mvp_15", "angeling", "Seraph Mochiking", "熾天使糰糰王", 53, 2160000, 116, 141, 3480, 44, 8317178, 1.85, 16740039],
+  ["og_mvp_16", "deviling", "Impwing Mochiking", "小惡魔翼糰王", 55, 2250000, 92, 145, 3600, 40, 11561983, 1.95, 16722474],
+  ["og_mvp_17", "vagabond_wolf", "Galefang Wolfking", "疾風獠牙狼王", 57, 2340000, 98, 149, 3720, 42, 16747586, 1.65, 16766720],
+  ["og_mvp_18", "skeleton_general", "Bonebanner General", "骨旗大將軍", 59, 2430000, 104, 153, 3840, 44, 8257434, 1.75, 58879],
+  ["og_mvp_19", "cat_o_nine_tail", "Ninebell Leafcat Queen", "九鈴葉貓女王", 61, 2520000, 110, 157, 3960, 40, 16766720, 1.85, 11561983],
+  ["og_mvp_20", "hyegun", "Moonmask Hopking", "月面跳屍王", 63, 2610000, 116, 161, 4080, 42, 16740039, 1.95, 16740039],
+  ["og_mvp_21", "dancing_dragon", "Festival Sky Dragon", "慶典天龍王", 65, 2700000, 92, 165, 4200, 44, 8317178, 1.65, 16722474],
+  ["og_mvp_22", "live_peach_tree", "Ancient Peach Elder", "千年蟠桃老祖", 67, 2790000, 98, 169, 4320, 40, 11561983, 1.75, 16766720],
+  ["og_mvp_23", "wanderer", "Drifting Blade Saint", "漂泊劍聖", 69, 2880000, 104, 173, 4440, 42, 16747586, 1.85, 58879],
+  ["og_mvp_24", "wooden_golem", "Ironbark Golem King", "鐵樹傀儡王", 71, 2970000, 110, 177, 4560, 44, 8257434, 1.95, 11561983],
+  ["og_mvp_25", "rice_cake_boy", "Mochi Hammer Prince", "麻糬錘王子", 73, 3060000, 116, 181, 4680, 40, 16766720, 1.65, 16740039],
+  ["og_mvp_26", "spring_rabbit", "Jade Moon Rabbit Queen", "玉兔女王", 75, 3150000, 92, 185, 4800, 42, 16740039, 1.75, 16722474],
+  ["og_mvp_27", "high_orc", "Crimson Orc Champion", "緋紅獸人冠軍", 77, 3240000, 98, 189, 4920, 44, 8317178, 1.85, 16766720],
+  ["og_mvp_28", "goblin_leader", "Steam Goblin Captain", "蒸氣哥布靈隊長", 79, 3330000, 104, 193, 5040, 40, 11561983, 1.95, 58879],
+  ["og_mvp_29", "eclipse", "Solar Eclipse Hound", "日蝕獵犬王", 81, 3420000, 110, 197, 5160, 42, 16747586, 1.65, 11561983],
+  ["og_mvp_30", "toad", "Golden Swamp Toad King", "金沼蟾蜍王", 83, 3510000, 116, 201, 5280, 44, 8257434, 1.75, 16740039],
+];
 // 原創裝備掉落：423隻原創怪物依等級掉對應階級原創裝備
 const OG_GEAR_DROPS = (() => {
 const out = {};
-const all = [...FV_ROWS,...SX_ROWS];
+const all = [...FV_ROWS,...SX_ROWS,...OG_MVP_ROWS];
 all.forEach(([id,,,, level], i) => {
 const tier = level >= 60? 5: level >= 48? 4: level >= 34? 3: level >= 18? 2: 1;
 const base = 710001 + ((i * 37) % 400);
@@ -1291,9 +1324,10 @@ return out;
 const fairyVariants = {
   apiVersion: 1,
   id: "original-monsters",
-  monsters: [...FV_ROWS, ...SX_ROWS].map(([id, sprite, name, , level, hp, speed, damage, exp, radius, tint, scale, aura]) =>
-    ({ id, sprite, name, level, hp, speed, damage, exp, radius, tint, scale, aura })),
-  translations: { "zh-TW": Object.fromEntries([...FV_ROWS, ...SX_ROWS].map(([, , en, zh]) => [en, zh])) },
+  monsters: [...[...FV_ROWS, ...SX_ROWS].map(([id, sprite, name, , level, hp, speed, damage, exp, radius, tint, scale, aura]) =>
+    ({ id, sprite, name, level, hp, speed, damage, exp, radius, tint, scale, aura })), ...OG_MVP_ROWS.map(([id, sprite, name, , level, hp, speed, damage, exp, radius, tint, scale, aura]) =>
+    ({ id, sprite, name, level, hp, speed, damage, exp, radius, tint, scale, aura, boss: "mvp", lootRolls: 2 }))],
+  translations: { "zh-TW": Object.fromEntries([...FV_ROWS, ...SX_ROWS, ...OG_MVP_ROWS].map(([, , en, zh]) => [en, zh])) },
   soloWaves: [...FV_WAVES, ...SX_WAVES],
   gearDrops: OG_GEAR_DROPS,
 };
@@ -1303,7 +1337,15 @@ const mercenary = {
   id: "mercenary",
   hooks: {
     town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} try { gearSetPool(ctx?.mercGear?.()); } catch {} const b = mercEnsureNpc(ctx); let a = () => {}; try { a = mercEnsureFollow(); } catch {} return () => { a(); b(); }; },
-    battle(ctx) { try { ctx?.mercZoomOut?.(); } catch {} try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
+    battle(ctx) { try { ctx?.mercZoomOut?.(); } catch {} try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop();
+      // 原創MVP隨機出現：關卡與塔內每25秒30%機率（同時最多1隻，副本除外）
+      const mvpTimer = setInterval(() => { try { if (!ctx?.ogMvpDungeon && Math.random() < 0.30) ctx?.ogSpawnMvp?.(); } catch {} }, 25000);
+      let dungeonTimer = null;
+      if (ctx?.ogMvpDungeon) dungeonTimer = setTimeout(() => { try { ctx?.ogSpawnMvpDungeon?.(); } catch {} }, 3000);
+      // 自動爬塔開關（塔內顯示，預設開：自動選卡/神祇、自動上樓）
+      let autoBtn = null;
+      if (ctx?.isTower) { autoBtn = document.createElement("button"); const paint = () => { const on = (() => { try { return localStorage.getItem("ro-auto-tower") !== "0"; } catch { return true; } })(); autoBtn.textContent = on ? "🤖 自動爬塔：開" : "🤖 自動爬塔：關"; autoBtn.style.cssText = `position:fixed;left:8px;top:170px;z-index:40;padding:6px 10px;border-radius:999px;border:1px solid #d4af37;background:${on ? "linear-gradient(180deg,#ffe9a8,#f5c542)" : "rgba(20,24,48,.85)"};color:${on ? "#5a3b00" : "#fff"};font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)`; }; paint(); autoBtn.onclick = () => { try { const on = localStorage.getItem("ro-auto-tower") !== "0"; localStorage.setItem("ro-auto-tower", on ? "0" : "1"); } catch {} paint(); }; document.body.appendChild(autoBtn); }
+      return () => { clearInterval(mvpTimer); if (dungeonTimer) clearTimeout(dungeonTimer); autoBtn?.remove(); mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
 const mods = [p2p, fairyVariants, mercenary];
