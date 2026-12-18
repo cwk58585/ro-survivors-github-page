@@ -211,6 +211,28 @@ function paintMercIcons(root) {
 }
 let mercFollowEl = null, mercUnits = [], mercRaf = null, mercTargetFn = null, mercLootFn = null, mercCollectFn = null, mercFollowToken = 0;
 let mercPos = { x: 160, y: 340 };
+// 傭兵血條：每場戰鬥滿血進場，怪靠近玩家時會打傭兵，死了這場不再出戰（下一場復活）
+let mercHpState = new Map(), mercThreatFn = null;
+function mercMaxHp(mp, m) {
+  const base = { "普通": 400, "稀有": 700, "史詩": 1200, "傳說": 2200, "MVP": 4000 }[mp.rarity] || 400;
+  const per = { "普通": 60, "稀有": 100, "史詩": 160, "傳說": 280, "MVP": 450 }[mp.rarity] || 60;
+  return Math.round(base + per * (m.level || 1));
+}
+function mercHpOf(i, mp, m) {
+  let st = mercHpState.get(i); const max = mercMaxHp(mp, m);
+  if (!st || st.id !== m.id) { st = { id: m.id, hp: max, max, dead: false }; mercHpState.set(i, st); }
+  if (st.max !== max) { st.hp = Math.max(0, Math.min(max, st.hp + (max - st.max))); st.max = max; }
+  return st;
+}
+function mercPaintHp(u, st) {
+  if (!u.hpFill) return;
+  const pct = Math.max(0, Math.min(100, st.hp / st.max * 100));
+  const shown = Math.round(pct) + "|" + Math.ceil(st.hp);
+  if (u.hpShown === shown) return; u.hpShown = shown;
+  u.hpFill.style.width = pct + "%";
+  u.hpFill.style.background = st.dead ? "#616161" : pct > 50 ? "linear-gradient(180deg,#a5d6a7,#2e7d32)" : pct > 25 ? "linear-gradient(180deg,#ffe082,#f9a825)" : "linear-gradient(180deg,#ef9a9a,#c62828)";
+  if (u.hpText) u.hpText.textContent = st.dead ? "💀 倒下" : `${Math.ceil(st.hp)}/${st.max}`;
+}
 function mercEnsureFollow() {
   if (typeof document === "undefined") return () => {};
   const token = ++mercFollowToken;
@@ -224,9 +246,9 @@ function mercEnsureFollow() {
     const mp = mercFind(m.id);
     const el = document.createElement("div");
     el.style.cssText = "position:absolute;left:0;top:0;text-align:center;line-height:1.1;will-change:transform";
-    el.innerHTML = `<span data-merc-body style="display:inline-block"><span data-merc-sprite="${mp.sprite || mp.id}" data-merc-tint="${mp.tint || ""}" data-merc-aura="${mp.aura || ""}"></span></span><span style="display:block;font-size:10px;font-weight:800;color:#ffe082;text-shadow:0 1px 3px #000">${mp.name}傭兵 Lv.${m.level}</span>`;
+    el.innerHTML = `<span data-merc-body style="display:inline-block"><span data-merc-sprite="${mp.sprite || mp.id}" data-merc-tint="${mp.tint || ""}" data-merc-aura="${mp.aura || ""}"></span></span><span data-merc-label style="display:block;font-size:10px;font-weight:800;color:#ffe082;text-shadow:0 1px 3px #000">${mp.name}傭兵 Lv.${m.level}</span><span style="display:block;width:56px;height:6px;margin:1px auto 0;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.85);border-radius:99px;overflow:hidden"><span data-merc-hpfill style="display:block;height:100%;width:100%;background:linear-gradient(180deg,#a5d6a7,#2e7d32);border-radius:99px;transition:width .25s"></span></span><span data-merc-hptext style="display:block;font-size:8px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000"></span>`;
     mercFollowEl.appendChild(el);
-    return { m, mp, el, body: el.querySelector("[data-merc-body]"), label: el.querySelector("span:last-child"),
+    return { m, mp, el, body: el.querySelector("[data-merc-body]"), label: el.querySelector("[data-merc-label]"), hpFill: el.querySelector("[data-merc-hpfill]"), hpText: el.querySelector("[data-merc-hptext]"), hpShown: "",
       x: cx + (i - 1) * 70, y: cy + 60 + i * 18, vx: 0, vy: 0, face: 1,
       phase: Math.random() * 6.28, wander: Math.random() * 6.28, lunge: 0, cast: 0, fetch: null, fetchCd: 0, fetchT: 0 };
   });
@@ -241,7 +263,8 @@ function mercEnsureFollow() {
     let loots = [];
     try { loots = mercLootFn?.() || []; } catch {}
     const taken = new Set(mercUnits.map(u => u.fetch?.tag).filter(Boolean));
-    mercUnits.forEach((u) => {
+    mercUnits.forEach((u, i) => {
+      if (mercHpOf(i, u.mp, u.m).dead) { u.fetch = null; return; }
       if (u.fetchCd > 0) u.fetchCd -= dt;
       if (u.fetch) {
         const cur = loots.find(l => l.tag === u.fetch.tag);
@@ -257,6 +280,9 @@ function mercEnsureFollow() {
       }
     });
     mercUnits.forEach((u, i) => {
+      const hs = mercHpOf(i, u.mp, u.m); mercPaintHp(u, hs);
+      if (hs.dead) { u.fetch = null; u.el.style.opacity = ".35"; u.body.style.filter = "grayscale(1)"; u.el.style.transform = `translate(${u.x - 26}px,${u.y - 30}px)`; return; }
+      u.el.style.opacity = ""; u.body.style.filter = "";
       u.phase += 0.22 * dt; u.wander += 0.008 * dt;
       // 平時貼在人物旁邊跟隨（左右/後方小範圍），不跑遠
       const home = [[-62, 34], [62, 34], [0, 78], [-104, 64], [104, 64]][i] || [0, 60];
@@ -338,7 +364,7 @@ function mercDialog() {
       const mp = mercFind(m.id); mercNorm(m);
       const skill = (MERC_SKILLS[mp.id] || [`${mp.name}重擊`])[0];
       return `<div style="display:flex;align-items:center;gap:6px;justify-content:space-between;background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:4px 8px;margin:4px 0">
-        <span data-merc-sprite="${mp.sprite || mp.id}" data-merc-tint="${mp.tint || ""}" data-merc-aura="${mp.aura || ""}"></span><span style="text-align:left;flex:1">${idx < MERC_MAX_BATTLE ? "⚔️" : "💤"} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
+        <span data-merc-sprite="${mp.sprite || mp.id}" data-merc-tint="${mp.tint || ""}" data-merc-aura="${mp.aura || ""}"></span><span style="text-align:left;flex:1">${idx < MERC_MAX_BATTLE ? "⚔️" : "💤"} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・❤️HP ${mercMaxHp(mp, m)}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
         <button data-release="${idx}" style="flex:none;padding:4px 10px;border:1px solid #c62828;border-radius:999px;background:#fff;color:#c62828;font-weight:800">放生</button></div>`;
     }).join("") || "<div>尚無傭兵</div>";
     box.innerHTML = `<div style="font-weight:800;font-size:16px">怪物傭兵招募官</div>
@@ -733,6 +759,7 @@ function mercDpsStartPanel() {
   return () => { if (mercDpsTimer) { clearInterval(mercDpsTimer); mercDpsTimer = null; } mercDpsEl?.remove(); mercDpsEl = null; };
 }
 function mercCastSkill(mp, m, i) {
+  if (mercHpOf(i, mp, m).dead) return;
   mercNorm(m);
   const fvSkill = ORIG_SKILL[mp.sprite || mp.id] ? [mercSkillName(mp), "✨", mp.id.endsWith("_d") ? 5 : mp.id.endsWith("_i") ? 4 : 3] : null;
   const [skill, icon, mult] = MERC_SKILLS[mp.id] || fvSkill || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
@@ -765,16 +792,53 @@ function mercCastSkill(mp, m, i) {
 let mercAtkTimer = null, mercDamageFn = null;
 function mercAttackLoop() {
   if (typeof document === "undefined") return () => {};
+  mercHpState = new Map(); // 每場滿血進場，上一場倒下的復活
   let rounds = 0;
   const strike = () => {
     rounds += 1;
+    // 怪靠近玩家時打傭兵：隨機打 1~3 隻，單次最多扣 14% 血；沒怪靠近慢慢回血
+    let threat = null; try { threat = mercThreatFn?.(); } catch {}
+    const aliveIdx = mercState.mercs.slice(0, MERC_MAX_BATTLE).map((m, i) => i).filter(i => !mercHpOf(i, mercFind(mercState.mercs[i].id), mercState.mercs[i]).dead);
+    if (threat && aliveIdx.length) {
+      const hits = Math.min(aliveIdx.length, 1 + Math.floor((threat.count || 1) / 6));
+      const shuffled = [...aliveIdx].sort(() => Math.random() - 0.5).slice(0, hits);
+      for (const i of shuffled) {
+        const m = mercState.mercs[i], mp = mercFind(m.id), st = mercHpOf(i, mp, m);
+        const raw = (threat.damage || 0) * (0.8 + Math.random() * 0.5) * (threat.boss ? 1.5 : 1);
+        const dmg = Math.round(Math.max(st.max * 0.01, Math.min(st.max * 0.14, raw)));
+        st.hp = Math.max(0, st.hp - dmg);
+        const u = mercUnits[i];
+        if (u) {
+          mercPaintHp(u, st);
+          const num = document.createElement("div");
+          num.textContent = "-" + dmg;
+          num.style.cssText = `position:fixed;left:${u.x + 6}px;top:${u.y - 66}px;z-index:6;pointer-events:none;font:900 15px system-ui,sans-serif;color:#ff8a80;text-shadow:0 2px 4px #000;transition:transform .8s ease-out,opacity .8s`;
+          document.body.appendChild(num);
+          requestAnimationFrame(() => { num.style.transform = "translateY(-30px)"; num.style.opacity = "0"; });
+          setTimeout(() => num.remove(), 900);
+        }
+        if (st.hp <= 0 && !st.dead) {
+          st.dead = true;
+          const tag = document.createElement("div");
+          tag.textContent = `💀 ${mp.name}傭兵倒下了，這場不再出戰`;
+          tag.style.cssText = `position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:9;pointer-events:none;font:900 16px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#616161,#212121);border:2px solid #bdbdbd;border-radius:999px;padding:5px 16px;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:opacity 1.6s;white-space:nowrap`;
+          document.body.appendChild(tag);
+          requestAnimationFrame(() => { tag.style.opacity = "0"; });
+          setTimeout(() => tag.remove(), 1800);
+        }
+      }
+    } else {
+      for (const i of aliveIdx) { const st = mercHpOf(i, mercFind(mercState.mercs[i].id), mercState.mercs[i]); st.hp = Math.min(st.max, st.hp + st.max * 0.006); }
+    }
     mercState.mercs.slice(0, MERC_MAX_BATTLE).forEach((m, i) => {
+      if (mercHpOf(i, mercFind(m.id), m).dead) return;
       const mp0 = mercFind(m.id);
       const skillEvery = Math.max(3, 5 - Math.floor((m.alloc?.skill || 0) / 3));
       if (mp0 && rounds % skillEvery === (i % skillEvery) + 1) setTimeout(() => mercCastSkill(mp0, m, i), i * 350);
       const mp = mercFind(m.id);
       if (!mp) return;
       setTimeout(() => {
+        if (mercHpOf(i, mp, m).dead) return;
         mercNorm(m);
         const crit = Math.random() < 0.15;
         const dmg = Math.round((MERC_ATK[mp.rarity] || 15) * m.level * (1 + m.alloc.atk * 0.15) * (0.85 + Math.random() * 0.3) * (crit ? 2 : 1));
@@ -1337,7 +1401,7 @@ const mercenary = {
   id: "mercenary",
   hooks: {
     town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} try { gearSetPool(ctx?.mercGear?.()); } catch {} const b = mercEnsureNpc(ctx); let a = () => {}; try { a = mercEnsureFollow(); } catch {} return () => { a(); b(); }; },
-    battle(ctx) { try { ctx?.mercZoomOut?.(); } catch {} try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop();
+    battle(ctx) { try { ctx?.mercZoomOut?.(); } catch {} try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; mercThreatFn = typeof ctx?.mercThreat === "function" ? ctx.mercThreat : null; const a = mercEnsureFollow(); const b = mercAttackLoop();
       // 原創MVP隨機出現：關卡與塔內每25秒30%機率（同時最多1隻，副本除外）
       const mvpTimer = setInterval(() => { try { if (!ctx?.ogMvpDungeon && Math.random() < 0.30) ctx?.ogSpawnMvp?.(); } catch {} }, 25000);
       let dungeonTimer = null;
@@ -1345,7 +1409,7 @@ const mercenary = {
       // 自動爬塔開關（塔內顯示，預設開：自動選卡/神祇、自動上樓）
       let autoBtn = null;
       if (ctx?.isTower) { autoBtn = document.createElement("button"); const paint = () => { const on = (() => { try { return localStorage.getItem("ro-auto-tower") !== "0"; } catch { return true; } })(); autoBtn.textContent = on ? "🤖 自動爬塔：開" : "🤖 自動爬塔：關"; autoBtn.style.cssText = `position:fixed;left:8px;top:170px;z-index:40;padding:6px 10px;border-radius:999px;border:1px solid #d4af37;background:${on ? "linear-gradient(180deg,#ffe9a8,#f5c542)" : "rgba(20,24,48,.85)"};color:${on ? "#5a3b00" : "#fff"};font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)`; }; paint(); autoBtn.onclick = () => { try { const on = localStorage.getItem("ro-auto-tower") !== "0"; localStorage.setItem("ro-auto-tower", on ? "0" : "1"); } catch {} paint(); }; document.body.appendChild(autoBtn); }
-      return () => { clearInterval(mvpTimer); if (dungeonTimer) clearTimeout(dungeonTimer); autoBtn?.remove(); mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
+      return () => { clearInterval(mvpTimer); if (dungeonTimer) clearTimeout(dungeonTimer); autoBtn?.remove(); mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; mercThreatFn = null; a(); b(); }; },
   },
 };
 const mods = [p2p, fairyVariants, mercenary];
