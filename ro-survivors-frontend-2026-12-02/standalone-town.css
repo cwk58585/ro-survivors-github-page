@@ -282,3 +282,67 @@
 
 /* ===== 2026-12-18 聖誕精細層 2（城鎮） ===== */
 .in-south-gate-town .chat-bubble{ border:1px solid rgba(243,212,136,.8); border-radius:14px; box-shadow:0 8px 20px rgba(8,28,68,.28); }
+
+/* ===== 2026-12-18 普隆德拉主城聖誕精緻層 ===== */
+/* 地磚光影：暖光暈 + 四角暗角 + 底部雪地反光（不擋觸控，在地圖之上、UI 之下） */
+body.in-lobby::before{
+  content:""; position:fixed; inset:0; z-index:3; pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 38%, rgba(255,214,140,.16), transparent 60%),
+    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(10,24,58,.34) 100%),
+    linear-gradient(180deg, rgba(18,44,92,.20), transparent 18%, transparent 78%, rgba(230,242,255,.20));
+}
+/* 廣場燈串：頂部紅綠金燈泡垂掛微閃 */
+body.in-lobby::after{
+  content:""; position:fixed; left:0; right:0; top:0; height:34px; z-index:3; pointer-events:none;
+  background:
+    radial-gradient(circle 5px at 3% 12px, #ff5b74 98%, transparent),
+    radial-gradient(circle 5px at 11% 22px, #3ecf7a 98%, transparent),
+    radial-gradient(circle 5px at 19% 12px, #ffd23f 98%, transparent),
+    radial-gradient(circle 5px at 27% 22px, #4fc3ff 98%, transparent),
+    radial-gradient(circle 5px at 35% 12px, #ff5b74 98%, transparent),
+    radial-gradient(circle 5px at 43% 22px, #3ecf7a 98%, transparent),
+    radial-gradient(circle 5px at 51% 12px, #ffd23f 98%, transparent),
+    radial-gradient(circle 5px at 59% 22px, #ff5b74 98%, transparent),
+    radial-gradient(circle 5px at 67% 12px, #4fc3ff 98%, transparent),
+    radial-gradient(circle 5px at 75% 22px, #3ecf7a 98%, transparent),
+    radial-gradient(circle 5px at 83% 12px, #ffd23f 98%, transparent),
+    radial-gradient(circle 5px at 91% 22px, #ff5b74 98%, transparent),
+    radial-gradient(circle 5px at 98% 12px, #3ecf7a 98%, transparent);
+  filter:drop-shadow(0 0 6px rgba(255,210,63,.85));
+  animation:plaza-lights 1.8s ease-in-out infinite alternate;
+}
+@keyframes plaza-lights{ from{opacity:.78} to{opacity:1} }
+/* NPC 名牌：珍珠白底、雪帽頂邊、金細邊、深藍字（全裝置） */
+.in-lobby .lobby-name.npc{
+  padding:2px 10px 3px; border-radius:99px;
+  color:#1d3a6e; letter-spacing:.03em;
+  background:linear-gradient(180deg,#ffffff 0%,#fdf3df 70%,#f6e7c8 100%);
+  border:1px solid rgba(217,169,74,.85);
+  box-shadow:inset 0 2px 0 #fff, inset 0 -3px 6px rgba(217,169,74,.25), 0 4px 12px rgba(8,28,68,.35);
+}
+/* 玩家名牌：金色微光描邊 */
+.in-lobby .lobby-name.self{ color:#ffe9a8; text-shadow:0 1px 2px #000,0 0 8px rgba(243,201,79,.75); }
+.in-lobby .lobby-name.other{ text-shadow:0 1px 2px #000,0 0 6px rgba(120,180,255,.55); }
+/* 地點牌（桌機也聖誕）：深綠夜藍 + 金邊 + 雪光 */
+.in-lobby:not(.in-south-gate-town) #lobby-place{
+  background:linear-gradient(160deg,#123c2e 0%,#0d2f4a 70%,#123a63 100%);
+  border:1px solid rgba(243,212,136,.9); border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -8px 18px rgba(46,158,91,.18), 0 12px 28px rgba(8,28,68,.42);
+}
+.in-lobby:not(.in-south-gate-town) #lobby-place b{ color:#fff3d6; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+.in-lobby:not(.in-south-gate-town) #lobby-place small{ color:#cfe6d8; }
+/* 靠近 NPC 提示：聖誕紅金膠囊 */
+.in-lobby #lobby-prompt{
+  background:linear-gradient(180deg,#d93a52,#a51f38);
+  border:1px solid rgba(243,212,136,.95); border-radius:99px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 3px rgba(255,255,255,.35), 0 10px 24px rgba(120,10,30,.45);
+}
+/* 對話泡泡：珍珠底金邊 */
+.in-lobby .chat-bubble{
+  background:linear-gradient(180deg,#ffffff,#fdf6ea);
+  border:1px solid rgba(217,169,74,.8); border-radius:14px;
+  box-shadow:0 8px 20px rgba(8,28,68,.3);
+}
+.in-lobby .chat-bubble::after{ background:#fdf6ea; border-right-color:rgba(217,169,74,.8); border-bottom-color:rgba(217,169,74,.8); }
+@media (prefers-reduced-motion:reduce){ body.in-lobby::after{ animation:none } }

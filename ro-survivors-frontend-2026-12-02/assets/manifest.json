@@ -16086,6 +16086,3706 @@
         "Compound on: Shoes",
         "Weight: 1"
       ]
+    },
+    "6201": {
+      "name": "星夜波利卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6202": {
+      "name": "月華波利卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6203": {
+      "name": "星淵波利卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +10%",
+        "MaxHP +8%",
+        "MaxHP +344",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6204": {
+      "name": "星夜瘋兔卡片",
+      "image": "cards/4006.png",
+      "description": [
+        "暴擊率 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6205": {
+      "name": "月華瘋兔卡片",
+      "image": "cards/4006.png",
+      "description": [
+        "移動速度 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6206": {
+      "name": "星淵瘋兔卡片",
+      "image": "cards/4006.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +352",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6207": {
+      "name": "星夜綠棉蟲卡片",
+      "image": "cards/4002.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6208": {
+      "name": "月華綠棉蟲卡片",
+      "image": "cards/4002.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6209": {
+      "name": "星淵綠棉蟲卡片",
+      "image": "cards/4002.png",
+      "description": [
+        "技能範圍 +10%",
+        "經驗 +8%",
+        "MaxHP +352",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6210": {
+      "name": "星夜土波利卡片",
+      "image": "cards/4004.png",
+      "description": [
+        "技能範圍 +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6211": {
+      "name": "月華土波利卡片",
+      "image": "cards/4004.png",
+      "description": [
+        "MaxHP +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6212": {
+      "name": "星淵土波利卡片",
+      "image": "cards/4004.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +360",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6213": {
+      "name": "星夜小蠅卡片",
+      "image": "cards/4009.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6214": {
+      "name": "月華小蠅卡片",
+      "image": "cards/4009.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6215": {
+      "name": "星淵小蠅卡片",
+      "image": "cards/4009.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +360",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6216": {
+      "name": "星夜搖滾蝗蟲卡片",
+      "image": "cards/4021.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6217": {
+      "name": "月華搖滾蝗蟲卡片",
+      "image": "cards/4021.png",
+      "description": [
+        "經驗 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6218": {
+      "name": "星淵搖滾蝗蟲卡片",
+      "image": "cards/4021.png",
+      "description": [
+        "Zeny +10%",
+        "暴擊率 +8%",
+        "MaxHP +368",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6219": {
+      "name": "星夜樹精卡片",
+      "image": "cards/4010.png",
+      "description": [
+        "Zeny +4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6220": {
+      "name": "月華樹精卡片",
+      "image": "cards/4010.png",
+      "description": [
+        "拾取範圍 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6221": {
+      "name": "星淵樹精卡片",
+      "image": "cards/4010.png",
+      "description": [
+        "投射物速度 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +368",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6222": {
+      "name": "星夜禿鷹卡片",
+      "image": "cards/4015.png",
+      "description": [
+        "投射物速度 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6223": {
+      "name": "月華禿鷹卡片",
+      "image": "cards/4015.png",
+      "description": [
+        "傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6224": {
+      "name": "星淵禿鷹卡片",
+      "image": "cards/4015.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "技能範圍 +8%",
+        "MaxHP +376",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6225": {
+      "name": "星夜魔菇卡片",
+      "image": "cards/4022.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6226": {
+      "name": "月華魔菇卡片",
+      "image": "cards/4022.png",
+      "description": [
+        "暴擊率 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6227": {
+      "name": "星淵魔菇卡片",
+      "image": "cards/4022.png",
+      "description": [
+        "移動速度 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +376",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6228": {
+      "name": "星夜波波利卡片",
+      "image": "cards/4033.png",
+      "description": [
+        "移動速度 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6229": {
+      "name": "月華波波利卡片",
+      "image": "cards/4033.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6230": {
+      "name": "星淵波波利卡片",
+      "image": "cards/4033.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "迴避 +8%",
+        "MaxHP +384",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6231": {
+      "name": "星夜野豬寶寶卡片",
+      "image": "cards/4017.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6232": {
+      "name": "月華野豬寶寶卡片",
+      "image": "cards/4017.png",
+      "description": [
+        "技能範圍 +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6233": {
+      "name": "星淵野豬寶寶卡片",
+      "image": "cards/4017.png",
+      "description": [
+        "MaxHP +10%",
+        "Zeny +8%",
+        "MaxHP +384",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6234": {
+      "name": "星夜狸貓卡片",
+      "image": "cards/4044.png",
+      "description": [
+        "MaxHP +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6235": {
+      "name": "月華狸貓卡片",
+      "image": "cards/4044.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6236": {
+      "name": "星淵狸貓卡片",
+      "image": "cards/4044.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "投射物速度 +8%",
+        "MaxHP +392",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6237": {
+      "name": "星夜狼卡片",
+      "image": "cards/4029.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6238": {
+      "name": "月華狼卡片",
+      "image": "cards/4029.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6239": {
+      "name": "星淵狼卡片",
+      "image": "cards/4029.png",
+      "description": [
+        "經驗 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +392",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6240": {
+      "name": "星夜哥布林卡片",
+      "image": "cards/4060.png",
+      "description": [
+        "經驗 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6241": {
+      "name": "月華哥布林卡片",
+      "image": "cards/4060.png",
+      "description": [
+        "Zeny +7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6242": {
+      "name": "星淵哥布林卡片",
+      "image": "cards/4060.png",
+      "description": [
+        "拾取範圍 +10%",
+        "移動速度 +8%",
+        "MaxHP +400",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6243": {
+      "name": "星夜大斧犬妖卡片",
+      "image": "cards/4091.png",
+      "description": [
+        "拾取範圍 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6244": {
+      "name": "月華大斧犬妖卡片",
+      "image": "cards/4091.png",
+      "description": [
+        "投射物速度 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6245": {
+      "name": "星淵大斧犬妖卡片",
+      "image": "cards/4091.png",
+      "description": [
+        "傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +400",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6246": {
+      "name": "星夜腐屍卡片",
+      "image": "cards/4038.png",
+      "description": [
+        "傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6247": {
+      "name": "月華腐屍卡片",
+      "image": "cards/4038.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6248": {
+      "name": "星淵腐屍卡片",
+      "image": "cards/4038.png",
+      "description": [
+        "暴擊率 +10%",
+        "MaxHP +8%",
+        "MaxHP +408",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6249": {
+      "name": "星夜蟲蛹卡片",
+      "image": "cards/4003.png",
+      "description": [
+        "暴擊率 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6250": {
+      "name": "月華蟲蛹卡片",
+      "image": "cards/4003.png",
+      "description": [
+        "移動速度 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6251": {
+      "name": "星淵蟲蛹卡片",
+      "image": "cards/4003.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +408",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6252": {
+      "name": "星夜小雞卡片",
+      "image": "cards/4008.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6253": {
+      "name": "月華小雞卡片",
+      "image": "cards/4008.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6254": {
+      "name": "星淵小雞卡片",
+      "image": "cards/4008.png",
+      "description": [
+        "技能範圍 +10%",
+        "經驗 +8%",
+        "MaxHP +416",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6255": {
+      "name": "星夜鳥蛋卡片",
+      "image": "cards/4007.png",
+      "description": [
+        "技能範圍 +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6256": {
+      "name": "月華鳥蛋卡片",
+      "image": "cards/4007.png",
+      "description": [
+        "MaxHP +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6257": {
+      "name": "星淵鳥蛋卡片",
+      "image": "cards/4007.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +416",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6258": {
+      "name": "星夜盜蟲卵卡片",
+      "image": "cards/4012.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6259": {
+      "name": "月華盜蟲卵卡片",
+      "image": "cards/4012.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6260": {
+      "name": "星淵盜蟲卵卡片",
+      "image": "cards/4012.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +424",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6261": {
+      "name": "星夜蜂兵卡片",
+      "image": "cards/4019.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6262": {
+      "name": "月華蜂兵卡片",
+      "image": "cards/4019.png",
+      "description": [
+        "經驗 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6263": {
+      "name": "星淵蜂兵卡片",
+      "image": "cards/4019.png",
+      "description": [
+        "Zeny +10%",
+        "暴擊率 +8%",
+        "MaxHP +424",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6264": {
+      "name": "星夜吸血蝙蝠卡片",
+      "image": "cards/4020.png",
+      "description": [
+        "Zeny +4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6265": {
+      "name": "月華吸血蝙蝠卡片",
+      "image": "cards/4020.png",
+      "description": [
+        "拾取範圍 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6266": {
+      "name": "星淵吸血蝙蝠卡片",
+      "image": "cards/4020.png",
+      "description": [
+        "投射物速度 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +432",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6267": {
+      "name": "星夜沙漠幼狼卡片",
+      "image": "cards/4023.png",
+      "description": [
+        "投射物速度 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6268": {
+      "name": "月華沙漠幼狼卡片",
+      "image": "cards/4023.png",
+      "description": [
+        "傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6269": {
+      "name": "星淵沙漠幼狼卡片",
+      "image": "cards/4023.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "技能範圍 +8%",
+        "MaxHP +432",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6270": {
+      "name": "星夜漂浮蟲卡片",
+      "image": "cards/4024.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6271": {
+      "name": "月華漂浮蟲卡片",
+      "image": "cards/4024.png",
+      "description": [
+        "暴擊率 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6272": {
+      "name": "星淵漂浮蟲卡片",
+      "image": "cards/4024.png",
+      "description": [
+        "移動速度 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +440",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6273": {
+      "name": "星夜盜蟲卡片",
+      "image": "cards/4016.png",
+      "description": [
+        "移動速度 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6274": {
+      "name": "月華盜蟲卡片",
+      "image": "cards/4016.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6275": {
+      "name": "星淵盜蟲卡片",
+      "image": "cards/4016.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "迴避 +8%",
+        "MaxHP +440",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6276": {
+      "name": "星夜雌盜蟲卡片",
+      "image": "cards/4026.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6277": {
+      "name": "月華雌盜蟲卡片",
+      "image": "cards/4026.png",
+      "description": [
+        "技能範圍 +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6278": {
+      "name": "星淵雌盜蟲卡片",
+      "image": "cards/4026.png",
+      "description": [
+        "MaxHP +10%",
+        "Zeny +8%",
+        "MaxHP +448",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6279": {
+      "name": "星夜九頭蛇卡片",
+      "image": "cards/4035.png",
+      "description": [
+        "MaxHP +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6280": {
+      "name": "月華九頭蛇卡片",
+      "image": "cards/4035.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6281": {
+      "name": "星淵九頭蛇卡片",
+      "image": "cards/4035.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "投射物速度 +8%",
+        "MaxHP +448",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6282": {
+      "name": "星夜水母卡片",
+      "image": "cards/4055.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6283": {
+      "name": "月華水母卡片",
+      "image": "cards/4055.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6284": {
+      "name": "星淵水母卡片",
+      "image": "cards/4055.png",
+      "description": [
+        "經驗 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +456",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6285": {
+      "name": "星夜庫克雷卡片",
+      "image": "cards/4027.png",
+      "description": [
+        "經驗 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6286": {
+      "name": "月華庫克雷卡片",
+      "image": "cards/4027.png",
+      "description": [
+        "Zeny +7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6287": {
+      "name": "星淵庫克雷卡片",
+      "image": "cards/4027.png",
+      "description": [
+        "拾取範圍 +10%",
+        "移動速度 +8%",
+        "MaxHP +456",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6288": {
+      "name": "星夜劍魚卡片",
+      "image": "cards/4089.png",
+      "description": [
+        "拾取範圍 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6289": {
+      "name": "月華劍魚卡片",
+      "image": "cards/4089.png",
+      "description": [
+        "投射物速度 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6290": {
+      "name": "星淵劍魚卡片",
+      "image": "cards/4089.png",
+      "description": [
+        "傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +464",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6291": {
+      "name": "星夜白幽靈卡片",
+      "image": "cards/4102.png",
+      "description": [
+        "傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6292": {
+      "name": "月華白幽靈卡片",
+      "image": "cards/4102.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6293": {
+      "name": "星淵白幽靈卡片",
+      "image": "cards/4102.png",
+      "description": [
+        "暴擊率 +10%",
+        "MaxHP +8%",
+        "MaxHP +464",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6294": {
+      "name": "星夜蛇卡片",
+      "image": "cards/4037.png",
+      "description": [
+        "暴擊率 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6295": {
+      "name": "月華蛇卡片",
+      "image": "cards/4037.png",
+      "description": [
+        "移動速度 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6296": {
+      "name": "星淵蛇卡片",
+      "image": "cards/4037.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +472",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6297": {
+      "name": "星夜蟲尾卡片",
+      "image": "cards/4034.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6298": {
+      "name": "月華蟲尾卡片",
+      "image": "cards/4034.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6299": {
+      "name": "星淵蟲尾卡片",
+      "image": "cards/4034.png",
+      "description": [
+        "技能範圍 +10%",
+        "經驗 +8%",
+        "MaxHP +472",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6300": {
+      "name": "星夜毒魔菇卡片",
+      "image": "cards/4048.png",
+      "description": [
+        "技能範圍 +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6301": {
+      "name": "月華毒魔菇卡片",
+      "image": "cards/4048.png",
+      "description": [
+        "MaxHP +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6302": {
+      "name": "星淵毒魔菇卡片",
+      "image": "cards/4048.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +480",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6303": {
+      "name": "星夜老樹精卡片",
+      "image": "cards/4052.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6304": {
+      "name": "月華老樹精卡片",
+      "image": "cards/4052.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6305": {
+      "name": "星淵老樹精卡片",
+      "image": "cards/4052.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +480",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6306": {
+      "name": "星夜龍尾蟲卡片",
+      "image": "cards/4178.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6307": {
+      "name": "月華龍尾蟲卡片",
+      "image": "cards/4178.png",
+      "description": [
+        "經驗 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6308": {
+      "name": "星淵龍尾蟲卡片",
+      "image": "cards/4178.png",
+      "description": [
+        "Zeny +10%",
+        "暴擊率 +8%",
+        "MaxHP +488",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6309": {
+      "name": "星夜大腳熊卡片",
+      "image": "cards/4074.png",
+      "description": [
+        "Zeny +4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6310": {
+      "name": "月華大腳熊卡片",
+      "image": "cards/4074.png",
+      "description": [
+        "拾取範圍 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6311": {
+      "name": "星淵大腳熊卡片",
+      "image": "cards/4074.png",
+      "description": [
+        "投射物速度 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +488",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6312": {
+      "name": "星夜九尾狐卡片",
+      "image": "cards/4159.png",
+      "description": [
+        "投射物速度 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6313": {
+      "name": "月華九尾狐卡片",
+      "image": "cards/4159.png",
+      "description": [
+        "傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6314": {
+      "name": "星淵九尾狐卡片",
+      "image": "cards/4159.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "技能範圍 +8%",
+        "MaxHP +496",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6315": {
+      "name": "星夜土人卡片",
+      "image": "cards/4098.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6316": {
+      "name": "月華土人卡片",
+      "image": "cards/4098.png",
+      "description": [
+        "暴擊率 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6317": {
+      "name": "星淵土人卡片",
+      "image": "cards/4098.png",
+      "description": [
+        "移動速度 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +496",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6318": {
+      "name": "星夜邪骸戰士卡片",
+      "image": "cards/4025.png",
+      "description": [
+        "移動速度 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6319": {
+      "name": "月華邪骸戰士卡片",
+      "image": "cards/4025.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6320": {
+      "name": "星淵邪骸戰士卡片",
+      "image": "cards/4025.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "迴避 +8%",
+        "MaxHP +504",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6321": {
+      "name": "星夜邪骸弓箭手卡片",
+      "image": "cards/4094.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6322": {
+      "name": "月華邪骸弓箭手卡片",
+      "image": "cards/4094.png",
+      "description": [
+        "技能範圍 +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6323": {
+      "name": "星淵邪骸弓箭手卡片",
+      "image": "cards/4094.png",
+      "description": [
+        "MaxHP +10%",
+        "Zeny +8%",
+        "MaxHP +504",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6324": {
+      "name": "星夜邪骸士兵卡片",
+      "image": "cards/4086.png",
+      "description": [
+        "MaxHP +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6325": {
+      "name": "月華邪骸士兵卡片",
+      "image": "cards/4086.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6326": {
+      "name": "星淵邪骸士兵卡片",
+      "image": "cards/4086.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "投射物速度 +8%",
+        "MaxHP +512",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6327": {
+      "name": "星夜殭屍卡片",
+      "image": "cards/4090.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6328": {
+      "name": "月華殭屍卡片",
+      "image": "cards/4090.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6329": {
+      "name": "星淵殭屍卡片",
+      "image": "cards/4090.png",
+      "description": [
+        "經驗 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +512",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6330": {
+      "name": "星夜鬼女卡片",
+      "image": "cards/4100.png",
+      "description": [
+        "經驗 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6331": {
+      "name": "月華鬼女卡片",
+      "image": "cards/4100.png",
+      "description": [
+        "Zeny +7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6332": {
+      "name": "星淵鬼女卡片",
+      "image": "cards/4100.png",
+      "description": [
+        "拾取範圍 +10%",
+        "移動速度 +8%",
+        "MaxHP +520",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6333": {
+      "name": "星夜鬼火卡片",
+      "image": "cards/4103.png",
+      "description": [
+        "拾取範圍 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6334": {
+      "name": "月華鬼火卡片",
+      "image": "cards/4103.png",
+      "description": [
+        "投射物速度 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6335": {
+      "name": "星淵鬼火卡片",
+      "image": "cards/4103.png",
+      "description": [
+        "傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +520",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6336": {
+      "name": "星夜獸人戰士卡片",
+      "image": "cards/4066.png",
+      "description": [
+        "傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6337": {
+      "name": "月華獸人戰士卡片",
+      "image": "cards/4066.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6338": {
+      "name": "星淵獸人戰士卡片",
+      "image": "cards/4066.png",
+      "description": [
+        "暴擊率 +10%",
+        "MaxHP +8%",
+        "MaxHP +528",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6339": {
+      "name": "星夜獸人女戰士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6340": {
+      "name": "月華獸人女戰士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "移動速度 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6341": {
+      "name": "星淵獸人女戰士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +528",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6342": {
+      "name": "星夜高等獸人卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6343": {
+      "name": "月華高等獸人卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6344": {
+      "name": "星淵高等獸人卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能範圍 +10%",
+        "經驗 +8%",
+        "MaxHP +536",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6345": {
+      "name": "星夜羅達蛙卡片",
+      "image": "cards/4014.png",
+      "description": [
+        "技能範圍 +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6346": {
+      "name": "月華羅達蛙卡片",
+      "image": "cards/4014.png",
+      "description": [
+        "MaxHP +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6347": {
+      "name": "星淵羅達蛙卡片",
+      "image": "cards/4014.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +536",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6348": {
+      "name": "星夜克瑞米卡片",
+      "image": "cards/4040.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6349": {
+      "name": "月華克瑞米卡片",
+      "image": "cards/4040.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6350": {
+      "name": "星淵克瑞米卡片",
+      "image": "cards/4040.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +544",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6351": {
+      "name": "星夜曼陀羅卡片",
+      "image": "cards/4030.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6352": {
+      "name": "月華曼陀羅卡片",
+      "image": "cards/4030.png",
+      "description": [
+        "經驗 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6353": {
+      "name": "星淵曼陀羅卡片",
+      "image": "cards/4030.png",
+      "description": [
+        "Zeny +10%",
+        "暴擊率 +8%",
+        "MaxHP +544",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6354": {
+      "name": "星夜蟾蜍卡片",
+      "image": "cards/4306.png",
+      "description": [
+        "Zeny +4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6355": {
+      "name": "月華蟾蜍卡片",
+      "image": "cards/4306.png",
+      "description": [
+        "拾取範圍 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6356": {
+      "name": "星淵蟾蜍卡片",
+      "image": "cards/4306.png",
+      "description": [
+        "投射物速度 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +552",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6357": {
+      "name": "星夜蜻蜓卡片",
+      "image": "cards/4179.png",
+      "description": [
+        "投射物速度 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6358": {
+      "name": "月華蜻蜓卡片",
+      "image": "cards/4179.png",
+      "description": [
+        "傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6359": {
+      "name": "星淵蜻蜓卡片",
+      "image": "cards/4179.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "技能範圍 +8%",
+        "MaxHP +552",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6360": {
+      "name": "星夜白鼠卡片",
+      "image": "cards/4028.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6361": {
+      "name": "月華白鼠卡片",
+      "image": "cards/4028.png",
+      "description": [
+        "暴擊率 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6362": {
+      "name": "星淵白鼠卡片",
+      "image": "cards/4028.png",
+      "description": [
+        "移動速度 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +560",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6363": {
+      "name": "星夜吸血獸卡片",
+      "image": "cards/4069.png",
+      "description": [
+        "移動速度 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6364": {
+      "name": "月華吸血獸卡片",
+      "image": "cards/4069.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6365": {
+      "name": "星淵吸血獸卡片",
+      "image": "cards/4069.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "迴避 +8%",
+        "MaxHP +560",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6366": {
+      "name": "星夜螃蟹卡片",
+      "image": "cards/4049.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6367": {
+      "name": "月華螃蟹卡片",
+      "image": "cards/4049.png",
+      "description": [
+        "技能範圍 +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6368": {
+      "name": "星淵螃蟹卡片",
+      "image": "cards/4049.png",
+      "description": [
+        "MaxHP +10%",
+        "Zeny +8%",
+        "MaxHP +568",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6369": {
+      "name": "星夜海螺卡片",
+      "image": "cards/4061.png",
+      "description": [
+        "MaxHP +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6370": {
+      "name": "月華海螺卡片",
+      "image": "cards/4061.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6371": {
+      "name": "星淵海螺卡片",
+      "image": "cards/4061.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "投射物速度 +8%",
+        "MaxHP +568",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6372": {
+      "name": "星夜章魚卡片",
+      "image": "cards/4095.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6373": {
+      "name": "月華章魚卡片",
+      "image": "cards/4095.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6374": {
+      "name": "星淵章魚卡片",
+      "image": "cards/4095.png",
+      "description": [
+        "經驗 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +576",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6375": {
+      "name": "星夜人魚卡片",
+      "image": "cards/4093.png",
+      "description": [
+        "經驗 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6376": {
+      "name": "月華人魚卡片",
+      "image": "cards/4093.png",
+      "description": [
+        "Zeny +7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6377": {
+      "name": "星淵人魚卡片",
+      "image": "cards/4093.png",
+      "description": [
+        "拾取範圍 +10%",
+        "移動速度 +8%",
+        "MaxHP +576",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6378": {
+      "name": "星夜劍魚怪卡片",
+      "image": "cards/4077.png",
+      "description": [
+        "拾取範圍 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6379": {
+      "name": "月華劍魚怪卡片",
+      "image": "cards/4077.png",
+      "description": [
+        "投射物速度 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6380": {
+      "name": "星淵劍魚怪卡片",
+      "image": "cards/4077.png",
+      "description": [
+        "傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +584",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6381": {
+      "name": "星夜海球卡片",
+      "image": "cards/4084.png",
+      "description": [
+        "傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6382": {
+      "name": "月華海球卡片",
+      "image": "cards/4084.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6383": {
+      "name": "星淵海球卡片",
+      "image": "cards/4084.png",
+      "description": [
+        "暴擊率 +10%",
+        "MaxHP +8%",
+        "MaxHP +584",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6384": {
+      "name": "星夜鮫人卡片",
+      "image": "cards/4199.png",
+      "description": [
+        "暴擊率 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6385": {
+      "name": "月華鮫人卡片",
+      "image": "cards/4199.png",
+      "description": [
+        "移動速度 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6386": {
+      "name": "星淵鮫人卡片",
+      "image": "cards/4199.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +592",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6387": {
+      "name": "星夜深海惡魔卡片",
+      "image": "cards/4125.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6388": {
+      "name": "月華深海惡魔卡片",
+      "image": "cards/4125.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6389": {
+      "name": "星淵深海惡魔卡片",
+      "image": "cards/4125.png",
+      "description": [
+        "技能範圍 +10%",
+        "經驗 +8%",
+        "MaxHP +592",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6390": {
+      "name": "星夜水母怪卡片",
+      "image": "cards/4111.png",
+      "description": [
+        "技能範圍 +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6391": {
+      "name": "月華水母怪卡片",
+      "image": "cards/4111.png",
+      "description": [
+        "MaxHP +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6392": {
+      "name": "星淵水母怪卡片",
+      "image": "cards/4111.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +600",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6393": {
+      "name": "星夜食人花卡片",
+      "image": "cards/4080.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6394": {
+      "name": "月華食人花卡片",
+      "image": "cards/4080.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6395": {
+      "name": "星淵食人花卡片",
+      "image": "cards/4080.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +600",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6396": {
+      "name": "星夜毒蜘蛛卡片",
+      "image": "cards/4075.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6397": {
+      "name": "月華毒蜘蛛卡片",
+      "image": "cards/4075.png",
+      "description": [
+        "經驗 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6398": {
+      "name": "星淵毒蜘蛛卡片",
+      "image": "cards/4075.png",
+      "description": [
+        "Zeny +10%",
+        "暴擊率 +8%",
+        "MaxHP +608",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6399": {
+      "name": "星夜巨蜈蚣卡片",
+      "image": "cards/4114.png",
+      "description": [
+        "Zeny +4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6400": {
+      "name": "月華巨蜈蚣卡片",
+      "image": "cards/4114.png",
+      "description": [
+        "拾取範圍 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6401": {
+      "name": "星淵巨蜈蚣卡片",
+      "image": "cards/4114.png",
+      "description": [
+        "投射物速度 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +608",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6402": {
+      "name": "星夜可可卡片",
+      "image": "cards/4041.png",
+      "description": [
+        "投射物速度 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6403": {
+      "name": "月華可可卡片",
+      "image": "cards/4041.png",
+      "description": [
+        "傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6404": {
+      "name": "星淵可可卡片",
+      "image": "cards/4041.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "技能範圍 +8%",
+        "MaxHP +616",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6405": {
+      "name": "星夜小龍卡片",
+      "image": "cards/4118.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6406": {
+      "name": "月華小龍卡片",
+      "image": "cards/4118.png",
+      "description": [
+        "暴擊率 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6407": {
+      "name": "星淵小龍卡片",
+      "image": "cards/4118.png",
+      "description": [
+        "移動速度 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +616",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6408": {
+      "name": "星夜群葉貓卡片",
+      "image": "cards/4195.png",
+      "description": [
+        "移動速度 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6409": {
+      "name": "月華群葉貓卡片",
+      "image": "cards/4195.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6410": {
+      "name": "星淵群葉貓卡片",
+      "image": "cards/4195.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "迴避 +8%",
+        "MaxHP +624",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6411": {
+      "name": "星夜螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6412": {
+      "name": "月華螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能範圍 +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6413": {
+      "name": "星淵螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "MaxHP +10%",
+        "Zeny +8%",
+        "MaxHP +624",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6414": {
+      "name": "星夜紅螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "MaxHP +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6415": {
+      "name": "月華紅螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6416": {
+      "name": "星淵紅螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "投射物速度 +8%",
+        "MaxHP +632",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6417": {
+      "name": "星夜綠螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6418": {
+      "name": "月華綠螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6419": {
+      "name": "星淵綠螞蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "經驗 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +632",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6420": {
+      "name": "星夜兵蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "經驗 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6421": {
+      "name": "月華兵蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "Zeny +7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6422": {
+      "name": "星淵兵蟻卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "拾取範圍 +10%",
+        "移動速度 +8%",
+        "MaxHP +640",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6423": {
+      "name": "星夜白蟻后卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "拾取範圍 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6424": {
+      "name": "月華白蟻后卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "投射物速度 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6425": {
+      "name": "星淵白蟻后卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +640",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6426": {
+      "name": "星夜地靈卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6427": {
+      "name": "月華地靈卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6428": {
+      "name": "星淵地靈卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +10%",
+        "MaxHP +8%",
+        "MaxHP +648",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6429": {
+      "name": "星夜蟻卵卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6430": {
+      "name": "月華蟻卵卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "移動速度 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6431": {
+      "name": "星淵蟻卵卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +648",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6432": {
+      "name": "星夜南瓜怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6433": {
+      "name": "月華南瓜怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6434": {
+      "name": "星淵南瓜怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能範圍 +10%",
+        "經驗 +8%",
+        "MaxHP +656",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6435": {
+      "name": "星夜魔書卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能範圍 +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6436": {
+      "name": "月華魔書卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "MaxHP +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6437": {
+      "name": "星淵魔書卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +656",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6438": {
+      "name": "星夜時鐘怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6439": {
+      "name": "月華時鐘怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6440": {
+      "name": "星淵時鐘怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +664",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6441": {
+      "name": "星夜鬧鐘怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6442": {
+      "name": "月華鬧鐘怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "經驗 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6443": {
+      "name": "星淵鬧鐘怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "Zeny +10%",
+        "暴擊率 +8%",
+        "MaxHP +664",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6444": {
+      "name": "星夜長老卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "Zeny +4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6445": {
+      "name": "月華長老卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "拾取範圍 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6446": {
+      "name": "星淵長老卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "投射物速度 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +672",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6447": {
+      "name": "星夜寶箱怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "投射物速度 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6448": {
+      "name": "月華寶箱怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6449": {
+      "name": "星淵寶箱怪卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "技能範圍 +8%",
+        "MaxHP +672",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6450": {
+      "name": "星夜木乃伊卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6451": {
+      "name": "月華木乃伊卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6452": {
+      "name": "星淵木乃伊卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "移動速度 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +680",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6453": {
+      "name": "星夜伊西斯卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "移動速度 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6454": {
+      "name": "月華伊西斯卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6455": {
+      "name": "星淵伊西斯卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "迴避 +8%",
+        "MaxHP +680",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6456": {
+      "name": "星夜魔犬卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6457": {
+      "name": "月華魔犬卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能範圍 +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6458": {
+      "name": "星淵魔犬卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "MaxHP +10%",
+        "Zeny +8%",
+        "MaxHP +688",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6459": {
+      "name": "星夜獸人寶寶卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "MaxHP +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6460": {
+      "name": "月華獸人寶寶卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6461": {
+      "name": "星淵獸人寶寶卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "投射物速度 +8%",
+        "MaxHP +688",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6462": {
+      "name": "星夜獸人弓箭手卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6463": {
+      "name": "月華獸人弓箭手卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6464": {
+      "name": "星淵獸人弓箭手卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "經驗 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +696",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6465": {
+      "name": "星夜響尾蛇卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "經驗 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6466": {
+      "name": "月華響尾蛇卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "Zeny +7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6467": {
+      "name": "星淵響尾蛇卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "拾取範圍 +10%",
+        "移動速度 +8%",
+        "MaxHP +696",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6468": {
+      "name": "星夜獵蠅卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "拾取範圍 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6469": {
+      "name": "月華獵蠅卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "投射物速度 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6470": {
+      "name": "星淵獵蠅卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +704",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6471": {
+      "name": "星夜螳螂卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6472": {
+      "name": "月華螳螂卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6473": {
+      "name": "星淵螳螂卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +10%",
+        "MaxHP +8%",
+        "MaxHP +704",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6474": {
+      "name": "星夜莖蟲卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6475": {
+      "name": "月華莖蟲卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "移動速度 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6476": {
+      "name": "星淵莖蟲卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +712",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6477": {
+      "name": "星夜食屍鬼卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6478": {
+      "name": "月華食屍鬼卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6479": {
+      "name": "星淵食屍鬼卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能範圍 +10%",
+        "經驗 +8%",
+        "MaxHP +712",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6480": {
+      "name": "星夜怨靈卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能範圍 +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6481": {
+      "name": "月華怨靈卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "MaxHP +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6482": {
+      "name": "星淵怨靈卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +720",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6483": {
+      "name": "星夜夢魘卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6484": {
+      "name": "月華夢魘卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6485": {
+      "name": "星淵夢魘卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +720",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6486": {
+      "name": "星夜小惡魔卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6487": {
+      "name": "月華小惡魔卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "經驗 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6488": {
+      "name": "星淵小惡魔卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "Zeny +10%",
+        "暴擊率 +8%",
+        "MaxHP +728",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6489": {
+      "name": "星夜木偶卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "Zeny +4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6490": {
+      "name": "月華木偶卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "拾取範圍 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6491": {
+      "name": "星淵木偶卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "投射物速度 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +728",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6492": {
+      "name": "星夜鎧甲騎士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "投射物速度 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6493": {
+      "name": "月華鎧甲騎士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6494": {
+      "name": "星淵鎧甲騎士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "技能範圍 +8%",
+        "MaxHP +736",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6495": {
+      "name": "星夜深淵騎士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6496": {
+      "name": "月華深淵騎士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6497": {
+      "name": "星淵深淵騎士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "移動速度 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +736",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6498": {
+      "name": "星夜月夜貓卡片",
+      "image": "cards/4131.png",
+      "description": [
+        "移動速度 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6499": {
+      "name": "月華月夜貓卡片",
+      "image": "cards/4131.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6500": {
+      "name": "星淵月夜貓卡片",
+      "image": "cards/4131.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "迴避 +8%",
+        "MaxHP +744",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
     }
   },
   "equipment": {
