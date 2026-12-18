@@ -9428,6 +9428,7 @@ async function Zi(...a){if(!X0){X0=!0;try{await YV(...a)}finally{X0=!1}}}let X0=
     leaveBattleExtensions = extensions.mount("battle", {
       stage: s, job: a.job, party: !!localParty, resumed: !!(e || h), language: Be.lang,
       stats: () => Object.freeze({ time: game.time, kills: game.kills, level: game.level }),
+      mercTarget: () => { const target = game.nearestEnemy(1400); return target ? { dx: target.x - game.player.x, dy: target.y - game.player.y } : null; },
       mercDamage: (amount, part) => { const target = game.nearestEnemy(1400); if (!target || !(amount > 0)) return 0; const before = target.hp; game.damageEnemy(target, amount, { final: true, part: part || "傭兵", knock: 40 }); return Math.max(0, before - target.hp); },
     });
   }
