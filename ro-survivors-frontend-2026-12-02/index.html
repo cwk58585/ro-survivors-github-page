@@ -40,7 +40,9 @@
     <link rel="modulepreload" crossorigin href="./build/TextStyle-CK9MK7vO.js">
     <link rel="modulepreload" crossorigin href="./build/getPo2TextureFromSource-BiHw05bk.js">
     <link rel="stylesheet" crossorigin href="./build/main-hOcO6pzu.css">
-    <link rel="stylesheet" href="./standalone-content.css?v=20261218-storyskip2">
+    <link rel="preload" as="fetch" fetchpriority="high" href="./assets/manifest.json" />
+    <link rel="preload" as="fetch" fetchpriority="high" href="./assets/startup-packs.json" />
+    <link rel="stylesheet" href="./standalone-content.css?v=20261218-skipfast-load">
     <template data-scene-styles>
       <link rel="stylesheet" href="./standalone-inventory-skills.css">
       <link rel="stylesheet" href="./save-transfer.css">
@@ -148,9 +150,9 @@
     <link data-startup-module rel="modulepreload" crossorigin href="./standalone-weapon-drops.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./standalone-world-boss-protocol.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./standalone-world-boss.js" />
-    <link data-startup-pack rel="preload" as="fetch" fetchpriority="low" crossorigin href="./assets/packs/startup-88ed85eece963d6d.bin" />
-    <link data-startup-pack rel="preload" as="fetch" fetchpriority="low" crossorigin href="./assets/packs/startup-c069968e1c920cc1.bin" />
-    <link data-startup-pack rel="preload" as="fetch" fetchpriority="low" crossorigin href="./assets/packs/startup-a595971c12e310be.bin" />
+    <link data-startup-pack rel="preload" as="fetch" fetchpriority="high" href="./assets/packs/startup-88ed85eece963d6d.bin" />
+    <link data-startup-pack rel="preload" as="fetch" fetchpriority="high" href="./assets/packs/startup-c069968e1c920cc1.bin" />
+    <link data-startup-pack rel="preload" as="fetch" fetchpriority="high" href="./assets/packs/startup-a595971c12e310be.bin" />
   </head>
   <body>
     <!-- Cloudflare no cifra los correos de la página (su script no corre en la ventana del aviso legal del juego) -->
