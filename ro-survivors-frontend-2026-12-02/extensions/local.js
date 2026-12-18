@@ -628,17 +628,40 @@ const FV_ROWS = [
   ["fv_baphomet_jr_i","baphomet_jr","Frost Baphomet Jr.","冰晶小巴風特",59,14660,106,73,77,18,10475775,1.2,7324671],
   ["fv_baphomet_jr_d","baphomet_jr","Shadow Baphomet Jr.","暗影小巴風特",67,22680,118,105,116,18,9072598,1.3,8081360]
 ];
-const FV_STAGES = [["prontera",7],["sewer",5],["sunken",5],["byalan",6],["payon",7],["payon_cave",6],["louyang",6],["goblin_throne",4]];
+// 全部關卡地圖：[stage, 等級下限, 等級上限, 波次數]，變體怪依等級分散到各地圖
+const FV_MAPS = [
+  ["prontera",1,8,7],["sewer",9,12,5],["sunken",13,15,5],["byalan",16,20,6],
+  ["payon",21,25,7],["payon_cave",26,30,6],["louyang",26,30,6],["prt_castle",31,35,3],
+  ["geffen",31,34,6],["goblin_camp",34,37,6],["goblin_throne",37,40,4],["pyramid",41,44,4],
+  ["orc_village",44,48,4],["labyrinth",48,52,4],["glast_heim",52,56,4],
+  ["geffen_dungeon",56,60,5],["clock_tower",60,64,5],["biolab_b1",64,68,4],
+];
+const FV_WAVES = (() => {
+  const out = [], seen = new Set(), perStage = {};
+  const add = (stage, waves, id) => {
+    const key = stage + "/" + id;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const n = perStage[stage] = (perStage[stage] || 0) + 1;
+    out.push({ stage, wave: (n - 1) % waves, monster: id });
+  };
+  // 依等級：變體怪等級落在地圖等級區間 ±2 內就進該地圖
+  for (const [id, , , , level] of FV_ROWS)
+    for (const [stage, lo, hi, waves] of FV_MAPS)
+      if (level >= lo - 2 && level <= hi + 2) add(stage, waves, id);
+  // 高等圖（52+）變體怪種類少，補最強的暗影變體（Lv.40+）輪流進駐，確保每張圖都刷得到
+  const strong = FV_ROWS.filter(([id, , , , level]) => id.endsWith("_d") && level >= 40);
+  FV_MAPS.filter(([, lo]) => lo >= 52).forEach(([stage, , , waves], si) =>
+    strong.forEach(([id], i) => { if (i % 4 === si % 4) add(stage, waves, id); }));
+  return out;
+})();
 const fairyVariants = {
   apiVersion: 1,
   id: "fairy-variants",
   monsters: FV_ROWS.map(([id, sprite, name, , level, hp, speed, damage, exp, radius, tint, scale, aura]) =>
     ({ id, sprite, name, level, hp, speed, damage, exp, radius, tint, scale, aura })),
   translations: { "zh-TW": Object.fromEntries(FV_ROWS.map(([, , en, zh]) => [en, zh])) },
-  soloWaves: FV_ROWS.map(([id, , , , level], i) => {
-    const stage = level < 12 ? FV_STAGES[0] : level < 20 ? FV_STAGES[1 + (i % 2)] : level < 30 ? FV_STAGES[3 + (i % 2)] : level < 40 ? FV_STAGES[5 + (i % 2)] : FV_STAGES[7];
-    return { stage: stage[0], wave: i % stage[1], monster: id };
-  }),
+  soloWaves: FV_WAVES,
 };
 
 const mercenary = {
