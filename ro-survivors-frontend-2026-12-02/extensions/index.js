@@ -6,7 +6,7 @@ import { createRegistry } from "./registry.js";
 export let extensions = createRegistry(builtins);
 
 export async function loadLocalExtensions(tables) {
-  const { localExtensions } = await import("./local.js?v=20261218-merchp-dungeon");
+  const { localExtensions } = await import("./local.js?v=20261218-merc1-recall100-mvp5");
   if (!Array.isArray(localExtensions)) throw Error("Expected an array of localExtensions");
   if (!localExtensions.length) return;
   const next = createRegistry([...builtins, ...localExtensions]);
