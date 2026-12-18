@@ -104,6 +104,9 @@ function spendKafra(amount) {
 const CARD_COST_KAFRA = 100;
 const CARD_RECYCLE_KAFRA = { "普通": 10, "稀有": 30, "史詩": 80, "傳說": 200, "MVP": 500 };
 let cardPoolAll = [];
+// 變體卡（6001-6123）不另存卡圖，引用基礎怪既有卡圖，避免 binary 檔推不上去
+const CARD_IMG_BASE = [4001,4001,4001,4006,4006,4006,4002,4002,4002,4004,4004,4004,4008,4008,4008,4014,4014,4014,4015,4015,4015,4040,4040,4040,4019,4019,4019,4021,4021,4021,4020,4020,4020,4016,4016,4016,4028,4028,4028,4024,4024,4024,4027,4027,4027,4055,4055,4055,4102,4102,4102,4049,4049,4049,4077,4077,4077,4093,4093,4093,4022,4022,4022,4010,4010,4010,4033,4033,4033,4044,4044,4044,4029,4029,4029,4098,4098,4098,4159,4159,4159,4038,4038,4038,4025,4025,4025,4195,4195,4195,4090,4090,4090,4100,4100,4100,4103,4103,4103,4066,4066,4066,4041,4041,4041,4118,4118,4118,4001,4001,4001,4075,4075,4075,4091,4091,4091,4114,4114,4114,4001,4001,4001];
+function cardImgId(id) { return id >= 6001 && id <= 6123 ? CARD_IMG_BASE[id - 6001] : id; }
 function cardRarityOf(c) {
   if (c.mvp) return "MVP";
   if (c.mini || c.boss) return "傳說";
@@ -383,7 +386,7 @@ function cardDialog() {
     const myCards = ownedCards();
     const dupValue = myCards.reduce((sum, c) => sum + Math.max(0, c.count - 1) * CARD_RECYCLE_KAFRA[c.rarity], 0);
     const cardRows = myCards.map(c => `<div style="display:flex;align-items:center;gap:6px;justify-content:space-between;background:#fff;border:1px solid #ffe082;border-radius:10px;padding:3px 8px;margin:3px 0">
-        <img src="assets/cards/${c.id}.png" alt="" style="width:26px;height:36px;object-fit:cover;border-radius:4px;flex:none" onerror="this.style.display='none'">
+        <img src="assets/cards/${cardImgId(c.id)}.png" alt="" style="width:26px;height:36px;object-fit:cover;border-radius:4px;flex:none" onerror="this.style.display='none'">
         <span style="text-align:left;flex:1"><b>${c.rarity === "MVP" ? "👑" : ""}${esc(c.name)}</b> ×${c.count} <small>【${c.rarity}】回收 ${CARD_RECYCLE_KAFRA[c.rarity]}點/張</small></span>
         <button data-recycle="${c.id}" style="flex:none;padding:4px 10px;border:1px solid #2e7d32;border-radius:999px;background:#fff;color:#2e7d32;font-weight:800">回收1張</button></div>`).join("")
       || "<div>背包尚無卡片</div>";
@@ -443,7 +446,8 @@ const MERC_SKILLS = {
 };
 function mercCastSkill(mp, m, i) {
   mercNorm(m);
-  const [skill, icon, mult] = MERC_SKILLS[mp.id] || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
+  const fvSkill = mp.id.startsWith("fv_") ? (mp.id.endsWith("_s") ? ["櫻花亂舞", "🌸", 3] : mp.id.endsWith("_i") ? ["冰晶爆裂", "❄️", 4] : ["暗影突襲", "🌑", 5]) : null;
+  const [skill, icon, mult] = MERC_SKILLS[mp.id] || fvSkill || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
   const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * mult * (1 + m.alloc.skill * 0.25) * (0.9 + Math.random() * 0.2));
   let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`); } catch {}
   mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.killed ? 12 : 0), i);
@@ -497,6 +501,146 @@ function mercAttackLoop() {
   mercAtkTimer = setInterval(strike, 1400);
   return () => { if (mercAtkTimer) { clearInterval(mercAtkTimer); mercAtkTimer = null; } };
 }
+
+// ===== 仙境變體包：123 隻變體怪物（41 基礎怪 × 櫻舞/冰晶/暗影），進關卡波次與傭兵池 =====
+const FV_ROWS = [
+  ["fv_poring_s","poring","Sakura Poring","櫻舞波利",3,128,80,6,4,14,16758741,1.1,16748472],
+  ["fv_poring_i","poring","Frost Poring","冰晶波利",10,438,66,14,12,14,10475775,1.2,7324671],
+  ["fv_poring_d","poring","Shadow Poring","暗影波利",18,800,74,24,21,14,9072598,1.3,8081360],
+  ["fv_lunatic_s","lunatic","Sakura Lunatic","櫻舞瘋兔",3,120,98,6,4,12,16758741,1.1,16748472],
+  ["fv_lunatic_i","lunatic","Frost Lunatic","冰晶瘋兔",10,425,81,14,12,12,10475775,1.2,7324671],
+  ["fv_lunatic_d","lunatic","Shadow Lunatic","暗影瘋兔",18,780,89,24,21,12,9072598,1.3,8081360],
+  ["fv_fabre_s","fabre","Sakura Fabre","櫻舞綠棉蟲",4,136,69,7,4,13,16758741,1.1,16748472],
+  ["fv_fabre_i","fabre","Frost Fabre","冰晶綠棉蟲",11,451,57,15,12,13,10475775,1.2,7324671],
+  ["fv_fabre_d","fabre","Shadow Fabre","暗影綠棉蟲",19,820,63,26,21,13,9072598,1.3,8081360],
+  ["fv_drops_s","drops","Sakura Drops","櫻舞土波利",4,152,83,8,6,14,16758741,1.1,16748472],
+  ["fv_drops_i","drops","Frost Drops","冰晶土波利",11,477,68,17,14,14,10475775,1.2,7324671],
+  ["fv_drops_d","drops","Shadow Drops","暗影土波利",19,860,76,28,25,14,9072598,1.3,8081360],
+  ["fv_picky_s","picky","Sakura Picky","櫻舞小雞",5,144,103,7,6,12,16758741,1.1,16748472],
+  ["fv_picky_i","picky","Frost Picky","冰晶小雞",12,464,86,15,14,12,10475775,1.2,7324671],
+  ["fv_picky_d","picky","Shadow Picky","暗影小雞",20,840,94,26,25,12,9072598,1.3,8081360],
+  ["fv_roda_frog_s","roda_frog","Sakura Roda Frog","櫻舞羅達蛙",5,168,90,8,6,15,16758741,1.1,16748472],
+  ["fv_roda_frog_i","roda_frog","Frost Roda Frog","冰晶羅達蛙",12,503,74,17,14,15,10475775,1.2,7324671],
+  ["fv_roda_frog_d","roda_frog","Shadow Roda Frog","暗影羅達蛙",20,900,82,28,25,15,9072598,1.3,8081360],
+  ["fv_condor_s","condor","Sakura Condor","櫻舞禿鷹",6,184,124,10,7,16,16758741,1.1,16748472],
+  ["fv_condor_i","condor","Frost Condor","冰晶禿鷹",13,529,103,19,17,16,10475775,1.2,7324671],
+  ["fv_condor_d","condor","Shadow Condor","暗影禿鷹",21,940,113,30,28,16,9072598,1.3,8081360],
+  ["fv_creamy_s","creamy","Sakura Creamy","櫻舞克瑞米",7,208,115,11,7,14,16758741,1.1,16748472],
+  ["fv_creamy_i","creamy","Frost Creamy","冰晶克瑞米",14,568,95,20,17,14,10475775,1.2,7324671],
+  ["fv_creamy_d","creamy","Shadow Creamy","暗影克瑞米",22,1000,105,32,28,14,9072598,1.3,8081360],
+  ["fv_hornet_s","hornet","Sakura Hornet","櫻舞蜂兵",7,192,138,11,7,12,16758741,1.1,16748472],
+  ["fv_hornet_i","hornet","Frost Hornet","冰晶蜂兵",14,542,114,20,17,12,10475775,1.2,7324671],
+  ["fv_hornet_d","hornet","Shadow Hornet","暗影蜂兵",22,960,126,32,28,12,9072598,1.3,8081360],
+  ["fv_rocker_s","rocker","Sakura Rocker","櫻舞搖滾蝗蟲",10,400,103,19,13,16,16758741,1.1,16748472],
+  ["fv_rocker_i","rocker","Frost Rocker","冰晶搖滾蝗蟲",17,880,86,30,25,16,10475775,1.2,7324671],
+  ["fv_rocker_d","rocker","Shadow Rocker","暗影搖滾蝗蟲",25,1480,94,46,40,16,9072598,1.3,8081360],
+  ["fv_familiar_s","familiar","Sakura Familiar","櫻舞吸血蝙蝠",11,440,109,14,9,15,16758741,1.1,16748472],
+  ["fv_familiar_i","familiar","Frost Familiar","冰晶吸血蝙蝠",18,945,90,23,19,15,10475775,1.2,7324671],
+  ["fv_familiar_d","familiar","Shadow Familiar","暗影吸血蝙蝠",26,1580,100,37,32,15,9072598,1.3,8081360],
+  ["fv_thief_bug_s","thief_bug","Sakura Thief Bug","櫻舞盜蟲",11,488,103,15,9,15,16758741,1.1,16748472],
+  ["fv_thief_bug_i","thief_bug","Frost Thief Bug","冰晶盜蟲",18,1023,86,25,19,15,10475775,1.2,7324671],
+  ["fv_thief_bug_d","thief_bug","Shadow Thief Bug","暗影盜蟲",26,1700,94,39,32,15,9072598,1.3,8081360],
+  ["fv_tarou_s","tarou","Sakura Tarou","櫻舞白鼠",12,536,98,15,11,13,16758741,1.1,16748472],
+  ["fv_tarou_i","tarou","Frost Tarou","冰晶白鼠",19,1101,81,25,22,13,10475775,1.2,7324671],
+  ["fv_tarou_d","tarou","Shadow Tarou","暗影白鼠",27,1820,89,39,36,13,9072598,1.3,8081360],
+  ["fv_plankton_s","plankton","Sakura Plankton","櫻舞漂浮蟲",12,608,69,16,11,16,16758741,1.1,16748472],
+  ["fv_plankton_i","plankton","Frost Plankton","冰晶漂浮蟲",19,1218,57,27,22,16,10475775,1.2,7324671],
+  ["fv_plankton_d","plankton","Shadow Plankton","暗影漂浮蟲",27,2000,63,41,36,16,9072598,1.3,8081360],
+  ["fv_kukre_s","kukre","Sakura Kukre","櫻舞庫克雷",15,976,86,14,9,13,16758741,1.1,16748472],
+  ["fv_kukre_i","kukre","Frost Kukre","冰晶庫克雷",22,1816,71,23,19,13,10475775,1.2,7324671],
+  ["fv_kukre_d","kukre","Shadow Kukre","暗影庫克雷",30,2920,79,37,32,13,9072598,1.3,8081360],
+  ["fv_marina_s","marina","Sakura Marina","櫻舞水母",15,1072,69,15,9,14,16758741,1.1,16748472],
+  ["fv_marina_i","marina","Frost Marina","冰晶水母",22,1972,57,25,19,14,10475775,1.2,7324671],
+  ["fv_marina_d","marina","Shadow Marina","暗影水母",30,3160,63,39,32,14,9072598,1.3,8081360],
+  ["fv_whisper_s","whisper","Sakura Whisper","櫻舞白幽靈",16,1024,121,19,13,15,16758741,1.1,16748472],
+  ["fv_whisper_i","whisper","Frost Whisper","冰晶白幽靈",23,1894,100,30,25,15,10475775,1.2,7324671],
+  ["fv_whisper_d","whisper","Shadow Whisper","暗影白幽靈",31,3040,110,46,40,15,9072598,1.3,8081360],
+  ["fv_vadon_s","vadon","Sakura Vadon","櫻舞螃蟹",18,1392,80,18,13,15,16758741,1.1,16748472],
+  ["fv_vadon_i","vadon","Frost Vadon","冰晶螃蟹",25,2492,66,28,25,15,10475775,1.2,7324671],
+  ["fv_vadon_d","vadon","Shadow Vadon","暗影螃蟹",33,3960,74,43,40,15,9072598,1.3,8081360],
+  ["fv_phen_s","phen","Sakura Phen","櫻舞劍魚",20,1840,144,22,15,16,16758741,1.1,16748472],
+  ["fv_phen_i","phen","Frost Phen","冰晶劍魚",27,3220,119,33,27,16,10475775,1.2,7324671],
+  ["fv_phen_d","phen","Shadow Phen","暗影劍魚",35,5080,131,50,44,16,9072598,1.3,8081360],
+  ["fv_obeaune_s","obeaune","Sakura Obeaune","櫻舞人魚",20,2000,115,22,15,16,16758741,1.1,16748472],
+  ["fv_obeaune_i","obeaune","Frost Obeaune","冰晶人魚",27,3480,95,33,27,16,10475775,1.2,7324671],
+  ["fv_obeaune_d","obeaune","Shadow Obeaune","暗影人魚",35,5480,105,50,44,16,9072598,1.3,8081360],
+  ["fv_spore_s","spore","Sakura Spore","櫻舞魔菇",23,1408,75,18,13,15,16758741,1.1,16748472],
+  ["fv_spore_i","spore","Frost Spore","冰晶魔菇",30,2518,62,28,25,15,10475775,1.2,7324671],
+  ["fv_spore_d","spore","Shadow Spore","暗影魔菇",38,4000,68,43,40,15,9072598,1.3,8081360],
+  ["fv_willow_s","willow","Sakura Willow","櫻舞樹精",23,1456,63,18,13,18,16758741,1.1,16748472],
+  ["fv_willow_i","willow","Frost Willow","冰晶樹精",30,2596,52,28,25,18,10475775,1.2,7324671],
+  ["fv_willow_d","willow","Shadow Willow","暗影樹精",38,4120,58,43,40,18,9072598,1.3,8081360],
+  ["fv_poporing_s","poporing","Sakura Poporing","櫻舞波波利",23,1424,90,19,13,14,16758741,1.1,16748472],
+  ["fv_poporing_i","poporing","Frost Poporing","冰晶波波利",30,2544,74,30,25,14,10475775,1.2,7324671],
+  ["fv_poporing_d","poporing","Shadow Poporing","暗影波波利",38,4040,82,46,40,14,9072598,1.3,8081360],
+  ["fv_smokie_s","smokie","Sakura Smokie","櫻舞狸貓",25,2240,115,24,16,15,16758741,1.1,16748472],
+  ["fv_smokie_i","smokie","Frost Smokie","冰晶狸貓",32,3870,95,36,30,15,10475775,1.2,7324671],
+  ["fv_smokie_d","smokie","Shadow Smokie","暗影狸貓",40,6080,105,54,47,15,9072598,1.3,8081360],
+  ["fv_wolf_s","wolf","Sakura Wolf","櫻舞狼",25,2320,147,25,18,18,16758741,1.1,16748472],
+  ["fv_wolf_i","wolf","Frost Wolf","冰晶狼",32,4000,122,38,32,18,10475775,1.2,7324671],
+  ["fv_wolf_d","wolf","Shadow Wolf","暗影狼",40,6280,134,57,51,18,9072598,1.3,8081360],
+  ["fv_dokebi_s","dokebi","Sakura Dokebi","櫻舞土人",27,3120,132,34,25,16,16758741,1.1,16748472],
+  ["fv_dokebi_i","dokebi","Frost Dokebi","冰晶土人",34,5300,109,49,43,16,10475775,1.2,7324671],
+  ["fv_dokebi_d","dokebi","Shadow Dokebi","暗影土人",42,8280,121,72,66,16,9072598,1.3,8081360],
+  ["fv_nine_tail_s","nine_tail","Sakura Nine Tail","櫻舞九尾狐",27,3440,144,37,27,18,16758741,1.1,16748472],
+  ["fv_nine_tail_i","nine_tail","Frost Nine Tail","冰晶九尾狐",34,5820,119,52,45,18,10475775,1.2,7324671],
+  ["fv_nine_tail_d","nine_tail","Shadow Nine Tail","暗影九尾狐",42,9080,131,76,70,18,9072598,1.3,8081360],
+  ["fv_zombie_s","zombie","Sakura Zombie","櫻舞腐屍",28,4680,63,38,29,18,16758741,1.1,16748472],
+  ["fv_zombie_i","zombie","Frost Zombie","冰晶腐屍",35,7835,52,54,48,18,10475775,1.2,7324671],
+  ["fv_zombie_d","zombie","Shadow Zombie","暗影腐屍",43,12180,58,79,74,18,9072598,1.3,8081360],
+  ["fv_skeleton_s","skeleton","Sakura Skeleton","櫻舞邪骸戰士",28,4496,109,38,29,16,16758741,1.1,16748472],
+  ["fv_skeleton_i","skeleton","Frost Skeleton","冰晶邪骸戰士",35,7536,90,54,48,16,10475775,1.2,7324671],
+  ["fv_skeleton_d","skeleton","Shadow Skeleton","暗影邪骸戰士",43,11720,100,79,74,16,9072598,1.3,8081360],
+  ["fv_leaf_cat_s","leaf_cat","Sakura Leaf Cat","櫻舞群葉貓",28,4080,155,37,29,15,16758741,1.1,16748472],
+  ["fv_leaf_cat_i","leaf_cat","Frost Leaf Cat","冰晶群葉貓",35,6860,128,52,48,15,10475775,1.2,7324671],
+  ["fv_leaf_cat_d","leaf_cat","Shadow Leaf Cat","暗影群葉貓",43,10680,142,76,74,15,9072598,1.3,8081360],
+  ["fv_munak_s","munak","Sakura Munak","櫻舞殭屍",30,5744,98,44,34,16,16758741,1.1,16748472],
+  ["fv_munak_i","munak","Frost Munak","冰晶殭屍",37,9564,81,60,56,16,10475775,1.2,7324671],
+  ["fv_munak_d","munak","Shadow Munak","暗影殭屍",45,14840,89,87,85,16,9072598,1.3,8081360],
+  ["fv_sohee_s","sohee","Sakura Sohee","櫻舞鬼女",31,6120,109,46,36,16,16758741,1.1,16748472],
+  ["fv_sohee_i","sohee","Frost Sohee","冰晶鬼女",38,10175,90,63,58,16,10475775,1.2,7324671],
+  ["fv_sohee_d","sohee","Shadow Sohee","暗影鬼女",46,15780,100,92,89,16,9072598,1.3,8081360],
+  ["fv_horong_s","horong","Sakura Horong","櫻舞鬼火",32,3104,161,41,31,13,16758741,1.1,16748472],
+  ["fv_horong_i","horong","Frost Horong","冰晶鬼火",39,5274,133,57,51,13,10475775,1.2,7324671],
+  ["fv_horong_d","horong","Shadow Horong","暗影鬼火",47,8240,147,83,78,13,9072598,1.3,8081360],
+  ["fv_orc_warrior_s","orc_warrior","Sakura Orc Warrior","櫻舞獸人戰士",33,6320,99,49,38,20,16758741,1.1,16748472],
+  ["fv_orc_warrior_i","orc_warrior","Frost Orc Warrior","冰晶獸人戰士",40,10500,82,67,61,20,10475775,1.2,7324671],
+  ["fv_orc_warrior_d","orc_warrior","Shadow Orc Warrior","暗影獸人戰士",48,16280,90,96,93,20,9072598,1.3,8081360],
+  ["fv_coco_s","coco","Sakura Coco","櫻舞可可",33,6000,121,48,38,15,16758741,1.1,16748472],
+  ["fv_coco_i","coco","Frost Coco","冰晶可可",40,9980,100,65,61,15,10475775,1.2,7324671],
+  ["fv_coco_d","coco","Shadow Coco","暗影可可",48,15480,110,94,93,15,9072598,1.3,8081360],
+  ["fv_petite_s","petite","Sakura Petite","櫻舞小龍",33,6480,98,49,38,18,16758741,1.1,16748472],
+  ["fv_petite_i","petite","Frost Petite","冰晶小龍",40,10760,81,67,61,18,10475775,1.2,7324671],
+  ["fv_petite_d","petite","Shadow Petite","暗影小龍",48,16680,89,96,93,18,9072598,1.3,8081360],
+  ["fv_orc_lady_s","orc_lady","Sakura Orc Lady","櫻舞獸人女戰士",34,5680,124,46,38,17,16758741,1.1,16748472],
+  ["fv_orc_lady_i","orc_lady","Frost Orc Lady","冰晶獸人女戰士",41,9460,103,63,61,17,10475775,1.2,7324671],
+  ["fv_orc_lady_d","orc_lady","Shadow Orc Lady","暗影獸人女戰士",49,14680,113,92,93,17,9072598,1.3,8081360],
+  ["fv_argos_s","argos","Sakura Argos","櫻舞毒蜘蛛",34,6640,126,51,40,18,16758741,1.1,16748472],
+  ["fv_argos_i","argos","Frost Argos","冰晶毒蜘蛛",41,11020,104,70,64,18,10475775,1.2,7324671],
+  ["fv_argos_d","argos","Shadow Argos","暗影毒蜘蛛",49,17080,116,101,97,18,9072598,1.3,8081360],
+  ["fv_kobold_s","kobold","Sakura Kobold","櫻舞大斧犬妖",35,7280,115,54,42,17,16758741,1.1,16748472],
+  ["fv_kobold_i","kobold","Frost Kobold","冰晶大斧犬妖",42,12060,95,73,66,17,10475775,1.2,7324671],
+  ["fv_kobold_d","kobold","Shadow Kobold","暗影大斧犬妖",50,18680,105,105,101,17,9072598,1.3,8081360],
+  ["fv_argiope_s","argiope","Sakura Argiope","櫻舞巨蜈蚣",36,9040,86,58,45,24,16758741,1.1,16748472],
+  ["fv_argiope_i","argiope","Frost Argiope","冰晶巨蜈蚣",43,14920,71,78,71,24,10475775,1.2,7324671],
+  ["fv_argiope_d","argiope","Shadow Argiope","暗影巨蜈蚣",51,23080,79,112,108,24,9072598,1.3,8081360],
+  ["fv_baphomet_jr_s","baphomet_jr","Sakura Baphomet Jr.","櫻舞小巴風特",52,8880,129,54,49,18,16758741,1.1,16748472],
+  ["fv_baphomet_jr_i","baphomet_jr","Frost Baphomet Jr.","冰晶小巴風特",59,14660,106,73,77,18,10475775,1.2,7324671],
+  ["fv_baphomet_jr_d","baphomet_jr","Shadow Baphomet Jr.","暗影小巴風特",67,22680,118,105,116,18,9072598,1.3,8081360]
+];
+const FV_STAGES = [["prontera",7],["sewer",5],["sunken",5],["byalan",6],["payon",7],["payon_cave",6],["louyang",6],["goblin_throne",4]];
+const fairyVariants = {
+  apiVersion: 1,
+  id: "fairy-variants",
+  monsters: FV_ROWS.map(([id, sprite, name, , level, hp, speed, damage, exp, radius, tint, scale, aura]) =>
+    ({ id, sprite, name, level, hp, speed, damage, exp, radius, tint, scale, aura })),
+  translations: { "zh-TW": Object.fromEntries(FV_ROWS.map(([, , en, zh]) => [en, zh])) },
+  soloWaves: FV_ROWS.map(([id, , , , level], i) => {
+    const stage = level < 12 ? FV_STAGES[0] : level < 20 ? FV_STAGES[1 + (i % 2)] : level < 30 ? FV_STAGES[3 + (i % 2)] : level < 40 ? FV_STAGES[5 + (i % 2)] : FV_STAGES[7];
+    return { stage: stage[0], wave: i % stage[1], monster: id };
+  }),
+};
+
 const mercenary = {
   apiVersion: 1,
   id: "mercenary",
@@ -505,7 +649,7 @@ const mercenary = {
     battle(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
-const mods = [p2p, mercenary];
+const mods = [p2p, fairyVariants, mercenary];
 const query = new URLSearchParams(globalThis.location?.search || "");
 const disabled = new Set(query.getAll("nomod"));
 if (query.has("nop2p")) disabled.add("p2p");

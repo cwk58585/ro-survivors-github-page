@@ -14569,6 +14569,1523 @@
         "Compound on: Weapon",
         "Weight: 1"
       ]
+    },
+    "6001": {
+      "name": "櫻舞波利卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "傷害 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6002": {
+      "name": "冰晶波利卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊率 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6003": {
+      "name": "暗影波利卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +210",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6004": {
+      "name": "櫻舞瘋兔卡片",
+      "image": "cards/4006.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6005": {
+      "name": "冰晶瘋兔卡片",
+      "image": "cards/4006.png",
+      "description": [
+        "技能範圍 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6006": {
+      "name": "暗影瘋兔卡片",
+      "image": "cards/4006.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +225",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6007": {
+      "name": "櫻舞綠棉蟲卡片",
+      "image": "cards/4002.png",
+      "description": [
+        "受到傷害 -4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6008": {
+      "name": "冰晶綠棉蟲卡片",
+      "image": "cards/4002.png",
+      "description": [
+        "MaxHP +7%",
+        "受到傷害 -5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6009": {
+      "name": "暗影綠棉蟲卡片",
+      "image": "cards/4002.png",
+      "description": [
+        "移動速度 +10%",
+        "Zeny +8%",
+        "MaxHP +240",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6010": {
+      "name": "櫻舞土波利卡片",
+      "image": "cards/4004.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6011": {
+      "name": "冰晶土波利卡片",
+      "image": "cards/4004.png",
+      "description": [
+        "經驗 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6012": {
+      "name": "暗影土波利卡片",
+      "image": "cards/4004.png",
+      "description": [
+        "Zeny +10%",
+        "經驗 +8%",
+        "MaxHP +255",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6013": {
+      "name": "櫻舞小雞卡片",
+      "image": "cards/4008.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6014": {
+      "name": "冰晶小雞卡片",
+      "image": "cards/4008.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6015": {
+      "name": "暗影小雞卡片",
+      "image": "cards/4008.png",
+      "description": [
+        "投射物速度 +10%",
+        "迴避 +8%",
+        "MaxHP +270",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6016": {
+      "name": "櫻舞羅達蛙卡片",
+      "image": "cards/4014.png",
+      "description": [
+        "拾取範圍 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6017": {
+      "name": "冰晶羅達蛙卡片",
+      "image": "cards/4014.png",
+      "description": [
+        "傷害 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6018": {
+      "name": "暗影羅達蛙卡片",
+      "image": "cards/4014.png",
+      "description": [
+        "暴擊率 +10%",
+        "移動速度 +8%",
+        "MaxHP +285",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6019": {
+      "name": "櫻舞禿鷹卡片",
+      "image": "cards/4015.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6020": {
+      "name": "冰晶禿鷹卡片",
+      "image": "cards/4015.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6021": {
+      "name": "暗影禿鷹卡片",
+      "image": "cards/4015.png",
+      "description": [
+        "技能範圍 +10%",
+        "MaxHP +8%",
+        "MaxHP +300",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6022": {
+      "name": "櫻舞克瑞米卡片",
+      "image": "cards/4040.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6023": {
+      "name": "冰晶克瑞米卡片",
+      "image": "cards/4040.png",
+      "description": [
+        "受到傷害 -7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6024": {
+      "name": "暗影克瑞米卡片",
+      "image": "cards/4040.png",
+      "description": [
+        "MaxHP +10%",
+        "受到傷害 -8%",
+        "MaxHP +315",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6025": {
+      "name": "櫻舞蜂兵卡片",
+      "image": "cards/4019.png",
+      "description": [
+        "移動速度 +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6026": {
+      "name": "冰晶蜂兵卡片",
+      "image": "cards/4019.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6027": {
+      "name": "暗影蜂兵卡片",
+      "image": "cards/4019.png",
+      "description": [
+        "經驗 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +330",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6028": {
+      "name": "櫻舞搖滾蝗蟲卡片",
+      "image": "cards/4021.png",
+      "description": [
+        "Zeny +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6029": {
+      "name": "冰晶搖滾蝗蟲卡片",
+      "image": "cards/4021.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6030": {
+      "name": "暗影搖滾蝗蟲卡片",
+      "image": "cards/4021.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "技能範圍 +8%",
+        "MaxHP +345",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6031": {
+      "name": "櫻舞吸血蝙蝠卡片",
+      "image": "cards/4020.png",
+      "description": [
+        "投射物速度 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6032": {
+      "name": "冰晶吸血蝙蝠卡片",
+      "image": "cards/4020.png",
+      "description": [
+        "拾取範圍 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6033": {
+      "name": "暗影吸血蝙蝠卡片",
+      "image": "cards/4020.png",
+      "description": [
+        "傷害 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +360",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6034": {
+      "name": "櫻舞盜蟲卡片",
+      "image": "cards/4016.png",
+      "description": [
+        "暴擊率 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6035": {
+      "name": "冰晶盜蟲卡片",
+      "image": "cards/4016.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6036": {
+      "name": "暗影盜蟲卡片",
+      "image": "cards/4016.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +375",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6037": {
+      "name": "櫻舞白鼠卡片",
+      "image": "cards/4028.png",
+      "description": [
+        "技能範圍 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6038": {
+      "name": "冰晶白鼠卡片",
+      "image": "cards/4028.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6039": {
+      "name": "暗影白鼠卡片",
+      "image": "cards/4028.png",
+      "description": [
+        "受到傷害 -10%",
+        "暴擊率 +8%",
+        "MaxHP +390",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6040": {
+      "name": "櫻舞漂浮蟲卡片",
+      "image": "cards/4024.png",
+      "description": [
+        "MaxHP +4%",
+        "受到傷害 -3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6041": {
+      "name": "冰晶漂浮蟲卡片",
+      "image": "cards/4024.png",
+      "description": [
+        "移動速度 +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6042": {
+      "name": "暗影漂浮蟲卡片",
+      "image": "cards/4024.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +405",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6043": {
+      "name": "櫻舞庫克雷卡片",
+      "image": "cards/4027.png",
+      "description": [
+        "經驗 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6044": {
+      "name": "冰晶庫克雷卡片",
+      "image": "cards/4027.png",
+      "description": [
+        "Zeny +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6045": {
+      "name": "暗影庫克雷卡片",
+      "image": "cards/4027.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +420",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6046": {
+      "name": "櫻舞水母卡片",
+      "image": "cards/4055.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6047": {
+      "name": "冰晶水母卡片",
+      "image": "cards/4055.png",
+      "description": [
+        "投射物速度 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6048": {
+      "name": "暗影水母卡片",
+      "image": "cards/4055.png",
+      "description": [
+        "拾取範圍 +10%",
+        "投射物速度 +8%",
+        "MaxHP +435",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6049": {
+      "name": "櫻舞白幽靈卡片",
+      "image": "cards/4102.png",
+      "description": [
+        "傷害 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6050": {
+      "name": "冰晶白幽靈卡片",
+      "image": "cards/4102.png",
+      "description": [
+        "暴擊率 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6051": {
+      "name": "暗影白幽靈卡片",
+      "image": "cards/4102.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +450",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6052": {
+      "name": "櫻舞螃蟹卡片",
+      "image": "cards/4049.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6053": {
+      "name": "冰晶螃蟹卡片",
+      "image": "cards/4049.png",
+      "description": [
+        "技能範圍 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6054": {
+      "name": "暗影螃蟹卡片",
+      "image": "cards/4049.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +465",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6055": {
+      "name": "櫻舞劍魚卡片",
+      "image": "cards/4077.png",
+      "description": [
+        "受到傷害 -4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6056": {
+      "name": "冰晶劍魚卡片",
+      "image": "cards/4077.png",
+      "description": [
+        "MaxHP +7%",
+        "受到傷害 -5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6057": {
+      "name": "暗影劍魚卡片",
+      "image": "cards/4077.png",
+      "description": [
+        "移動速度 +10%",
+        "Zeny +8%",
+        "MaxHP +480",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6058": {
+      "name": "櫻舞人魚卡片",
+      "image": "cards/4093.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6059": {
+      "name": "冰晶人魚卡片",
+      "image": "cards/4093.png",
+      "description": [
+        "經驗 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6060": {
+      "name": "暗影人魚卡片",
+      "image": "cards/4093.png",
+      "description": [
+        "Zeny +10%",
+        "經驗 +8%",
+        "MaxHP +495",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6061": {
+      "name": "櫻舞魔菇卡片",
+      "image": "cards/4022.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6062": {
+      "name": "冰晶魔菇卡片",
+      "image": "cards/4022.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6063": {
+      "name": "暗影魔菇卡片",
+      "image": "cards/4022.png",
+      "description": [
+        "投射物速度 +10%",
+        "迴避 +8%",
+        "MaxHP +510",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6064": {
+      "name": "櫻舞樹精卡片",
+      "image": "cards/4010.png",
+      "description": [
+        "拾取範圍 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6065": {
+      "name": "冰晶樹精卡片",
+      "image": "cards/4010.png",
+      "description": [
+        "傷害 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6066": {
+      "name": "暗影樹精卡片",
+      "image": "cards/4010.png",
+      "description": [
+        "暴擊率 +10%",
+        "移動速度 +8%",
+        "MaxHP +525",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6067": {
+      "name": "櫻舞波波利卡片",
+      "image": "cards/4033.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6068": {
+      "name": "冰晶波波利卡片",
+      "image": "cards/4033.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6069": {
+      "name": "暗影波波利卡片",
+      "image": "cards/4033.png",
+      "description": [
+        "技能範圍 +10%",
+        "MaxHP +8%",
+        "MaxHP +540",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6070": {
+      "name": "櫻舞狸貓卡片",
+      "image": "cards/4044.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6071": {
+      "name": "冰晶狸貓卡片",
+      "image": "cards/4044.png",
+      "description": [
+        "受到傷害 -7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6072": {
+      "name": "暗影狸貓卡片",
+      "image": "cards/4044.png",
+      "description": [
+        "MaxHP +10%",
+        "受到傷害 -8%",
+        "MaxHP +555",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6073": {
+      "name": "櫻舞狼卡片",
+      "image": "cards/4029.png",
+      "description": [
+        "移動速度 +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6074": {
+      "name": "冰晶狼卡片",
+      "image": "cards/4029.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6075": {
+      "name": "暗影狼卡片",
+      "image": "cards/4029.png",
+      "description": [
+        "經驗 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +570",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6076": {
+      "name": "櫻舞土人卡片",
+      "image": "cards/4098.png",
+      "description": [
+        "Zeny +4%",
+        "經驗 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6077": {
+      "name": "冰晶土人卡片",
+      "image": "cards/4098.png",
+      "description": [
+        "對Boss/不死傷害 +7%",
+        "拾取範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6078": {
+      "name": "暗影土人卡片",
+      "image": "cards/4098.png",
+      "description": [
+        "對Boss/精英傷害 +10%",
+        "技能範圍 +8%",
+        "MaxHP +585",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6079": {
+      "name": "櫻舞九尾狐卡片",
+      "image": "cards/4159.png",
+      "description": [
+        "投射物速度 +4%",
+        "迴避 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6080": {
+      "name": "冰晶九尾狐卡片",
+      "image": "cards/4159.png",
+      "description": [
+        "拾取範圍 +7%",
+        "投射物速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6081": {
+      "name": "暗影九尾狐卡片",
+      "image": "cards/4159.png",
+      "description": [
+        "傷害 +10%",
+        "技能冷卻加速 +8%",
+        "MaxHP +600",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6082": {
+      "name": "櫻舞腐屍卡片",
+      "image": "cards/4038.png",
+      "description": [
+        "暴擊率 +4%",
+        "移動速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6083": {
+      "name": "冰晶腐屍卡片",
+      "image": "cards/4038.png",
+      "description": [
+        "暴擊傷害 +7%",
+        "對Boss/精英傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6084": {
+      "name": "暗影腐屍卡片",
+      "image": "cards/4038.png",
+      "description": [
+        "技能冷卻加速 +10%",
+        "暴擊傷害 +8%",
+        "MaxHP +615",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6085": {
+      "name": "櫻舞邪骸戰士卡片",
+      "image": "cards/4025.png",
+      "description": [
+        "技能範圍 +4%",
+        "MaxHP +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6086": {
+      "name": "冰晶邪骸戰士卡片",
+      "image": "cards/4025.png",
+      "description": [
+        "攻擊暈眩機率 +7%",
+        "對Boss/不死傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6087": {
+      "name": "暗影邪骸戰士卡片",
+      "image": "cards/4025.png",
+      "description": [
+        "受到傷害 -10%",
+        "暴擊率 +8%",
+        "MaxHP +630",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6088": {
+      "name": "櫻舞群葉貓卡片",
+      "image": "cards/4195.png",
+      "description": [
+        "MaxHP +4%",
+        "受到傷害 -3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6089": {
+      "name": "冰晶群葉貓卡片",
+      "image": "cards/4195.png",
+      "description": [
+        "移動速度 +7%",
+        "Zeny +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6090": {
+      "name": "暗影群葉貓卡片",
+      "image": "cards/4195.png",
+      "description": [
+        "迴避 +10%",
+        "傷害 +8%",
+        "MaxHP +645",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6091": {
+      "name": "櫻舞殭屍卡片",
+      "image": "cards/4090.png",
+      "description": [
+        "經驗 +4%",
+        "攻擊暈眩機率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6092": {
+      "name": "冰晶殭屍卡片",
+      "image": "cards/4090.png",
+      "description": [
+        "Zeny +7%",
+        "經驗 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6093": {
+      "name": "暗影殭屍卡片",
+      "image": "cards/4090.png",
+      "description": [
+        "對Boss/不死傷害 +10%",
+        "拾取範圍 +8%",
+        "MaxHP +660",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6094": {
+      "name": "櫻舞鬼女卡片",
+      "image": "cards/4100.png",
+      "description": [
+        "對Boss/精英傷害 +4%",
+        "技能範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6095": {
+      "name": "冰晶鬼女卡片",
+      "image": "cards/4100.png",
+      "description": [
+        "投射物速度 +7%",
+        "迴避 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6096": {
+      "name": "暗影鬼女卡片",
+      "image": "cards/4100.png",
+      "description": [
+        "拾取範圍 +10%",
+        "投射物速度 +8%",
+        "MaxHP +675",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6097": {
+      "name": "櫻舞鬼火卡片",
+      "image": "cards/4103.png",
+      "description": [
+        "傷害 +4%",
+        "技能冷卻加速 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6098": {
+      "name": "冰晶鬼火卡片",
+      "image": "cards/4103.png",
+      "description": [
+        "暴擊率 +7%",
+        "移動速度 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6099": {
+      "name": "暗影鬼火卡片",
+      "image": "cards/4103.png",
+      "description": [
+        "暴擊傷害 +10%",
+        "對Boss/精英傷害 +8%",
+        "MaxHP +690",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6100": {
+      "name": "櫻舞獸人戰士卡片",
+      "image": "cards/4066.png",
+      "description": [
+        "技能冷卻加速 +4%",
+        "暴擊傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6101": {
+      "name": "冰晶獸人戰士卡片",
+      "image": "cards/4066.png",
+      "description": [
+        "技能範圍 +7%",
+        "MaxHP +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6102": {
+      "name": "暗影獸人戰士卡片",
+      "image": "cards/4066.png",
+      "description": [
+        "攻擊暈眩機率 +10%",
+        "對Boss/不死傷害 +8%",
+        "MaxHP +705",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6103": {
+      "name": "櫻舞可可卡片",
+      "image": "cards/4041.png",
+      "description": [
+        "受到傷害 -4%",
+        "暴擊率 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6104": {
+      "name": "冰晶可可卡片",
+      "image": "cards/4041.png",
+      "description": [
+        "MaxHP +7%",
+        "受到傷害 -5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6105": {
+      "name": "暗影可可卡片",
+      "image": "cards/4041.png",
+      "description": [
+        "移動速度 +10%",
+        "Zeny +8%",
+        "MaxHP +720",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6106": {
+      "name": "櫻舞小龍卡片",
+      "image": "cards/4118.png",
+      "description": [
+        "迴避 +4%",
+        "傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6107": {
+      "name": "冰晶小龍卡片",
+      "image": "cards/4118.png",
+      "description": [
+        "經驗 +7%",
+        "攻擊暈眩機率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6108": {
+      "name": "暗影小龍卡片",
+      "image": "cards/4118.png",
+      "description": [
+        "Zeny +10%",
+        "經驗 +8%",
+        "MaxHP +735",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6109": {
+      "name": "櫻舞獸人女戰士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/不死傷害 +4%",
+        "拾取範圍 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6110": {
+      "name": "冰晶獸人女戰士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "對Boss/精英傷害 +7%",
+        "技能範圍 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6111": {
+      "name": "暗影獸人女戰士卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "投射物速度 +10%",
+        "迴避 +8%",
+        "MaxHP +750",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6112": {
+      "name": "櫻舞毒蜘蛛卡片",
+      "image": "cards/4075.png",
+      "description": [
+        "拾取範圍 +4%",
+        "投射物速度 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6113": {
+      "name": "冰晶毒蜘蛛卡片",
+      "image": "cards/4075.png",
+      "description": [
+        "傷害 +7%",
+        "技能冷卻加速 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6114": {
+      "name": "暗影毒蜘蛛卡片",
+      "image": "cards/4075.png",
+      "description": [
+        "暴擊率 +10%",
+        "移動速度 +8%",
+        "MaxHP +765",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6115": {
+      "name": "櫻舞大斧犬妖卡片",
+      "image": "cards/4091.png",
+      "description": [
+        "暴擊傷害 +4%",
+        "對Boss/精英傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6116": {
+      "name": "冰晶大斧犬妖卡片",
+      "image": "cards/4091.png",
+      "description": [
+        "技能冷卻加速 +7%",
+        "暴擊傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "6117": {
+      "name": "暗影大斧犬妖卡片",
+      "image": "cards/4091.png",
+      "description": [
+        "技能範圍 +10%",
+        "MaxHP +8%",
+        "MaxHP +780",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "6118": {
+      "name": "櫻舞巨蜈蚣卡片",
+      "image": "cards/4114.png",
+      "description": [
+        "攻擊暈眩機率 +4%",
+        "對Boss/不死傷害 +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "6119": {
+      "name": "冰晶巨蜈蚣卡片",
+      "image": "cards/4114.png",
+      "description": [
+        "受到傷害 -7%",
+        "暴擊率 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "6120": {
+      "name": "暗影巨蜈蚣卡片",
+      "image": "cards/4114.png",
+      "description": [
+        "MaxHP +10%",
+        "受到傷害 -8%",
+        "MaxHP +795",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "6121": {
+      "name": "櫻舞小巴風特卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "移動速度 +4%",
+        "Zeny +3%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "6122": {
+      "name": "冰晶小巴風特卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "迴避 +7%",
+        "傷害 +5%",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Garment",
+        "Weight: 1"
+      ]
+    },
+    "6123": {
+      "name": "暗影小巴風特卡片",
+      "image": "cards/4001.png",
+      "description": [
+        "經驗 +10%",
+        "攻擊暈眩機率 +8%",
+        "MaxHP +810",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
     }
   },
   "equipment": {
