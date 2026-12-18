@@ -644,7 +644,7 @@ function mercEnsureNpc(ctx) {
   return () => { mercBoxEl?.remove(); mercBoxEl = null; cardBoxEl?.remove(); cardBoxEl = null; dexBoxEl?.remove(); dexBoxEl = null; gearBoxEl?.remove(); gearBoxEl = null; };
 }
 // 傭兵自動攻擊：戰鬥中每隻傭兵定時衝刺揮擊，傷害依稀有度與 Lv. 計算並跳傷害數字
-const MERC_ATK = { "普通": 30, "稀有": 80, "史詩": 200, "傳說": 600, "MVP": 1200 };
+const MERC_ATK = { "普通": 15, "稀有": 40, "史詩": 100, "傳說": 300, "MVP": 600 }; // 傭兵傷害砍半（普攻+技能共用）
 // 每隻傭兵專屬技能（自動施放，倍率依稀有度放大）
 const MERC_SKILLS = {
   poring: ["波利衝撞", "🫧", 2], lunatic: ["瘋兔連踢", "🐰", 2], fabre: ["綠棉纏繞", "🌿", 2],
@@ -736,7 +736,7 @@ function mercCastSkill(mp, m, i) {
   mercNorm(m);
   const fvSkill = ORIG_SKILL[mp.sprite || mp.id] ? [mercSkillName(mp), "✨", mp.id.endsWith("_d") ? 5 : mp.id.endsWith("_i") ? 4 : 3] : null;
   const [skill, icon, mult] = MERC_SKILLS[mp.id] || fvSkill || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
-  const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * mult * (1 + m.alloc.skill * 0.25) * (0.9 + Math.random() * 0.2));
+  const dmg = Math.round((MERC_ATK[mp.rarity] || 15) * m.level * mult * (1 + m.alloc.skill * 0.25) * (0.9 + Math.random() * 0.2));
   // 範圍技能：技能點/等級越高範圍越大，打一群怪真扣血
   const radius = Math.min(460, 110 + m.alloc.skill * 28 + m.level * 2);
   let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`, radius); } catch {}
@@ -777,7 +777,7 @@ function mercAttackLoop() {
       setTimeout(() => {
         mercNorm(m);
         const crit = Math.random() < 0.15;
-        const dmg = Math.round((MERC_ATK[mp.rarity] || 30) * m.level * (1 + m.alloc.atk * 0.15) * (0.85 + Math.random() * 0.3) * (crit ? 2 : 1));
+        const dmg = Math.round((MERC_ATK[mp.rarity] || 15) * m.level * (1 + m.alloc.atk * 0.15) * (0.85 + Math.random() * 0.3) * (crit ? 2 : 1));
         let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}傭兵`); } catch {}
         mercDpsRecord(i, mp, m, res, { crit });
         mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.killed ? 12 : 0), i);
