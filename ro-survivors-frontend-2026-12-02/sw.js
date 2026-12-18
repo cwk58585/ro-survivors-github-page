@@ -36,30 +36,72 @@ async function matchesHash(response, expected) {
 
 // A first visit has just requested most of the shell. A URL alone does not
 // establish freshness (even a build/*.js path may keep its old name).
+// Every attempt has a timeout: one hung fetch must not freeze the update
+// screen at 0% forever. The retry carries a version query so a CDN edge
+// still serving the previous deploy cannot poison the hash check.
 async function verifiedResponse(url, expected) {
-  for (const cache of expected ? ['force-cache', 'reload'] : ['reload']) {
-    const response = await fetch(new Request(url, { cache, priority: 'low' }));
-    if (!response.ok) {
-      if (cache === 'reload') throw new Error(url + ': ' + response.status);
-      continue;
+  const attempts = expected
+    ? [{ cache: 'force-cache' }, { cache: 'reload', bust: true }, { cache: 'no-store', bust: true }]
+    : [{ cache: 'reload', bust: true }];
+  let lastError = null;
+  for (const attempt of attempts) {
+    try {
+      const target = new URL(attempt.bust ? url + (url.includes('?') ? '&' : '?') + 'v=' + SHELL : url, SCOPE).href;
+      const response = await fetch(new Request(target, {
+        cache: attempt.cache,
+        priority: 'high',
+        signal: AbortSignal.timeout(30000),
+      }));
+      if (!response.ok) {
+        lastError = new Error(url + ': ' + response.status);
+        continue;
+      }
+      if (await matchesHash(response, expected)) return response;
+      lastError = new Error('Stale deployment: ' + url);
+    } catch (err) {
+      lastError = err;
     }
-    if (await matchesHash(response, expected)) return response;
   }
-  throw new Error('Stale deployment: ' + url);
+  throw lastError || new Error('Stale deployment: ' + url);
+}
+
+// Most files do not change between deploys. Reuse the previous version's
+// caches (hash-verified) so an update only downloads what actually changed
+// instead of the whole shell again on a phone connection.
+async function reusableResponse(url, hash, oldCaches) {
+  for (const cache of oldCaches) {
+    const hit = await cache.match(url, { ignoreSearch: true, ignoreVary: true }).catch(() => undefined);
+    if (hit && hit.status === 200 && await matchesHash(hit, hash).catch(() => false)) return hit;
+  }
+  return null;
 }
 
 async function precache() {
   const shell = await caches.open(SHELL);
   const assets = await caches.open(ASSETS);
+  const oldNames = (await caches.keys().catch(() => []))
+    .filter((k) => (k.startsWith('ro-shell-') || k.startsWith('ro-assets-')) && k !== SHELL && k !== ASSETS);
+  const oldCaches = [];
+  for (const name of oldNames) {
+    const cache = await caches.open(name).catch(() => null);
+    if (cache) oldCaches.push(cache);
+  }
+  void report(true);
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(4, PRECACHE.length) }, async () => {
+  await Promise.all(Array.from({ length: Math.min(6, PRECACHE.length) }, async () => {
     while (next < PRECACHE.length) {
       const [url, size, hash] = PRECACHE[next++];
-      // Original-file fallback requires a network. Never replace a working
-      // offline version until the entire startup set has been stored.
       const cache = url.startsWith('assets/') ? assets : shell;
-      const response = await verifiedResponse(url, hash);
-      await cache.put(url, response);
+      try {
+        const response = await reusableResponse(url, hash, oldCaches)
+          || await verifiedResponse(url, hash);
+        await cache.put(url, response);
+      } catch (err) {
+        // One bad file must not fail the whole install and leave the title
+        // screen stuck on «Actualizando… 0%» on every visit: the fetch
+        // handler falls back to the network for anything not precached.
+        console.warn('precache skipped', url, err);
+      }
       loaded += size;
       void report(false);
     }
