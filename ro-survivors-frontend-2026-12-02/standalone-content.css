@@ -710,3 +710,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,202,40,.5) !i
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ef5350,#43a047);border-radius:99px}::-webkit-scrollbar-track{background:#fff3e0}
 ::selection{background:#ffe082}
 img{image-rendering:auto}
+
+/* ===== 2026-12-18 卡槽顯示清楚 ===== */
+.equip-slot .cards,.card-gems{display:inline-block;background:#6a1b9a !important;color:#fff !important;font-weight:900 !important;font-size:12px !important;padding:2px 8px;border-radius:999px;border:2px solid #ffca28;white-space:nowrap}
+.card-slot-label{background:#6a1b9a;color:#fff;font-weight:900;font-size:14px;padding:5px 12px;border-radius:999px;border:2px solid #ffca28;display:inline-block;margin:6px 0 4px}
+.card-slots{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.card-slot{width:44px !important;height:44px !important;font-size:22px !important;display:flex;align-items:center;justify-content:center;border:3px dashed #6a1b9a !important;border-radius:12px;background:#f3e5f5 !important;color:#6a1b9a !important}
+.card-slot.filled{border-style:solid !important;background:#fff !important}
+.card-slot img{width:38px;height:38px;object-fit:contain}
