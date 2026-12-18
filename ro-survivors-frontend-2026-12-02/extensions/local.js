@@ -429,6 +429,91 @@ function cardDialog() {
   cardBoxEl = box;
 }
 
+
+// ===== 裝備扭蛋：扭蛋商人抽全部武器裝備（原有+原創400件），100卡普拉/抽、100連抽、沒保底 =====
+const GEAR_COST_KAFRA = 100;
+let gearPoolAll = [];
+function gearRarityOf(g) {
+if (g.gr >= 5) return "MVP";
+if (g.gr === 4) return "傳說";
+if (g.gr === 3 || g.rare) return "史詩";
+if (g.gr === 2 || (g.cardSlots || 0) >= 2) return "稀有";
+return "普通";
+}
+function gearSetPool(list) {
+if (!Array.isArray(list) || list.length < 30) return;
+const seen = new Set();
+gearPoolAll = list.filter(g => g && g.id && g.name &&!seen.has(g.id) && seen.add(g.id))
+.map(g => ({...g, rarity: gearRarityOf(g)}));
+}
+function drawGearBatch(count) {
+const a = accountLoad();
+const cost = GEAR_COST_KAFRA * count;
+if (!Number.isSafeInteger(a.kafra) || a.kafra < cost) return { error: `卡普拉點數不足（需要 ${cost}）`};
+if (!gearPoolAll.length) return { error: "裝備池載入中，稍後再抽"};
+const tiers = { "普通": [], "稀有": [], "史詩": [], "傳說": [], "MVP": []};
+for (const g of gearPoolAll) tiers[g.rarity].push(g);
+const results = [];
+for (let i = 0; i < count; i++) {
+const roll = Math.random(); // 沒保底，純機率
+let rarity = roll < 0.50? "普通": roll < 0.80? "稀有": roll < 0.94? "史詩": roll < 0.99? "傳說": "MVP";
+if (!tiers[rarity].length) rarity = "普通";
+results.push(tiers[rarity][Math.floor(Math.random() * tiers[rarity].length)]);
+}
+a.kafra -= cost;
+a.inventory = Array.isArray(a.inventory)? a.inventory: [];
+for (const g of results) {
+a.inventory.push({
+uid: Math.random().toString(36).slice(2, 10) + Date.now().toString(36) + a.inventory.length,
+itemId: g.id,
+cards: Array.from({ length: g.cardSlots || 0}, () => null),
+isNew: true,
+});
+}
+if (!accountSave(a)) return { error: "存檔失敗，未扣點"};
+return { results};
+}
+let gearBoxEl = null;
+function gearDialog() {
+if (gearBoxEl) { gearBoxEl.remove(); gearBoxEl = null; return;}
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
+const box = document.createElement("div");
+box.style.cssText = "position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:2147483001;width:min(94vw,380px);max-height:84vh;overflow-y:auto;background:linear-gradient(180deg,#fffdf5,#fff3e0);border:2px solid #ef6c00;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);font:14px/1.5 system-ui,sans-serif;color:#4a3200;text-align:center";
+const slotName = { weapon: "武器", armor: "鎧甲", shield: "盾牌", garment: "披肩", shoes: "鞋子", head_top: "頭飾上", head_mid: "頭飾中", head_low: "頭飾下", acc: "飾品"};
+const render = (msg = "", results = []) => {
+const counts = {};
+for (const g of results) counts[g.rarity] = (counts[g.rarity] || 0) + 1;
+const order = { "MVP": 0, "傳說": 1, "史詩": 2, "稀有": 3, "普通": 4};
+const rows = [...results].sort((x, y) => order[x.rarity] - order[y.rarity]).slice(0, 100).map(g =>
+`<div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:3px 8px;margin:3px 0">
+<img src="${esc(g.icon || "")}" alt="" style="width:28px;height:28px;object-fit:contain;flex:none" onerror="this.style.display='none'">
+<span style="text-align:left;flex:1"><b>${g.rarity === "MVP"? "👑": ""}${esc(g.name)}</b> <small>${slotName[g.slot] || g.slot}${g.og? "・原創": ""}${g.effect? "・" + esc(g.effect): ""}</small></span></div>`).join("");
+box.innerHTML = `<div style="font-weight:800;font-size:16px">🎰 扭蛋商人</div>
+<div>🎫卡普拉點數 ${kafraBalance()}</div>
+<div style="font-size:11px">全部 ${gearPoolAll.length || "…"} 件武器裝備都抽得到（含原創400件）：普通50% 稀有30% 史詩14% 傳說5% 👑MVP 1%<br>沒保底，純機率。抽到直接進背包，全職業可用原創裝備。</div>
+<div style="min-height:22px;color:#b71c1c;font-weight:700">${msg}</div>
+<button id="gear-draw1" style="margin:4px;padding:9px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#fb8c00,#e65100);color:#fff;font-weight:800">抽1次 ${GEAR_COST_KAFRA}點</button>
+<button id="gear-draw10" style="margin:4px;padding:9px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#8e24aa,#5e35b1);color:#fff;font-weight:800">10連抽 ${GEAR_COST_KAFRA * 10}點</button>
+<button id="gear-draw100" style="margin:4px;padding:11px 20px;border:0;border-radius:999px;background:linear-gradient(180deg,#e53935,#b71c1c);color:#fff;font-weight:900;font-size:16px">🔥 100連抽 ${GEAR_COST_KAFRA * 100}點</button>
+${results.length? `<div style="font-size:12px;font-weight:800;margin-top:6px">${Object.entries(counts).map(([k, v]) => `${k}×${v}`).join("　")}</div>
+<div style="font-size:12px;margin-top:4px;text-align:left;max-height:42vh;overflow-y:auto">${rows}</div>`: ""}
+<button id="gear-close" style="margin-top:8px;padding:6px 18px;border:1px solid #ef6c00;border-radius:999px;background:#fff">關閉</button>`;
+box.querySelector("#gear-close").onclick = () => { box.remove(); gearBoxEl = null;};
+const draw = (n) => () => {
+const r = drawGearBatch(n);
+if (r.error) { render(r.error); return;}
+const best = [...r.results].sort((x, y) => order[x.rarity] - order[y.rarity])[0];
+render(`🎉 ${n}連抽完成！最好：${best.name}，全部進背包了`, r.results);
+};
+box.querySelector("#gear-draw1").onclick = draw(1);
+box.querySelector("#gear-draw10").onclick = draw(10);
+box.querySelector("#gear-draw100").onclick = draw(100);
+};
+render();
+document.body.appendChild(box);
+gearBoxEl = box;
+}
+
 // ===== 圖鑑管理員：全部怪物圖鑑 + 卡片圖鑑（圖/名字/等級/效果/收集狀態）=====
 let dexBoxEl = null;
 const ORIG_SKILL = {"poring": "彈跳", "lunatic": "月躍", "fabre": "吐絲", "drops": "蜜濺", "picky": "啄擊", "roda_frog": "蛙鳴", "condor": "俯衝", "creamy": "蝶粉", "hornet": "尾針", "rocker": "弦鳴", "familiar": "音波", "thief_bug": "竊咬", "tarou": "鼠咬", "plankton": "漂浮泡", "kukre": "蟹鉗", "marina": "電觸手", "whisper": "寒氣", "vadon": "礁鉗", "phen": "刃衝", "obeaune": "海歌", "spore": "孢子粉", "willow": "根纏", "poporing": "酸濺", "smokie": "煙霧", "wolf": "狼嚎", "dokebi": "搗蛋棒", "nine_tail": "狐火", "zombie": "屍咬", "skeleton": "骨斬", "leaf_cat": "貓爪", "munak": "屍跳", "sohee": "哀歌", "horong": "鬼火", "orc_warrior": "蠻斧", "coco": "椰投", "petite": "龍息", "orc_lady": "蠻擊", "argos": "蛛網", "kobold": "礦鎬", "argiope": "毒顎", "baphomet_jr": "羊角衝", "chonchon": "嗡鳴", "savage_babe": "豬突", "goblin": "小鬼刀", "pupa": "繭殼", "peco_egg": "蛋殼撞", "thief_bug_egg": "卵爆", "baby_desert_wolf": "沙嚎", "thief_bug_female": "蟲咬", "hydra": "三首咬", "sword_fish": "劍吻", "snake": "蛇纏", "worm_tail": "尾鞭", "poison_spore": "毒孢", "elder_willow": "古根", "dragon_tail": "翼斬", "bigfoot": "熊掌", "skel_archer": "骨箭", "skel_soldier": "骨槍", "high_orc": "勇士斧", "mandragora": "尖叫", "toad": "蟾毒", "dragon_fly": "翼閃", "drainliar": "吸血", "cornutus": "螺角", "marse": "墨汁", "marine_sphere": "泡爆", "merman": "魚叉", "deviace": "深海爪", "strouf": "電傘", "flora": "花咬", "andre": "蟻顎", "deniro": "紅顎", "piere": "綠顎", "soldier_andre": "兵顎", "vitata": "后衛咬", "giearth": "土彈", "ant_egg": "卵殼", "punk": "南瓜爆", "rideword": "書頁斬", "clock": "鐘擺", "alarm": "鈴聲", "elder": "賢者杖", "mimic": "箱咬", "mummy": "繃帶纏", "isis": "蛇髮", "matyr": "墓咬", "orc_baby": "奶瓶砸", "orc_archer": "蠻箭", "side_winder": "響尾", "hunter_fly": "獵咬", "mantis": "鐮斬", "stem_worm": "莖咬", "ghoul": "屍爪", "wraith": "怨氣", "nightmare": "夢魘蹄", "deviruchi": "惡魔叉", "marionette": "線纏", "khalitzburg": "騎士劍", "abysmal_knight": "深淵斬", "moonlight": "月爪"};
@@ -470,7 +555,7 @@ function dexDialog() {
           <span style="text-align:left;flex:1"><b>${m.rarity === "MVP" ? "👑" : ""}${esc(m.name)}</b> Lv.${m.level || 1} <small>【${m.rarity}】${m.hp ? `HP ${m.hp}・` : ""}技能：${esc(mercSkillName(m))}</small></span>
           <span style="flex:none;font-size:11px;font-weight:800;color:${got ? "#2e7d32" : "#78909c"}">${got ? "✅已收集" : "未收集"}</span></div>`;
       });
-    } else {
+    } else if (tab === "card") {
       const list = [...cardPoolAll].sort((a, b) => (a.level || 1) - (b.level || 1) || a.id - b.id);
       all = list.length;
       collected = list.filter(c => counts[c.id] > 0).length;
@@ -484,7 +569,24 @@ function dexDialog() {
           <span style="text-align:left;flex:1"><b>${c.rarity === "MVP" ? "👑" : ""}${esc(c.name)}</b> Lv.${c.level || 1} <small>【${c.rarity}】${slotName[c.compound] ? slotName[c.compound] + "・" : ""}<span data-card-effect="${c.id}">${esc(c.effect || "")}</span></small></span>
           <span style="flex:none;font-size:11px;font-weight:800;color:${n ? "#2e7d32" : "#78909c"}">${n ? `✅×${n}` : "未收集"}</span></div>`;
       });
-    }
+} else {
+const inv = accountLoad().inventory || [];
+const owned = {};
+for (const it of inv) if (it && it.itemId) owned[it.itemId] = (owned[it.itemId] || 0) + 1;
+const slotName2 = { weapon: "武器", armor: "鎧甲", shield: "盾牌", garment: "披肩", shoes: "鞋子", head_top: "頭飾上", head_mid: "頭飾中", head_low: "頭飾下", acc: "飾品"};
+const list = [...gearPoolAll].sort((a, b) => (b.gr || 0) - (a.gr || 0) || a.id - b.id);
+all = list.length;
+collected = list.filter(g => owned[g.id] > 0).length;
+const filtered = list.filter(g => (!q || g.name.includes(q)) && (!onlyOwned || owned[g.id] > 0));
+total = filtered.length;
+rows = filtered.slice(0, shown).map(g => {
+const n = owned[g.id] || 0;
+return `<div style="display:flex;align-items:center;gap:6px;background:${n? "#fff": "#eceff1"};border:1px solid #bbdefb;border-radius:10px;padding:3px 8px;margin:3px 0;${n? "": "opacity:.75"}">
+<img src="${esc(g.icon || "")}" alt="" loading="lazy" style="width:28px;height:28px;object-fit:contain;flex:none" onerror="this.style.display='none'">
+<span style="text-align:left;flex:1"><b>${g.rarity === "MVP"? "👑": ""}${esc(g.name)}</b> <small>${slotName2[g.slot] || g.slot}${g.og? "・原創通用": ""}${g.effect? "・" + esc(g.effect): ""}</small></span>
+<span style="flex:none;font-size:11px;font-weight:800;color:${n? "#2e7d32": "#78909c"}">${n? `✅×${n}`: "未收集"}</span></div>`;
+});
+}
     box.innerHTML = `<div style="font-weight:800;font-size:16px">📖 圖鑑管理員</div>
     <div style="font-size:12px">${tab === "monster" ? "怪物" : "卡片"}收集 ${collected}/${all}</div>
     <div style="margin:6px 0">
@@ -497,7 +599,7 @@ function dexDialog() {
     </div>
     <div style="font-size:12px;margin-top:6px;text-align:left;max-height:46vh;overflow-y:auto">${rows.join("") || "<div style='text-align:center'>沒有符合的項目</div>"}</div>
     ${total > shown ? `<button id="dex-more" style="margin-top:6px;padding:7px 16px;border:0;border-radius:999px;background:#1565c0;color:#fff;font-weight:800">顯示更多（${shown}/${total}）</button>` : ""}
-    <div style="font-size:11px;margin-top:4px">怪物收集＝擁有該傭兵或其卡片</div>
+    <div style="font-size:11px;margin-top:4px">怪物收集＝擁有該傭兵或其卡片；裝備在扭蛋商人抽、關卡也會掉</div>
     <button id="dex-close" style="margin-top:6px;padding:6px 18px;border:1px solid #1565c0;border-radius:999px;background:#fff">關閉</button>`;
     paintMercIcons(box);
     // 卡片效果若主程式沒給，補 manifest 說明
@@ -1081,6 +1183,19 @@ const SX_WAVES = (() => {
     strong.forEach(([id], i) => { if (i % 4 === si % 4) add(stage, waves, id); }));
   return out;
 })();
+
+// 原創裝備掉落：423隻原創怪物依等級掉對應階級原創裝備
+const OG_GEAR_DROPS = (() => {
+const out = {};
+const all = [...FV_ROWS,...SX_ROWS];
+all.forEach(([id,,,, level], i) => {
+const tier = level >= 60? 5: level >= 48? 4: level >= 34? 3: level >= 18? 2: 1;
+const base = 710001 + ((i * 37) % 400);
+const pick = (off) => 710001 + ((base - 710001 + off) % 400);
+out[id] = [{ id: 710001 + (i % 400), rate: 60}, { id: pick(tier * 97 + 31), rate: 25}];
+});
+return out;
+})();
 const fairyVariants = {
   apiVersion: 1,
   id: "original-monsters",
@@ -1088,6 +1203,7 @@ const fairyVariants = {
     ({ id, sprite, name, level, hp, speed, damage, exp, radius, tint, scale, aura })),
   translations: { "zh-TW": Object.fromEntries([...FV_ROWS, ...SX_ROWS].map(([, , en, zh]) => [en, zh])) },
   soloWaves: [...FV_WAVES, ...SX_WAVES],
+  gearDrops: OG_GEAR_DROPS,
 };
 
 const mercenary = {
