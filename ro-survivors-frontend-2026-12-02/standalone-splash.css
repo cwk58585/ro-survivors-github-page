@@ -246,3 +246,17 @@
   background: linear-gradient(45deg, transparent 45%, #839dcf 46% 54%, transparent 55%) center / 16px 16px no-repeat,
               linear-gradient(-45deg, transparent 45%, #839dcf 46% 54%, transparent 55%) center / 16px 16px no-repeat;
 }
+
+/* ===== 2026-12-18 載入/開場精緻美化 ===== */
+#splash .sp-veil,#splash.menu .sp-veil{
+  background:linear-gradient(transparent 48%,rgba(14,30,58,.22) 74%,rgba(10,24,50,.58));
+}
+#splash .sp-logo{ filter:drop-shadow(0 6px 18px rgba(8,28,68,.45)) drop-shadow(0 0 22px rgba(243,212,136,.35)); }
+#splash .sp-card{
+  border-radius:20px; border:1px solid rgba(217,169,74,.6);
+  background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(238,245,255,.94) 55%,rgba(219,232,250,.96));
+  box-shadow:inset 0 1px 0 #fff,0 18px 44px rgba(8,28,68,.4);
+  backdrop-filter:blur(10px) saturate(1.2); -webkit-backdrop-filter:blur(10px) saturate(1.2);
+}
+#sp-today .sp-today-body{ border-radius:16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 26px rgba(8,28,68,.28); }
+#slots .slot{ border-radius:16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 20px rgba(8,28,68,.22); }

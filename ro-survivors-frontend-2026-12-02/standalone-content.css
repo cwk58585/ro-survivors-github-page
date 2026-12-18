@@ -657,3 +657,12 @@ body:has(#wb-hud) #announce { top: auto; bottom: 24%; font-size: var(--fs-xl); }
 #jw-content .jw-preview > div {
   min-width: 0;
 }
+
+/* ===== 2026-12-18 全域面板/按鈕精緻美化 ===== */
+.ro-btn{ border-radius:12px; transition:filter .15s,transform .12s; }
+.ro-btn:hover{ filter:brightness(1.05); }
+.ro-btn:active{ filter:brightness(1.08); transform:translateY(1px); }
+.ro-title{ letter-spacing:.06em; }
+.standalone-collection{ scrollbar-width:thin; scrollbar-color:#b7c9e8 transparent; }
+.standalone-collection::-webkit-scrollbar{ width:8px; }
+.standalone-collection::-webkit-scrollbar-thumb{ background:linear-gradient(#c9d9f4,#9db8e2); border-radius:99px; }

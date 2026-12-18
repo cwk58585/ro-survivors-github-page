@@ -944,3 +944,63 @@ html.phone-ui.touch #hud > #run-party { left:var(--ph-left); top:calc(var(--ph-t
     --ph-chat-y:calc(var(--ph-items-y) + var(--ph-item) + 14px);
   }
 }
+
+/* ===== 2026-12-18 精緻美化層（只改樣式，不改玩法/地圖大小） ===== */
+html.phone-ui{
+  --ph-gold:#d9a94a; --ph-gold-2:#f3d488; --ph-ink-2:#1d3260;
+  --ph-panel:linear-gradient(165deg,#ffffff 0%,#f2f7ff 45%,#e3eefa 100%);
+  --ph-chrome:linear-gradient(#ffffff,#f4f9ff 46%,#e8f0fd 54%,#dbe8fa);
+  --ph-blue:linear-gradient(#93c2f9,#5b93e2 36%,#4376cc 50%,#3868ba 52%,#294f96);
+  --ph-dark:linear-gradient(165deg,rgba(58,82,128,.96),rgba(18,36,70,.96));
+  --ph-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(217,169,74,.35),inset 0 -2px 0 #a9bede,0 6px 18px rgba(10,32,76,.28);
+}
+/* 城鎮底欄：釘最下面、珍珠玻璃、金髮絲邊 */
+.phone-ui body:not(.in-south-gate-town) #lobby-actions{
+  inset:auto auto 4px 50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(238,245,255,.95) 55%,rgba(219,232,250,.97));
+  border:1px solid rgba(217,169,74,.65); border-radius:18px;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 10px 26px rgba(8,28,68,.35),0 2px 6px rgba(8,28,68,.22);
+  backdrop-filter:blur(10px) saturate(1.25); -webkit-backdrop-filter:blur(10px) saturate(1.25);
+}
+.phone-ui body:not(.in-south-gate-town) #lobby-ui #chat-toggle{ bottom:4px; }
+.phone-ui #lobby-actions .ro-btn{ color:var(--ph-ink-2); letter-spacing:.04em; transition:background .15s,transform .12s; }
+.phone-ui #lobby-actions .ro-btn:active{ background:linear-gradient(180deg,#fff3d6,#ffe3a1); transform:translateY(1px); }
+.phone-ui #lobby-actions .phone-icon{ color:#2b4f92; filter:drop-shadow(0 1px 1px rgba(255,255,255,.95)); }
+/* 地點牌 / 快速組隊 */
+.phone-ui body:not(.in-south-gate-town) #lobby-place{
+  border:1px solid rgba(243,212,136,.8); border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(8,28,68,.35);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.phone-ui #lobby-place #lobby-quick,.phone-ui #lobby-place #lobby-pvp-build{
+  border-radius:14px; border:1px solid rgba(243,212,136,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(18,44,96,.45),0 6px 16px rgba(8,28,68,.32);
+}
+.phone-ui #lobby-actions #lobby-options{
+  border:1px solid rgba(217,169,74,.7);
+  box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(8,28,68,.3);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+/* 面板 / 按鈕 / 標題 */
+.phone-ui .ro-window{ border-radius:18px; box-shadow:var(--ph-shadow); }
+.phone-ui .ro-title{ letter-spacing:.08em; text-shadow:0 1px 0 rgba(255,255,255,.7); }
+.phone-ui .ro-btn{ border-radius:12px; transition:filter .15s,transform .12s; }
+.phone-ui .ro-btn:active{ filter:brightness(1.06); transform:translateY(1px); }
+.phone-ui :is(#sp-play,#charselect #btn-play,#charselect #btn-create){
+  border-radius:16px; outline-color:rgba(243,212,136,.95);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -4px 0 rgba(18,44,96,.5),0 10px 24px rgba(8,28,68,.38);
+}
+/* 聊天 */
+.phone-ui body:not(.in-south-gate-town) #lobby-ui #lobby-chat{
+  bottom:calc(var(--dock-height) + 12px); border-radius:16px;
+  border:1px solid rgba(217,169,74,.55); box-shadow:0 12px 28px rgba(8,28,68,.32);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+/* HUD 技能/道具列 */
+.phone-ui #hud #skillbar,.phone-ui #hud #runitems{
+  border:1px solid rgba(243,212,136,.55); border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(8,28,68,.35);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.phone-ui #hud #skillbar .skill-slot{ border-radius:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(10,32,76,.35); }
+@media (prefers-reduced-motion:reduce){ .phone-ui .ro-btn{transition:none} }
