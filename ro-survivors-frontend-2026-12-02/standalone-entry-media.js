@@ -148,7 +148,7 @@ export function createEntryMedia(index, base, fetcher) {
       let active = 0;
       const waiting = [];
       async function download(pack) {
-        if (active >= 3) await new Promise(resolve => waiting.push(resolve));
+        if (active >= 6) await new Promise(resolve => waiting.push(resolve));
         else active++;
         try { return await load(pack); }
         finally {
