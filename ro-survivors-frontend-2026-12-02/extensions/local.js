@@ -99,26 +99,44 @@ function spendKafra(amount) {
     return true;
   } catch { return false; }
 }
-// 用原生 sprite sheet 第一幀裁切顯示怪物圖
+// 用原生 sprite sheet idle 第一幀裁切顯示怪物圖。
+// 路徑一定要查 assets/manifest.json：很多怪物圖在子資料夾
+// （ant_hell/、pyramid/、glast_heim/…），直接拼 assets/sprites/<id>.json 會 404 變紫色 👾。
 const spriteFrameCache = {};
+let spriteManifestPromise = null;
+function spriteManifest() {
+  spriteManifestPromise ??= fetch("assets/manifest.json").then(r => r.ok ? r.json() : null).then(m => m?.sprites || {}).catch(() => ({}));
+  return spriteManifestPromise;
+}
 function paintMercIcons(root) {
   root.querySelectorAll("[data-merc-sprite]").forEach(async (el) => {
     const id = el.dataset.mercSprite;
     try {
       if (!spriteFrameCache[id]) {
-        let file = id, meta = null;
+        const manifest = await spriteManifest();
+        let meta = null, png = null;
         for (const cand of [id, `${id}_pet`]) {
-          try { const r = await fetch(`assets/sprites/${cand}.json`); if (r.ok) { meta = await r.json(); file = cand; break; } } catch {}
+          const rel = manifest[cand] || `sprites/${cand}.json`;
+          try {
+            const r = await fetch(`assets/${rel}`);
+            if (!r.ok) continue;
+            meta = await r.json();
+            png = `assets/${rel.slice(0, rel.lastIndexOf("/") + 1)}${meta.image || `${cand}.png`}`;
+            break;
+          } catch {}
         }
-        if (!meta) throw 0;
+        if (!meta || !png) throw 0;
         const img = new Image();
-        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = `assets/sprites/${file}.png`; });
-        spriteFrameCache[id] = { frame: meta.frames[0], sheetW: img.naturalWidth, file };
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = png; });
+        const idleIdx = meta.actions?.idle?.dirs?.[0]?.[0];
+        const frame = meta.frames[Number.isInteger(idleIdx) ? idleIdx : 0];
+        spriteFrameCache[id] = { frame, sheetW: img.naturalWidth, sheetH: img.naturalHeight, png };
       }
-      const { frame, sheetW, file } = spriteFrameCache[id];
+      const { frame, sheetW, sheetH, png } = spriteFrameCache[id];
       const [x, y, w, h] = frame;
-      const scale = 44 / Math.max(w, h);
-      el.style.cssText = `display:inline-block;width:${w*scale}px;height:${h*scale}px;background:url(assets/sprites/${file}.png) -${x*scale}px -${y*scale}px/${sheetW*scale}px auto no-repeat;image-rendering:pixelated;vertical-align:middle`;
+      const scale = Math.min(54 / h, 76 / w);
+      el.textContent = "";
+      el.style.cssText = `display:inline-block;width:${w*scale}px;height:${h*scale}px;background:url(${png}) -${x*scale}px -${y*scale}px/${sheetW*scale}px ${sheetH*scale}px no-repeat;image-rendering:pixelated;vertical-align:middle;flex:none`;
     } catch { el.textContent = "👾"; }
   });
 }
@@ -136,7 +154,7 @@ function mercEnsureFollow() {
     const mp = mercFind(m.id);
     const el = document.createElement("div");
     el.style.cssText = "position:absolute;left:0;top:0;text-align:center;line-height:1.1;will-change:transform";
-    el.innerHTML = `<span data-merc-body style="display:inline-block"><span data-merc-sprite="${mp.id}"></span></span><span style="display:block;font-size:10px;font-weight:800;color:#ffe082;text-shadow:0 1px 3px #000">${mp.name}傭兵 Lv.${m.level}</span>`;
+    el.innerHTML = `<span data-merc-body style="display:inline-block"><span data-merc-sprite="${mp.sprite || mp.id}"></span></span><span style="display:block;font-size:10px;font-weight:800;color:#ffe082;text-shadow:0 1px 3px #000">${mp.name}傭兵 Lv.${m.level}</span>`;
     mercFollowEl.appendChild(el);
     return { m, mp, el, body: el.querySelector("[data-merc-body]"), label: el.querySelector("span:last-child"),
       x: cx + (i - 1) * 70, y: cy + 60 + i * 18, vx: 0, vy: 0, face: 1,
@@ -249,7 +267,7 @@ function mercDialog() {
       const mp = mercFind(m.id); mercNorm(m);
       const skill = (MERC_SKILLS[mp.id] || [`${mp.name}重擊`])[0];
       return `<div style="display:flex;align-items:center;gap:6px;justify-content:space-between;background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:4px 8px;margin:4px 0">
-        <span style="text-align:left">${idx < MERC_MAX_BATTLE ? "⚔️" : "💤"} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
+        <span data-merc-sprite="${mp.sprite || mp.id}"></span><span style="text-align:left;flex:1">${idx < MERC_MAX_BATTLE ? "⚔️" : "💤"} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
         <button data-release="${idx}" style="flex:none;padding:4px 10px;border:1px solid #c62828;border-radius:999px;background:#fff;color:#c62828;font-weight:800">放生</button></div>`;
     }).join("") || "<div>尚無傭兵</div>";
     box.innerHTML = `<div style="font-weight:800;font-size:16px">怪物傭兵招募官</div>
@@ -260,6 +278,7 @@ function mercDialog() {
     <div style="font-size:12px;margin-top:6px;text-align:left">${rows}</div>
     <div style="font-size:11px">傭兵打怪/撿經驗自動升級、自動分配技能點</div>
     <button id="merc-close" style="margin-top:8px;padding:6px 18px;border:1px solid #d4a017;border-radius:999px;background:#fff">關閉</button>`;
+    paintMercIcons(box);
     box.querySelector("#merc-close").onclick = () => { box.remove(); mercBoxEl = null; };
     box.querySelectorAll("[data-release]").forEach(btn => {
       btn.onclick = () => {

@@ -8632,7 +8632,7 @@ function mountTownExtensions(map, characterId) {
     plaza.partyHooks = { ...plaza.partyHooks, blocked, view: undefined, start: undefined };
     return Object.freeze({ blocked, start });
   } : undefined;
-  leaveTownExtensions = extensions.mount("town", { map, language: Be.lang, usePlaza, mercNpc: open => { if (map === Hf && plaza === ce && !plaza.npcs?.some(n => n.id === "mercenary")) plaza.addNpc("mercenary", "npc_royalguard", "傭兵招募官", "與傭兵招募官交談", 0, 910, 0, open); }, mercMonsters: () => { const mvps = new Set(We.flatMap(s => s.mvp ? [s.mvp.id] : [])); const minis = new Set(We.flatMap(s => (s.minis || []).map(m => m.id))); return Object.entries(Xe).filter(([id, m]) => m && m.name).map(([id, m]) => ({ id, name: d(m.name), level: m.level || 1, hp: m.hp || 0, boss: !!m.boss, mvp: mvps.has(id), mini: minis.has(id) })); } });
+  leaveTownExtensions = extensions.mount("town", { map, language: Be.lang, usePlaza, mercNpc: open => { if (map === Hf && plaza === ce && !plaza.npcs?.some(n => n.id === "mercenary")) plaza.addNpc("mercenary", "npc_royalguard", "傭兵招募官", "與傭兵招募官交談", 0, 910, 0, open); }, mercMonsters: () => { const mvps = new Set(We.flatMap(s => s.mvp ? [s.mvp.id] : [])); const minis = new Set(We.flatMap(s => (s.minis || []).map(m => m.id))); return Object.entries(Xe).filter(([id, m]) => m && m.name).map(([id, m]) => ({ id, sprite: m.sprite || id, name: d(m.name), level: m.level || 1, hp: m.hp || 0, boss: !!m.boss, mvp: mvps.has(id), mini: minis.has(id) })); } });
 }
 
 function isStandaloneGame() {
@@ -9431,7 +9431,7 @@ async function Zi(...a){if(!X0){X0=!0;try{await YV(...a)}finally{X0=!1}}}let X0=
     leaveBattleExtensions = extensions.mount("battle", {
       stage: s, job: a.job, party: !!localParty, resumed: !!(e || h), language: Be.lang,
       stats: () => Object.freeze({ time: game.time, kills: game.kills, level: game.level }),
-      mercMonsters: () => { const mvps = new Set(We.flatMap(s => s.mvp ? [s.mvp.id] : [])); const minis = new Set(We.flatMap(s => (s.minis || []).map(m => m.id))); return Object.entries(Xe).filter(([id, m]) => m && m.name).map(([id, m]) => ({ id, name: d(m.name), level: m.level || 1, hp: m.hp || 0, boss: !!m.boss, mvp: mvps.has(id), mini: minis.has(id) })); },
+      mercMonsters: () => { const mvps = new Set(We.flatMap(s => s.mvp ? [s.mvp.id] : [])); const minis = new Set(We.flatMap(s => (s.minis || []).map(m => m.id))); return Object.entries(Xe).filter(([id, m]) => m && m.name).map(([id, m]) => ({ id, sprite: m.sprite || id, name: d(m.name), level: m.level || 1, hp: m.hp || 0, boss: !!m.boss, mvp: mvps.has(id), mini: minis.has(id) })); },
       mercTarget: () => { const target = game.nearestEnemy(1400); return target ? { dx: target.x - game.player.x, dy: target.y - game.player.y } : null; },
       mercDamage: (amount, part) => { const target = game.nearestEnemy(1400); if (!target || !(amount > 0)) return { dealt: 0, killed: false }; const before = target.hp; game.damageEnemy(target, amount, { final: true, part: part || "傭兵", knock: 40 }); return { dealt: Math.max(0, before - target.hp), killed: target.hp <= 0 || !!target.dead }; },
       mercLoot: () => game.pickups.filter(p => !p.dead && p.kind !== "mystery" && p.kind !== "chest").map(p => ({ p, d: Math.hypot(p.x - game.player.x, p.y - game.player.y) })).filter(o => o.d < 1000).sort((a, b) => a.d - b.d).slice(0, 12).map(o => ({ dx: o.p.x - game.player.x, dy: o.p.y - game.player.y, d: o.d, kind: o.p.kind, value: o.p.value || 0, tag: o.p._mercId || (o.p._mercId = "m" + Math.random().toString(36).slice(2)) })),
