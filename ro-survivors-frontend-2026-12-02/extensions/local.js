@@ -72,7 +72,7 @@ function paintMercIcons(root) {
     } catch { el.textContent = "👾"; }
   });
 }
-let mercFollowEl = null, mercUnits = [], mercRaf = null, mercTargetFn = null;
+let mercFollowEl = null, mercUnits = [], mercRaf = null, mercTargetFn = null, mercLootFn = null, mercCollectFn = null;
 let mercPos = { x: 160, y: 340 };
 function mercEnsureFollow() {
   if (typeof document === "undefined") return () => {};
@@ -90,7 +90,7 @@ function mercEnsureFollow() {
     mercFollowEl.appendChild(el);
     return { m, mp, el, body: el.querySelector("[data-merc-body]"),
       x: cx + (i - 1) * 70, y: cy + 60 + i * 18, vx: 0, vy: 0, face: 1,
-      phase: Math.random() * 6.28, wander: Math.random() * 6.28, lunge: 0, cast: 0 };
+      phase: Math.random() * 6.28, wander: Math.random() * 6.28, lunge: 0, cast: 0, fetch: null, fetchCd: 0 };
   });
   paintMercIcons(mercFollowEl);
   let last = performance.now();
@@ -99,18 +99,49 @@ function mercEnsureFollow() {
     const px = innerWidth / 2, py = innerHeight * 0.52;
     let tgt = null;
     try { tgt = mercTargetFn?.(); } catch {}
+    // 傭兵回去撿掉落：分配最近的掉落物給閒置傭兵，撿完回人物旁邊
+    let loots = [];
+    try { loots = mercLootFn?.() || []; } catch {}
+    const taken = new Set(mercUnits.map(u => u.fetch?.tag).filter(Boolean));
+    mercUnits.forEach((u) => {
+      if (u.fetchCd > 0) u.fetchCd -= dt;
+      if (!u.fetch && u.fetchCd <= 0) {
+        const loot = loots.find(l => !taken.has(l.tag));
+        if (loot) { u.fetch = loot; taken.add(loot.tag); }
+      } else if (u.fetch) {
+        const cur = loots.find(l => l.tag === u.fetch.tag);
+        u.fetch = cur || null;
+      }
+    });
     mercUnits.forEach((u, i) => {
       u.phase += 0.22 * dt; u.wander += 0.008 * dt;
-      let gx, gy, speed = 2.6;
-      if (tgt) { // 主動跑向最近怪物（螢幕座標近似等角投影）
-        gx = px + tgt.dx * 0.55 + (i - 1) * 34;
-        gy = py + tgt.dy * 0.38 + 26 + i * 10;
-        speed = 5.2;
-        const d = Math.hypot(gx - u.x, gy - u.y);
-        if (d < 46 && u.lunge <= 0) u.lunge = 14; // 到怪身邊撲擊
-      } else { // 無怪：繞玩家走動跟隨，不定點站
-        gx = px + Math.cos(u.wander + i * 2.1) * (64 + i * 22);
-        gy = py + 54 + Math.sin(u.wander * 1.3 + i * 2.1) * 30;
+      // 平時貼在人物旁邊跟隨（左右/後方小範圍），不跑遠
+      const home = [[-62, 34], [62, 34], [0, 78]][i] || [0, 60];
+      let gx = px + home[0] + Math.cos(u.wander + i * 2.1) * 10;
+      let gy = py + home[1] + Math.sin(u.wander * 1.3 + i * 2.1) * 8;
+      let speed = 3.4;
+      if (u.fetch) {
+        gx = px + u.fetch.dx * 0.55; gy = py + u.fetch.dy * 0.38 + 24; speed = 6.2;
+        if (Math.hypot(gx - u.x, gy - u.y) < 30) {
+          let kind = null;
+          try { kind = mercCollectFn?.(u.fetch.tag); } catch {}
+          u.fetch = null; u.fetchCd = 45;
+          const fx = document.createElement("div");
+          fx.textContent = kind === "zeny" ? "🪙" : kind === "meat" ? "🍖" : kind === "magnet" ? "🧲" : "💎";
+          fx.style.cssText = `position:fixed;left:${u.x}px;top:${u.y - 56}px;z-index:64;pointer-events:none;font-size:26px;filter:drop-shadow(0 0 8px gold);transition:transform .7s ease-out,opacity .7s`;
+          document.body.appendChild(fx);
+          requestAnimationFrame(() => { fx.style.transform = "translateY(-34px) scale(1.3)"; fx.style.opacity = "0"; });
+          setTimeout(() => fx.remove(), 800);
+        }
+      }
+      // 攻擊/技能時短暫撲向怪（最多離人物約110px），結束自動回旁邊
+      let ox = 0, oy = 0;
+      if ((u.lunge > 0 || u.cast > 0) && tgt) {
+        const tx = tgt.dx * 0.55, ty = tgt.dy * 0.38 + 20;
+        const td = Math.hypot(tx, ty) || 1, reach = Math.min(110, td);
+        const k = Math.sin(Math.min(1, (u.lunge > 0 ? (14 - u.lunge) / 14 : (30 - u.cast) / 30)) * Math.PI);
+        ox = tx / td * reach * k; oy = ty / td * reach * k;
+        if (Math.abs(ox) > 2) u.face = ox > 0 ? 1 : -1;
       }
       const dx = gx - u.x, dy = gy - u.y, dist = Math.hypot(dx, dy) || 1;
       const step = Math.min(dist, speed * dt * (dist > 180 ? 2.2 : 1));
@@ -122,7 +153,7 @@ function mercEnsureFollow() {
       let tilt = Math.sin(u.phase) * 7 * moving, scale = 1;
       if (u.lunge > 0) { u.lunge -= dt; const k = Math.sin((14 - u.lunge) / 14 * Math.PI); bob += k * 16; tilt += u.face * k * 22; scale = 1 + k * 0.18; }
       if (u.cast > 0) { u.cast -= dt; const k = Math.sin((30 - u.cast) / 30 * Math.PI); bob += k * 22; scale = 1 + k * 0.3; tilt += Math.sin(now / 60) * 10 * k; }
-      u.el.style.transform = `translate(${u.x - 26}px,${u.y - 30 - bob}px)`;
+      u.el.style.transform = `translate(${u.x + ox - 26}px,${u.y + oy - 30 - bob}px)`;
       u.body.style.transform = `scaleX(${u.face}) rotate(${tilt}deg) scale(${scale})`;
       if (i === 0) mercPos = { x: u.x, y: u.y };
     });
@@ -256,7 +287,7 @@ const mercenary = {
   id: "mercenary",
   hooks: {
     town() { const a = mercEnsureFollow(); const b = mercEnsureNpc(); return () => { a(); b(); }; },
-    battle(ctx) { mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; a(); b(); }; },
+    battle(ctx) { mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
 const mods = [p2p, mercenary];

@@ -9430,6 +9430,8 @@ async function Zi(...a){if(!X0){X0=!0;try{await YV(...a)}finally{X0=!1}}}let X0=
       stats: () => Object.freeze({ time: game.time, kills: game.kills, level: game.level }),
       mercTarget: () => { const target = game.nearestEnemy(1400); return target ? { dx: target.x - game.player.x, dy: target.y - game.player.y } : null; },
       mercDamage: (amount, part) => { const target = game.nearestEnemy(1400); if (!target || !(amount > 0)) return 0; const before = target.hp; game.damageEnemy(target, amount, { final: true, part: part || "傭兵", knock: 40 }); return Math.max(0, before - target.hp); },
+      mercLoot: () => game.pickups.filter(p => !p.dead && p.kind !== "mystery" && p.kind !== "chest").map(p => ({ p, d: Math.hypot(p.x - game.player.x, p.y - game.player.y) })).filter(o => o.d < 1100).sort((a, b) => a.d - b.d).slice(0, 3).map(o => ({ dx: o.p.x - game.player.x, dy: o.p.y - game.player.y, kind: o.p.kind, tag: o.p.kind + "|" + Math.round(o.p.x) + "|" + Math.round(o.p.y) })),
+      mercCollect: (tag) => { const p = game.pickups.find(p => !p.dead && (p.kind + "|" + Math.round(p.x) + "|" + Math.round(p.y)) === tag); if (!p) return null; p.dead = true; if (game.coop && (p.kind === "loot" || p.kind === "card" || p.kind === "egg")) game.coop.lootRoll(p.kind, p.ref, p.quality, p.src); else game.collect(p); return p.kind; },
     });
   }
   if (showGlastStory) {
