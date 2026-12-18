@@ -100,6 +100,67 @@ function spendKafra(amount) {
     return true;
   } catch { return false; }
 }
+// ===== 卡片：卡普拉抽全部卡片 + 回收換卡普拉點數 =====
+const CARD_COST_KAFRA = 100;
+const CARD_RECYCLE_KAFRA = { "普通": 10, "稀有": 30, "史詩": 80, "傳說": 200, "MVP": 500 };
+let cardPoolAll = [];
+function cardRarityOf(c) {
+  if (c.mvp) return "MVP";
+  if (c.mini || c.boss) return "傳說";
+  if ((c.level || 1) >= 60) return "史詩";
+  if ((c.level || 1) >= 30) return "稀有";
+  return "普通";
+}
+function cardSetPool(list) {
+  if (!Array.isArray(list) || list.length < 30) return;
+  const seen = new Set();
+  cardPoolAll = list.filter(c => c && c.id && c.name && !seen.has(c.id) && seen.add(c.id))
+    .map(c => ({ ...c, rarity: cardRarityOf(c) }));
+}
+function cardFind(id) { return cardPoolAll.find(c => c.id === id) || { id, name: `卡片#${id}`, rarity: "普通" }; }
+function accountLoad() {
+  try { const a = JSON.parse(localStorage.getItem(KAFRA_ACCOUNT_KEY) || "{}"); return a && typeof a === "object" ? a : {}; }
+  catch { return {}; }
+}
+function accountSave(a) { try { localStorage.setItem(KAFRA_ACCOUNT_KEY, JSON.stringify(a)); return true; } catch { return false; } }
+function ownedCards() {
+  const cards = accountLoad().cards || {};
+  return Object.entries(cards).map(([id, n]) => ({ ...cardFind(Number(id)), count: Math.max(0, Math.floor(n) || 0) }))
+    .filter(c => c.count > 0).sort((x, y) => (CARD_RECYCLE_KAFRA[y.rarity] - CARD_RECYCLE_KAFRA[x.rarity]) || x.id - y.id);
+}
+function drawCard() {
+  const a = accountLoad();
+  if (!Number.isSafeInteger(a.kafra) || a.kafra < CARD_COST_KAFRA) return { error: "卡普拉點數不足" };
+  if (!cardPoolAll.length) return { error: "卡片池載入中，稍後再抽" };
+  const roll = Math.random();
+  let rarity = roll < 0.50 ? "普通" : roll < 0.80 ? "稀有" : roll < 0.94 ? "史詩" : roll < 0.99 ? "傳說" : "MVP";
+  let tier = cardPoolAll.filter(c => c.rarity === rarity);
+  if (!tier.length) { rarity = "普通"; tier = cardPoolAll; }
+  const target = tier[Math.floor(Math.random() * tier.length)];
+  a.kafra -= CARD_COST_KAFRA;
+  a.cards = a.cards && typeof a.cards === "object" ? a.cards : {};
+  a.cards[target.id] = (Math.floor(a.cards[target.id]) || 0) + 1;
+  if (!accountSave(a)) return { error: "存檔失敗，未扣點" };
+  return { target, rarity, count: a.cards[target.id] };
+}
+// 回收：mode="dup" 每種留 1 張只回收重複；mode=id 回收該卡 1 張
+function recycleCards(mode) {
+  const a = accountLoad();
+  a.cards = a.cards && typeof a.cards === "object" ? a.cards : {};
+  let gained = 0, n = 0;
+  for (const [id, raw] of Object.entries(a.cards)) {
+    const count = Math.max(0, Math.floor(raw) || 0);
+    const take = mode === "dup" ? Math.max(0, count - 1) : (Number(id) === mode ? Math.min(1, count) : 0);
+    if (!take) continue;
+    gained += take * (CARD_RECYCLE_KAFRA[cardFind(Number(id)).rarity] || 10);
+    n += take;
+    if (count - take > 0) a.cards[id] = count - take; else delete a.cards[id];
+  }
+  if (!n) return { n: 0, gained: 0 };
+  a.kafra = (Number.isSafeInteger(a.kafra) ? a.kafra : 0) + gained;
+  if (!accountSave(a)) return { error: "存檔失敗" };
+  return { n, gained };
+}
 // 用原生 sprite sheet idle 第一幀裁切顯示怪物圖。
 // 路徑一定要查 assets/manifest.json：很多怪物圖在子資料夾
 // （ant_hell/、pyramid/、glast_heim/…），直接拼 assets/sprites/<id>.json 會 404 變紫色 👾。
@@ -262,7 +323,7 @@ let mercNpcEl = null, mercBoxEl = null;
 function mercDialog() {
   if (mercBoxEl) { mercBoxEl.remove(); mercBoxEl = null; return; }
   const box = document.createElement("div");
-  box.style.cssText = "position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:2147483001;width:min(92vw,340px);background:linear-gradient(180deg,#fffdf5,#fff3d6);border:2px solid #d4a017;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);font:14px/1.5 system-ui,sans-serif;color:#4a3200;text-align:center";
+  box.style.cssText = "position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:2147483001;width:min(92vw,340px);max-height:82vh;overflow-y:auto;background:linear-gradient(180deg,#fffdf5,#fff3d6);border:2px solid #d4a017;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);font:14px/1.5 system-ui,sans-serif;color:#4a3200;text-align:center";
   const render = (msg = "") => {
     const rows = mercState.mercs.map((m, idx) => {
       const mp = mercFind(m.id); mercNorm(m);
@@ -271,6 +332,14 @@ function mercDialog() {
         <span data-merc-sprite="${mp.sprite || mp.id}"></span><span style="text-align:left;flex:1">${idx < MERC_MAX_BATTLE ? "⚔️" : "💤"} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
         <button data-release="${idx}" style="flex:none;padding:4px 10px;border:1px solid #c62828;border-radius:999px;background:#fff;color:#c62828;font-weight:800">放生</button></div>`;
     }).join("") || "<div>尚無傭兵</div>";
+    const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    const myCards = ownedCards();
+    const dupValue = myCards.reduce((sum, c) => sum + Math.max(0, c.count - 1) * CARD_RECYCLE_KAFRA[c.rarity], 0);
+    const cardRows = myCards.map(c => `<div style="display:flex;align-items:center;gap:6px;justify-content:space-between;background:#fff;border:1px solid #ffe082;border-radius:10px;padding:3px 8px;margin:3px 0">
+        <img src="assets/cards/${c.id}.png" alt="" style="width:26px;height:36px;object-fit:cover;border-radius:4px;flex:none" onerror="this.style.display='none'">
+        <span style="text-align:left;flex:1"><b>${c.rarity === "MVP" ? "👑" : ""}${esc(c.name)}</b> ×${c.count} <small>【${c.rarity}】回收 ${CARD_RECYCLE_KAFRA[c.rarity]}點/張</small></span>
+        <button data-recycle="${c.id}" style="flex:none;padding:4px 10px;border:1px solid #2e7d32;border-radius:999px;background:#fff;color:#2e7d32;font-weight:800">回收1張</button></div>`).join("")
+      || "<div>背包尚無卡片</div>";
     box.innerHTML = `<div style="font-weight:800;font-size:16px">怪物傭兵招募官</div>
     <div>🎫卡普拉點數 ${kafraBalance()}　身上 ${mercState.mercs.length}/${MERC_MAX_CARRY}　出戰最多 ${MERC_MAX_BATTLE} 隻</div>
     <div style="font-size:11px">全部怪物都抽得到：普通50% 稀有30% 史詩14% 傳說5% 👑MVP 1%</div>
@@ -278,6 +347,11 @@ function mercDialog() {
     <button id="merc-draw" style="margin:4px;padding:9px 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#e53935,#b71c1c);color:#fff;font-weight:800">抽一次 ${MERC_COST_KAFRA}卡普拉點數</button>
     <div style="font-size:12px;margin-top:6px;text-align:left">${rows}</div>
     <div style="font-size:11px">傭兵打怪/撿經驗自動升級、自動分配技能點</div>
+    <div style="font-weight:800;font-size:15px;margin-top:10px">🃏 卡片抽獎・回收</div>
+    <div style="font-size:11px">全部 ${cardPoolAll.length || "…"} 張卡都抽得到：普通50% 稀有30% 史詩14% 傳說5% 👑MVP 1%<br>回收價：普通10 稀有30 史詩80 傳說200 MVP500 卡普拉點</div>
+    <button id="card-draw" style="margin:4px;padding:9px 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#8e24aa,#5e35b1);color:#fff;font-weight:800">抽卡片 ${CARD_COST_KAFRA}卡普拉點數</button>
+    <button id="card-recycle-dup" style="margin:4px;padding:9px 14px;border:0;border-radius:999px;background:linear-gradient(180deg,#43a047,#2e7d32);color:#fff;font-weight:800">一鍵回收重複卡（留1張）${dupValue ? ` +${dupValue}點` : ""}</button>
+    <div style="font-size:12px;margin-top:6px;text-align:left;max-height:180px;overflow-y:auto">${cardRows}</div>
     <button id="merc-close" style="margin-top:8px;padding:6px 18px;border:1px solid #d4a017;border-radius:999px;background:#fff">關閉</button>`;
     paintMercIcons(box);
     box.querySelector("#merc-close").onclick = () => { box.remove(); mercBoxEl = null; };
@@ -306,6 +380,25 @@ function mercDialog() {
         setTimeout(() => fx.remove(), 3100);
       } else render(`🎉【${r.rarity}】${r.target.name}傭兵 Lv.${r.level} 加入跟隨！`);
     };
+    box.querySelector("#card-draw").onclick = () => {
+      const r = drawCard();
+      if (r.error) { render(r.error); return; }
+      render(`${r.rarity === "MVP" ? "👑✨ MVP卡！！" : "🃏"}【${r.rarity}】${r.target.name} ×${r.count} 入背包！`);
+    };
+    box.querySelector("#card-recycle-dup").onclick = (ev) => {
+      const btn = ev.currentTarget;
+      if (btn.dataset.armed !== "1") { btn.dataset.armed = "1"; btn.textContent = "確定回收全部重複卡？"; return; }
+      const r = recycleCards("dup");
+      render(r.error || (r.n ? `♻️ 回收 ${r.n} 張重複卡，+${r.gained} 卡普拉點數` : "沒有重複卡可回收"));
+    };
+    box.querySelectorAll("[data-recycle]").forEach(btn => {
+      btn.onclick = () => {
+        const id = Number(btn.dataset.recycle);
+        if (btn.dataset.armed !== "1") { btn.dataset.armed = "1"; btn.textContent = "確定？"; return; }
+        const r = recycleCards(id);
+        render(r.error || (r.n ? `♻️ 回收 ${cardFind(id).name}，+${r.gained} 卡普拉點數` : "沒有這張卡"));
+      };
+    });
   };
   render();
   document.body.appendChild(box);
@@ -390,7 +483,7 @@ const mercenary = {
   apiVersion: 1,
   id: "mercenary",
   hooks: {
-    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} const a = mercEnsureFollow(); const b = mercEnsureNpc(ctx); return () => { a(); b(); }; },
+    town(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} try { cardSetPool(ctx?.mercCards?.()); } catch {} const a = mercEnsureFollow(); const b = mercEnsureNpc(ctx); return () => { a(); b(); }; },
     battle(ctx) { try { mercSetPool(ctx?.mercMonsters?.()); } catch {} mercDamageFn = typeof ctx?.mercDamage === "function" ? ctx.mercDamage : null; mercTargetFn = typeof ctx?.mercTarget === "function" ? ctx.mercTarget : null; mercLootFn = typeof ctx?.mercLoot === "function" ? ctx.mercLoot : null; mercCollectFn = typeof ctx?.mercCollect === "function" ? ctx.mercCollect : null; const a = mercEnsureFollow(); const b = mercAttackLoop(); return () => { mercDamageFn = null; mercTargetFn = null; mercLootFn = null; mercCollectFn = null; a(); b(); }; },
   },
 };
