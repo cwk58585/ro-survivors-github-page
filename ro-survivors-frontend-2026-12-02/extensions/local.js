@@ -388,7 +388,7 @@ function mercDialog() {
         ? `<button data-recall="1" style="padding:2px 8px;border:1px solid #6a1b9a;border-radius:999px;background:#f3e5f5;color:#6a1b9a;font-weight:800;font-size:11px">收回</button>`
         : `<button data-deploy="${idx}" style="padding:2px 8px;border:1px solid #2e7d32;border-radius:999px;background:#e8f5e9;color:#2e7d32;font-weight:800;font-size:11px">出戰</button>`;
       return `<div style="display:flex;align-items:center;gap:6px;justify-content:space-between;background:${isActive ? "#fff3e0" : "#fff8e1"};border:1px solid ${isActive ? "#fb8c00" : "#ffe082"};border-radius:10px;padding:4px 8px;margin:4px 0">
-        <span data-merc-sprite="${mp.sprite || mp.id}" data-merc-tint="${mp.tint || ""}" data-merc-aura="${mp.aura || ""}"></span><span style="text-align:left;flex:1;min-width:0">${state} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${mp.rarity === "MVP" ? "五技能全範圍・" : ""}${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・❤️HP ${mercMaxHp(mp, m)}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
+        <span data-merc-sprite="${mp.sprite || mp.id}" data-merc-tint="${mp.tint || ""}" data-merc-aura="${mp.aura || ""}"></span><span style="text-align:left;flex:1;min-width:0">${state} <b>${mp.rarity === "MVP" ? "👑" : ""}${mp.name}</b> Lv.${m.level} <small>【${mp.rarity}】${mp.rarity === "MVP" ? "五技能全範圍・" : "範圍技・"}${skill}・技能+${m.alloc.skill} 攻擊+${m.alloc.atk} 疾風+${m.alloc.haste}・❤️HP ${mercMaxHp(mp, m)}・經驗 ${Math.floor(m.exp)}/${mercExpNeed(m.level)}</small></span>
         <span style="flex:none;display:flex;flex-direction:column;gap:3px">${toggleBtn}<button data-release="${idx}" style="padding:2px 8px;border:1px solid #c62828;border-radius:999px;background:#fff;color:#c62828;font-weight:800;font-size:11px">放生</button></span></div>`;
     }).join("") || "<div>尚無傭兵</div>";
     box.innerHTML = `<div style="font-weight:800;font-size:16px">怪物傭兵招募官</div>
@@ -813,47 +813,142 @@ function mercDpsStartPanel() {
   return () => { if (mercDpsTimer) { clearInterval(mercDpsTimer); mercDpsTimer = null; } mercDpsEl?.remove(); mercDpsEl = null; };
 }
 const mercMvpSkillCycle = new Map();
+// ===== 傭兵攻擊特效層：所有普攻/技能都看得到（目標置中、大範圍圈、粒子、斬擊弧）=====
+let mercFxEl = null;
+function mercFxLayer() {
+  if (!mercFxEl || !mercFxEl.isConnected) {
+    mercFxEl = document.createElement("div");
+    mercFxEl.id = "ro-merc-fx";
+    mercFxEl.style.cssText = "position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden";
+    document.body.appendChild(mercFxEl);
+  }
+  return mercFxEl;
+}
+function mercFxDiv(css, text) {
+  const el = document.createElement("div");
+  el.style.cssText = "position:absolute;pointer-events:none;" + css;
+  if (text != null) el.textContent = text;
+  mercFxLayer().appendChild(el);
+  return el;
+}
+// 目標螢幕座標：mercDamage 回傳 dx/dy（相對玩家），用等角投影換算並夾在畫面內
+function mercTargetScreen(res, fallback) {
+  const px = innerWidth / 2, py = innerHeight * 0.52;
+  if (res && Number.isFinite(res.dx) && Number.isFinite(res.dy)) {
+    return {
+      x: Math.max(48, Math.min(innerWidth - 48, px + (res.dx - res.dy) * 0.42)),
+      y: Math.max(96, Math.min(innerHeight - 130, py + (res.dx + res.dy) * 0.21)),
+    };
+  }
+  return fallback;
+}
+const MERC_RARITY_COLOR = { "普通": "#a5d6a7", "稀有": "#64b5f6", "史詩": "#ba68c8", "傳說": "#ffb74d", "MVP": "#ffd54f" };
+// 斬擊弧 + 命中爆點 + 粒子（普攻/暴擊）
+function mercSlashFx(x, y, crit, color) {
+  const size = crit ? 150 : 104;
+  const arc = mercFxDiv(`left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;filter:drop-shadow(0 0 10px ${color})`);
+  arc.innerHTML = `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M12 82 A52 52 0 0 1 88 14 L76 30 A40 40 0 0 0 28 76 Z" fill="${color}"/><path d="M20 88 A56 56 0 0 1 94 22 L86 34 A44 44 0 0 0 34 82 Z" fill="#ffffff" opacity=".85"/></svg>`;
+  arc.animate([
+    { transform: "rotate(-46deg) scale(.45)", opacity: 1 },
+    { transform: "rotate(24deg) scale(1.15)", opacity: 1, offset: .55 },
+    { transform: "rotate(38deg) scale(1.3)", opacity: 0 },
+  ], { duration: crit ? 460 : 380, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => arc.remove();
+  const flash = mercFxDiv(`left:${x - 30}px;top:${y - 30}px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#fff 0%,${color} 42%,transparent 72%)`);
+  flash.animate([{ transform: "scale(.4)", opacity: 1 }, { transform: "scale(1.9)", opacity: 0 }], { duration: 360, easing: "ease-out" }).onfinish = () => flash.remove();
+  const n = crit ? 14 : 9;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2 + Math.random() * .5, d = (crit ? 74 : 52) + Math.random() * 30;
+    const p = mercFxDiv(`left:${x - 4}px;top:${y - 4}px;width:${crit ? 9 : 7}px;height:${crit ? 9 : 7}px;border-radius:50%;background:${k % 3 ? color : "#fff"};box-shadow:0 0 8px ${color}`);
+    p.animate([
+      { transform: "translate(0,0) scale(1)", opacity: 1 },
+      { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d * .72 - 14}px) scale(.25)`, opacity: 0 },
+    ], { duration: 480 + Math.random() * 160, easing: "cubic-bezier(.1,.7,.3,1)" }).onfinish = () => p.remove();
+  }
+  if (crit) {
+    const star = mercFxDiv(`left:${x - 34}px;top:${y - 58}px;font-size:52px;filter:drop-shadow(0 0 14px #ff5252)`, "💥");
+    star.animate([{ transform: "scale(.4) rotate(-16deg)", opacity: 1 }, { transform: "scale(1.5) rotate(14deg)", opacity: 0 }], { duration: 520, easing: "ease-out" }).onfinish = () => star.remove();
+  }
+}
+// 投射物：從傭兵飛到目標，到了再爆（技能/普攻都先看得到出手）
+function mercProjectileFx(x0, y0, x1, y1, icon, color, big) {
+  const s = big ? 46 : 30;
+  const el = mercFxDiv(`left:${x0 - s / 2}px;top:${y0 - s / 2}px;font-size:${s}px;line-height:1;filter:drop-shadow(0 0 12px ${color})`, icon);
+  el.animate([
+    { transform: "translate(0,0) scale(.7) rotate(-14deg)", opacity: 1 },
+    { transform: `translate(${(x1 - x0) * .55}px,${(y1 - y0) * .55 - 44}px) scale(1.15) rotate(10deg)`, opacity: 1, offset: .55 },
+    { transform: `translate(${x1 - x0}px,${y1 - y0}px) scale(1.45) rotate(24deg)`, opacity: .95 },
+  ], { duration: big ? 340 : 250, easing: "cubic-bezier(.3,.6,.4,1)" }).onfinish = () => el.remove();
+  return big ? 340 : 250;
+}
+// 範圍技能特效：目標為中心的大橢圓圈（雙圈擴散）+ 光柱 + 地面填色 + 環繞粒子 + 大圖示
+function mercAoeFx(cx, cy, radius, color, icon, big) {
+  const d = Math.round(Math.max(big ? 300 : 210, Math.min(big ? 560 : 420, radius * 1.15)));
+  const h = Math.round(d * .52);
+  for (let k = 0; k < 2; k++) {
+    const ring = mercFxDiv(`left:${cx - d / 2}px;top:${cy - h / 2}px;width:${d}px;height:${h}px;border:${big ? 7 : 5}px solid ${color};border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.34) 0%,${color}55 46%,transparent 72%);box-shadow:0 0 34px ${color},inset 0 0 30px ${color}`);
+    ring.animate([
+      { transform: "scale(.22)", opacity: 1 },
+      { transform: "scale(1)", opacity: .96, offset: .5 },
+      { transform: "scale(1.12)", opacity: 0 },
+    ], { duration: big ? 950 : 780, delay: k * 190, easing: "cubic-bezier(.15,.75,.3,1)" }).onfinish = () => ring.remove();
+  }
+  const beam = mercFxDiv(`left:${cx - (big ? 46 : 30)}px;top:${cy - (big ? 240 : 170)}px;width:${big ? 92 : 60}px;height:${big ? 250 : 180}px;background:linear-gradient(180deg,transparent,${color}88 55%,#ffffffcc);border-radius:50%;filter:blur(2px)`);
+  beam.animate([{ transform: "scaleY(.3)", opacity: 0 }, { transform: "scaleY(1)", opacity: 1, offset: .35 }, { transform: "scaleY(1.06)", opacity: 0 }], { duration: big ? 900 : 720, easing: "ease-out" }).onfinish = () => beam.remove();
+  const n = big ? 22 : 14;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2 + Math.random() * .4;
+    const sx = cx + Math.cos(a) * d * .42, sy = cy + Math.sin(a) * h * .42;
+    const p = mercFxDiv(`left:${sx - 5}px;top:${sy - 5}px;width:${big ? 11 : 8}px;height:${big ? 11 : 8}px;border-radius:50%;background:${k % 3 ? color : "#fff"};box-shadow:0 0 12px ${color}`);
+    p.animate([
+      { transform: "translate(0,10px) scale(1)", opacity: 1 },
+      { transform: `translate(${Math.cos(a) * 34}px,${-64 - Math.random() * 54}px) scale(.3)`, opacity: 0 },
+    ], { duration: 760 + Math.random() * 320, delay: Math.random() * 160, easing: "ease-out" }).onfinish = () => p.remove();
+  }
+  const ic = mercFxDiv(`left:${cx - (big ? 42 : 30)}px;top:${cy - (big ? 104 : 76)}px;font-size:${big ? 84 : 60}px;line-height:1;filter:drop-shadow(0 0 18px ${color})`, icon);
+  ic.animate([
+    { transform: "translateY(26px) scale(.4)", opacity: 0 },
+    { transform: "translateY(0) scale(1.18)", opacity: 1, offset: .38 },
+    { transform: "translateY(-34px) scale(1.34)", opacity: 0 },
+  ], { duration: big ? 1050 : 880, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => ic.remove();
+}
 function mercCastSkill(mp, m, i) {
   if (!mercState.deployed || mercState.activeId !== m.id) return;
   if (mercHpOf(i, mp, m).dead) return;
   mercNorm(m);
   const fvSkill = ORIG_SKILL[mp.sprite || mp.id] ? [mercSkillName(mp), "✨", mp.id.endsWith("_d") ? 5 : mp.id.endsWith("_i") ? 4 : 3] : null;
   let [skill, icon, mult] = MERC_SKILLS[mp.id] || fvSkill || [`${mp.name}重擊`, mp.rarity === "MVP" ? "👑" : "⚔️", mp.rarity === "MVP" ? 10 : mp.rarity === "傳說" ? 7 : mp.rarity === "史詩" ? 4.5 : mp.rarity === "稀有" ? 3 : 2];
-  let radiusBonus = 0;
+  let radiusBonus = 0, color = MERC_RARITY_COLOR[mp.rarity] || "#ffd54f";
   if (mp.rarity === "MVP") {
-    // MVP 五個技能全部範圍：本命技 + 皇冠衝擊波/王者隕石/霸氣震盪/終焉領域，輪流施放
-    const five = [[skill, icon, Math.max(mult, 10)], ["皇冠衝擊波", "👑", 10], ["王者隕石", "☄️", 11], ["霸氣震盪", "💥", 10], ["終焉領域", "🌌", 12]];
+    // MVP 五個技能全部範圍：本命技 + 皇冠衝擊波/王者隕石/霸氣震盪/終焉領域，輪流施放，各有專屬色
+    const five = [[skill, icon, Math.max(mult, 10), "#ffd54f"], ["皇冠衝擊波", "👑", 10, "#ffca28"], ["王者隕石", "☄️", 11, "#ff7043"], ["霸氣震盪", "💥", 10, "#ef5350"], ["終焉領域", "🌌", 12, "#ab47bc"]];
     const n = mercMvpSkillCycle.get(mp.id) || 0;
     mercMvpSkillCycle.set(mp.id, n + 1);
-    [skill, icon, mult] = five[n % 5];
+    [skill, icon, mult, color] = five[n % 5];
     skill = `${skill} ${n % 5 + 1}/5・範圍`;
     radiusBonus = 60 + (n % 5) * 30;
   }
   const dmg = Math.round((MERC_ATK[mp.rarity] || 15) * m.level * mult * (1 + m.alloc.skill * 0.25) * (0.9 + Math.random() * 0.2));
-  // 範圍技能：技能點/等級越高範圍越大，打一群怪真扣血
-  const radius = Math.min(560, 110 + m.alloc.skill * 28 + m.level * 2 + radiusBonus);
+  // 範圍技能實裝在各個傭兵：每隻傭兵技能都是範圍，稀有度越高範圍越大，技能點/等級再加
+  const radiusBase = { "普通": 170, "稀有": 215, "史詩": 270, "傳說": 340, "MVP": 430 }[mp.rarity] || 170;
+  const radius = Math.min(640, radiusBase + m.alloc.skill * 22 + m.level * 1.5 + radiusBonus);
   let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}「${skill}」`, radius); } catch {}
   mercDpsRecord(i, mp, m, res, { skill: true });
   mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.kills ? Math.min(36, res.kills * 12) : res?.killed ? 12 : 0), i);
-  const u = mercUnits[i]; if (u) u.cast = 30; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 40;
-  // 範圍圈特效（大小隨技能範圍）
-  const ringD = Math.round(Math.min(400, Math.max(130, radius * 0.85)));
-  const ring = document.createElement("div");
-  ring.style.cssText = `position:fixed;left:${x + 60 - ringD / 2}px;top:${y + 30 - ringD / 4}px;width:${ringD}px;height:${Math.round(ringD / 2)}px;border:4px solid rgba(255,213,79,.95);border-radius:50%;background:radial-gradient(ellipse,rgba(255,213,79,.28),rgba(123,31,162,.12) 60%,transparent 72%);box-shadow:0 0 24px rgba(255,213,79,.8),inset 0 0 24px rgba(255,213,79,.5);z-index:6;pointer-events:none;transform:scale(.35);opacity:1;transition:transform .5s ease-out,opacity .5s`;
-  document.body.appendChild(ring);
-  requestAnimationFrame(() => { ring.style.transform = "scale(1)"; ring.style.opacity = "0"; });
-  setTimeout(() => ring.remove(), 650);
-  const fx = document.createElement("div");
-  fx.textContent = icon;
-  fx.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:7;pointer-events:none;font-size:44px;filter:drop-shadow(0 0 12px gold);transition:transform .55s ease-out,opacity .55s`;
-  document.body.appendChild(fx);
-  requestAnimationFrame(() => { fx.style.transform = "translate(70px,-56px) scale(1.7) rotate(18deg)"; fx.style.opacity = "0.1"; });
-  const tag = document.createElement("div");
-  tag.textContent = `${mp.name}「${skill}」 ${dmg}${res?.hits > 1 ? ` ×${res.hits}隻` : ""}`;
-  tag.style.cssText = `position:fixed;left:${x}px;top:${y - 44}px;z-index:8;pointer-events:none;font:900 16px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#7b1fa2,#4a148c);border:2px solid #ffd54f;border-radius:999px;padding:3px 12px;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:transform 1.1s ease-out,opacity 1.1s;white-space:nowrap`;
-  document.body.appendChild(tag);
-  requestAnimationFrame(() => { tag.style.transform = "translateY(-38px)"; tag.style.opacity = "0"; });
-  setTimeout(() => { fx.remove(); tag.remove(); }, 1200);
+  const u = mercUnits[i]; if (u) u.cast = 30;
+  const mx = (u?.x ?? mercPos.x), my = (u?.y ?? mercPos.y) - 34;
+  const tgt = mercTargetScreen(res, { x: mx + 90, y: my + 10 });
+  const big = mp.rarity === "MVP";
+  // 出手看得到：傭兵腳下蓄力圈 + 投射物飛向怪群，抵達後目標置中爆範圍圈
+  mercAoeFx(mx, my + 44, big ? 150 : 110, color, "✨", false);
+  const flight = mercProjectileFx(mx, my, tgt.x, tgt.y - 18, icon, color, big);
+  setTimeout(() => mercAoeFx(tgt.x, tgt.y, radius, color, icon, big), flight - 40);
+  const tag = mercFxDiv(`left:${tgt.x}px;top:${tgt.y - (big ? 150 : 118)}px;transform:translateX(-50%);font:900 ${big ? 19 : 16}px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#7b1fa2,#4a148c);border:2px solid ${color};border-radius:999px;padding:4px 14px;box-shadow:0 4px 16px rgba(0,0,0,.55),0 0 18px ${color};white-space:nowrap`,
+    `${mp.rarity === "MVP" ? "👑" : ""}${mp.name}「${skill}」 ${mercFmt(dmg)} 範圍×${res?.hits || 0}隻`);
+  tag.animate([
+    { transform: "translateX(-50%) translateY(14px) scale(.8)", opacity: 0 },
+    { transform: "translateX(-50%) translateY(0) scale(1.08)", opacity: 1, offset: .3 },
+    { transform: "translateX(-50%) translateY(-40px) scale(1)", opacity: 0 },
+  ], { duration: 1400, delay: flight - 40, easing: "ease-out" }).onfinish = () => tag.remove();
 }
 let mercAtkTimer = null, mercDamageFn = null;
 function mercAttackLoop() {
@@ -900,7 +995,8 @@ function mercAttackLoop() {
     field.forEach((m, i) => {
       if (mercHpOf(i, mercFind(m.id), m).dead) return;
       const mp0 = mercFind(m.id);
-      const skillEvery = Math.max(3, 5 - Math.floor((m.alloc?.skill || 0) / 3));
+      // 範圍技能常放看得到：MVP 每2回合、其他每4回合，技能點多再加快（最快每2回合）
+      const skillEvery = Math.max(2, (mp0?.rarity === "MVP" ? 2 : 4) - Math.floor((m.alloc?.skill || 0) / 4));
       if (mp0 && rounds % skillEvery === (i % skillEvery) + 1) setTimeout(() => mercCastSkill(mp0, m, i), i * 350);
       const mp = mercFind(m.id);
       if (!mp) return;
@@ -913,18 +1009,20 @@ function mercAttackLoop() {
         let res = null; try { res = mercDamageFn?.(dmg, `${mp.name}傭兵`); } catch {}
         mercDpsRecord(i, mp, m, res, { crit });
         mercGainExp(m, Math.min(18, (typeof res === "number" ? res : res?.dealt || dmg) / 400) + (res?.killed ? 12 : 0), i);
-        const u = mercUnits[i]; if (u && u.lunge <= 0) u.lunge = 14; const x = (u?.x ?? mercPos.x) + 10, y = (u?.y ?? mercPos.y) - 30;
-        const fx = document.createElement("div");
-        fx.textContent = crit ? "💥" : "⚔️";
-        fx.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:5;pointer-events:none;font-size:26px;transition:transform .28s ease-out,opacity .28s;transform:translate(0,0) rotate(-20deg)`;
-        document.body.appendChild(fx);
-        requestAnimationFrame(() => { fx.style.transform = "translate(46px,-34px) rotate(35deg) scale(1.25)"; fx.style.opacity = "0.15"; });
-        const num = document.createElement("div");
-        num.textContent = (crit ? "暴擊 " : "") + dmg;
-        num.style.cssText = `position:fixed;left:${x + 34}px;top:${y - 30}px;z-index:6;pointer-events:none;font:900 ${crit ? 22 : 17}px system-ui,sans-serif;color:${crit ? "#ff5252" : "#ffe082"};text-shadow:0 2px 4px #000;transition:transform .8s ease-out,opacity .8s`;
-        document.body.appendChild(num);
-        requestAnimationFrame(() => { num.style.transform = "translateY(-42px)"; num.style.opacity = "0"; });
-        setTimeout(() => { fx.remove(); num.remove(); }, 900);
+        const u = mercUnits[i]; if (u && u.lunge <= 0) u.lunge = 14;
+        const mx = (u?.x ?? mercPos.x), my = (u?.y ?? mercPos.y) - 30;
+        const color = crit ? "#ff5252" : (MERC_RARITY_COLOR[mp.rarity] || "#ffe082");
+        const tgt = mercTargetScreen(res, { x: mx + 72, y: my + 6 });
+        // 普攻看得到：投射斬擊飛到怪身上，命中爆斬擊弧+粒子，傷害數字跳在怪頭上
+        const flight = mercProjectileFx(mx, my, tgt.x, tgt.y - 14, crit ? "💥" : "⚔️", color, crit);
+        setTimeout(() => mercSlashFx(tgt.x, tgt.y - 14, crit, color), flight - 30);
+        const num = mercFxDiv(`left:${tgt.x}px;top:${tgt.y - 64}px;transform:translateX(-50%);font:900 ${crit ? 27 : 20}px system-ui,sans-serif;color:${crit ? "#ff5252" : "#ffe082"};text-shadow:0 2px 0 #000,0 0 12px ${color};white-space:nowrap`,
+          (crit ? "暴擊 " : "") + mercFmt(dmg));
+        num.animate([
+          { transform: "translateX(-50%) translateY(10px) scale(.7)", opacity: 0 },
+          { transform: "translateX(-50%) translateY(0) scale(1.15)", opacity: 1, offset: .3 },
+          { transform: "translateX(-50%) translateY(-48px) scale(1)", opacity: 0 },
+        ], { duration: 950, delay: flight - 30, easing: "ease-out" }).onfinish = () => num.remove();
       }, i * 260);
     });
   };
